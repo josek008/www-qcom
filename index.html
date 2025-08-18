@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantum Com LLC — Smart Telecom meets Financial Infrastructure</title>
+  <meta name="description" content="Quantum Com delivers SIP trunking, VoIP, DID, and payment integrations — smart telecom powering financial infrastructure for B2B and startups." />
+  <meta name="author" content="Quantum Com LLC" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script defer src="https://kit.fontawesome.com/a2e0e6ad27.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --qc-teal:#007C91; /* brand */
+      --qc-teal-600:#006779;
+      --qc-dark:#2B2B2B; 
+      --qc-light:#F5F7FA; 
+      --qc-white:#ffffff;
+      --qc-accent:#00C2D1;
+      --qc-gradient: linear-gradient(135deg, var(--qc-teal) 0%, var(--qc-accent) 100%);
+    }
+    html,body{font-family:Inter, Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif; color:var(--qc-dark)}
+    a{color:var(--qc-teal)} a:hover{color:var(--qc-teal-600)}
+    .navbar{backdrop-filter:saturate(1.2) blur(6px)}
+    .navbar-brand{font-weight:800; letter-spacing:.3px}
+    .btn-qc{background:var(--qc-teal); color:#fff; border:none}
+    .btn-qc:hover{background:var(--qc-teal-600); color:#fff}
+    .btn-outline-qc{border-color:var(--qc-teal); color:var(--qc-teal)}
+    .btn-outline-qc:hover{background:var(--qc-teal); color:#fff}
+
+    /* Masthead inspired by Start Bootstrap Personal */
+    header.masthead{
+      background:var(--qc-gradient);
+      color:#fff; min-height:72vh; display:flex; align-items:center
+    }
+    .masthead h1{font-weight:800; letter-spacing:.2px}
+    .masthead p.lead{opacity:.95}
+    .hero-badge{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); color:#fff; padding:.5rem .75rem; border-radius:999px; font-size:.875rem}
+
+    /* Section helpers */
+    section{padding:5rem 0}
+    .section-title{font-weight:800; letter-spacing:.2px}
+    .bg-soft{background:var(--qc-light)}
+    .icon-round{width:48px; height:48px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--qc-light); color:var(--qc-teal)}
+
+    /* Cards */
+    .feature-card{border:1px solid #e9eef3; border-radius:1rem}
+    .feature-card:hover{box-shadow:0 12px 24px rgba(0,0,0,.06); transform:translateY(-2px); transition:.25s ease}
+
+    /* Project logos */
+    .logo-tile{filter:grayscale(1); opacity:.7; transition:.2s}
+    .logo-tile:hover{filter:none; opacity:1}
+
+    /* Footer */
+    footer{background:#0d1b22; color:#cfe7ee}
+    footer a{color:#cfe7ee} footer a:hover{color:#fff}
+
+    /* Smooth scroll offset */
+    :target::before{content:""; display:block; height:5rem; margin-top:-5rem}
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="#top"><i class="fa-solid fa-signal me-2 text-primary"></i>Quantum Com</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#platform">Platform</a></li>
+          <li class="nav-item"><a class="nav-link" href="#clients">Clients</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header id="top" class="masthead">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-7">
+          <span class="hero-badge mb-3 d-inline-flex align-items-center gap-2"><i class="fa-solid fa-shield"></i> Smart Telecom • Fintech Infrastructure • Secure Platforms</span>
+          <h1 class="display-5 mt-2">Where Telecom Meets the Future of Finance</h1>
+          <p class="lead mt-3">We deliver SIP trunking, VoIP, DID services, and payment integrations so B2B teams and startups can scale globally with reliability, compliance, and speed.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-qc btn-lg" href="#contact"><i class="fa-regular fa-paper-plane me-2"></i>Request a Demo</a>
+            <a class="btn btn-outline-qc btn-lg" href="#solutions"><i class="fa-solid fa-microchip me-2"></i>Explore Solutions</a>
+          </div>
+          <div class="mt-4 small opacity-75">Miami, Florida · B2B Only · connect@quantumcom.tech</div>
+        </div>
+        <div class="col-12 col-lg-5 text-center">
+          <!-- Decorative hero graphic -->
+          <svg width="380" height="380" viewBox="0 0 380 380" class="img-fluid">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00C2D1"/>
+                <stop offset="100%" stop-color="#007C91"/>
+              </linearGradient>
+            </defs>
+            <circle cx="190" cy="190" r="180" fill="url(#g1)" opacity="0.15" />
+            <g fill="none" stroke="#00C2D1" stroke-width="2" opacity="0.75">
+              <circle cx="190" cy="190" r="150" />
+              <circle cx="190" cy="190" r="110" />
+              <circle cx="190" cy="190" r="70" />
+            </g>
+            <g fill="#ffffff">
+              <circle cx="190" cy="90" r="6" />
+              <circle cx="290" cy="190" r="6" />
+              <circle cx="190" cy="290" r="6" />
+              <circle cx="90" cy="190" r="6" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="bg-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="section-title">About Quantum Com</h2>
+          <p class="fs-5 mt-3">Quantum Com is redefining the intersection of telecom and fintech. We provide <strong>smart voice and data infrastructure</strong>, <strong>SIP trunking</strong>, <strong>DID</strong>, and <strong>secure communication platforms</strong> with <strong>payment integrations</strong> built for scale. Our stack helps startups and B2B organizations operate globally with reliability and speed.</p>
+          <div class="row g-4 mt-2">
+            <div class="col-md-6 col-xl-3">
+              <div class="p-4 feature-card h-100">
+                <div class="icon-round mb-3"><i class="fa-solid fa-plug"></i></div>
+                <h6 class="fw-bold mb-1">SIP Trunking & VoIP</h6>
+                <p class="mb-0 small">Carrier-grade voice with elastic capacity, DID, and global reach.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <div class="p-4 feature-card h-100">
+                <div class="icon-round mb-3"><i class="fa-solid fa-credit-card"></i></div>
+                <h6 class="fw-bold mb-1">Payment Integrations</h6>
+                <p class="mb-0 small">Omnichannel billing and gateway integrations for fintech workflows.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <div class="p-4 feature-card h-100">
+                <div class="icon-round mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                <h6 class="fw-bold mb-1">Security by Design</h6>
+                <p class="mb-0 small">Encryption in transit, access controls, and audit-ready processes.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-3">
+              <div class="p-4 feature-card h-100">
+                <div class="icon-round mb-3"><i class="fa-solid fa-earth-americas"></i></div>
+                <h6 class="fw-bold mb-1">Global Footprint</h6>
+                <p class="mb-0 small">Presence across the U.S. and LATAM with local partner networks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="solutions" class="bg-soft">
+    <div class="container">
+      <div class="row mb-4 align-items-end">
+        <div class="col-lg-8">
+          <h2 class="section-title">Solutions</h2>
+          <p class="text-secondary mb-0">Modular building blocks you can adopt independently or as a unified platform.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a class="btn btn-outline-qc" href="#contact"><i class="fa-regular fa-circle-question me-2"></i>Talk to an expert</a>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="h-100 p-4 bg-white rounded-4 border">
+            <h6 class="fw-bold"><i class="fa-solid fa-phone-volume me-2 text-primary"></i>SIP Trunking</h6>
+            <ul class="small mt-3 mb-0">
+              <li>Elastic channels & burst control</li>
+              <li>Inbound DID (global)</li>
+              <li>Number portability support</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="h-100 p-4 bg-white rounded-4 border">
+            <h6 class="fw-bold"><i class="fa-solid fa-diagram-project me-2 text-primary"></i>Comms Platform</h6>
+            <ul class="small mt-3 mb-0">
+              <li>Voice, messaging, webhooks API</li>
+              <li>Contact center integrations</li>
+              <li>Observability & QoS analytics</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="h-100 p-4 bg-white rounded-4 border">
+            <h6 class="fw-bold"><i class="fa-solid fa-building-columns me-2 text-primary"></i>Fintech Integrations</h6>
+            <ul class="small mt-3 mb-0">
+              <li>Payment gateways & tokenization</li>
+              <li>Billing & invoicing workflows</li>
+              <li>Risk & orchestration hooks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="h-100 p-4 bg-white rounded-4 border">
+            <h6 class="fw-bold"><i class="fa-solid fa-user-shield me-2 text-primary"></i>Governance</h6>
+            <ul class="small mt-3 mb-0">
+              <li>Access control & audit trails</li>
+              <li>Data retention policies</li>
+              <li>Compliance-ready processes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section id="platform" class="bg-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <h2 class="section-title">Platform Advantages</h2>
+          <ul class="mt-3 list-unstyled">
+            <li class="mb-3"><i class="fa-solid fa-circle-check text-success me-2"></i><strong>Scalable by design</strong> — elastic capacity for seasonal or bursty demand.</li>
+            <li class="mb-3"><i class="fa-solid fa-circle-check text-success me-2"></i><strong>Interoperable</strong> — APIs and webhooks that play well with your stack.</li>
+            <li class="mb-3"><i class="fa-solid fa-circle-check text-success me-2"></i><strong>Observability</strong> — real-time metrics, alerts, and QoS reporting.</li>
+            <li class="mb-3"><i class="fa-solid fa-circle-check text-success me-2"></i><strong>Secure</strong> — encryption in transit and configurable access controls.</li>
+          </ul>
+          <div class="d-flex gap-3 mt-4">
+            <a class="btn btn-qc" href="#contact">Get a live demo</a>
+            <a class="btn btn-outline-qc" href="#clients">See who we serve</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 p-lg-5 rounded-4" style="background:var(--qc-gradient); color:#fff;">
+            <h5 class="fw-bold">Built for B2B Operators & Startups</h5>
+            <p class="mb-4">From contact centers to fintechs, Quantum Com provides the backbone for reliable communications and payment flows.</p>
+            <div class="row text-center g-4">
+              <div class="col-6">
+                <div class="display-6 fw-bold">99.95%</div>
+                <div class="small">Target uptime</div>
+              </div>
+              <div class="col-6">
+                <div class="display-6 fw-bold">24/7</div>
+                <div class="small">Ops support</div>
+              </div>
+              <div class="col-6">
+                <div class="display-6 fw-bold">+40</div>
+                <div class="small">Countries DID</div>
+              </div>
+              <div class="col-6">
+                <div class="display-6 fw-bold">ESG</div>
+                <div class="small">Responsible ops</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients / Logos -->
+  <section id="clients" class="bg-soft">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col">
+          <h2 class="section-title">Who We Serve</h2>
+          <p class="text-secondary">Contact centers, SaaS platforms, fintechs, marketplace operators, and telecom partners across the U.S. and LATAM.</p>
+        </div>
+      </div>
+      <div class="row g-4 align-items-center text-center">
+        <div class="col-6 col-md-3"><img class="img-fluid logo-tile" alt="Client 1" src="https://dummyimage.com/220x80/edf2f7/7a8a9a&text=Contact+Center" /></div>
+        <div class="col-6 col-md-3"><img class="img-fluid logo-tile" alt="Client 2" src="https://dummyimage.com/220x80/edf2f7/7a8a9a&text=SaaS+Platform" /></div>
+        <div class="col-6 col-md-3"><img class="img-fluid logo-tile" alt="Client 3" src="https://dummyimage.com/220x80/edf2f7/7a8a9a&text=Fintech" /></div>
+        <div class="col-6 col-md-3"><img class="img-fluid logo-tile" alt="Client 4" src="https://dummyimage.com/220x80/edf2f7/7a8a9a&text=Telecom+Partner" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="section-title">FAQ</h2>
+          <div class="accordion mt-3" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">Do you support number portability?</button></h2>
+              <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Yes. We assist with porting processes where available and coordinate timelines to minimize disruption.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">What compliance frameworks do you align with?</button></h2>
+              <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Our controls and processes are designed to support compliance requirements common in telecom and payments. Specific certifications for your use case can be discussed with our team.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">Do you provide 24/7 support?</button></h2>
+              <div id="a3" class="accordion-collapse collapse" aria-labelledby="q3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Yes — enterprise SLAs include 24/7 incident response and operational support.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-soft">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="p-4 p-lg-5 bg-white rounded-4 border">
+            <h2 class="section-title">Contact</h2>
+            <p class="mb-4">Tell us about your use case and we’ll get back to you within 24 hours.</p>
+            <form class="row g-3" action="mailto:connect@quantumcom.tech" method="post" enctype="text/plain">
+              <div class="col-md-6">
+                <label class="form-label" for="name">Full name</label>
+                <input class="form-control" id="name" type="text" placeholder="Jane Doe" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Work email</label>
+                <input class="form-control" id="email" type="email" placeholder="jane@company.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="company">Company</label>
+                <input class="form-control" id="company" type="text" placeholder="Company Inc.">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Project details</label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Briefly describe your needs (SIP, DID, payments, APIs)…" required></textarea>
+              </div>
+              <div class="col-12 d-grid d-sm-flex gap-3">
+                <button class="btn btn-qc btn-lg" type="submit"><i class="fa-regular fa-paper-plane me-2"></i>Send</button>
+                <a class="btn btn-outline-qc btn-lg" href="https://www.linkedin.com/company/quantum-com" target="_blank" rel="noopener">Connect on LinkedIn</a>
+              </div>
+              <div class="form-text">By submitting, you agree to our <a href="#">privacy policy</a>.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="fw-bold">Quantum Com LLC</div>
+          <div class="small">Miami, Florida · connect@quantumcom.tech</div>
+          <div class="small mt-2">© <span id="y"></span> Quantum Com. All rights reserved.</div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a class="me-3" href="#about">About</a>
+          <a class="me-3" href="#solutions">Solutions</a>
+          <a class="me-3" href="#platform">Platform</a>
+          <a class="me-3" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Quantum Com LLC",
+    "url": "https://www.quantumcom.tech",
+    "email": "connect@quantumcom.tech",
+    "address": {"@type":"PostalAddress","addressLocality":"Miami","addressRegion":"FL","addressCountry":"US"},
+    "sameAs": [
+      "https://www.linkedin.com/company/quantum-com"
+    ]
+  }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
