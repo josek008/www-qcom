@@ -41,7 +41,7 @@ groups:
         status: available
         description: Connect phone systems across offices with SIP trunks to manage voice traffic centrally.
 ---
-Our primary markets are Florida, New York, Spain, Mexico and Colombia. Availability depends on the service and location.
+We serve businesses across the United States and in Spain, Mexico and Colombia. Availability depends on the service and location.
 
 [Fintech](/fintech/) — [Discuss an Integration](/contact/?interest=Fintech)
 

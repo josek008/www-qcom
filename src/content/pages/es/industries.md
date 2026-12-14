@@ -41,7 +41,7 @@ groups:
         status: available
         description: Conecta los sistemas telefónicos de tus oficinas con troncales SIP para centralizar la gestión del tráfico de voz.
 ---
-Nuestros mercados prioritarios son Florida, Nueva York, España, México y Colombia. La disponibilidad depende del servicio y la zona.
+Atendemos a empresas en todo Estados Unidos y en España, México y Colombia. La disponibilidad depende del servicio y la zona.
 
 [Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/?interest=Fintech)
 

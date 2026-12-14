@@ -42,7 +42,7 @@ compliance:
   link: Consultar temas de cumplimiento
 industries:
   title: Industrias
-  description: Nuestros mercados prioritarios son Florida, Nueva York, España, México y Colombia. La disponibilidad depende del servicio y la zona.
+  description: Atendemos a empresas en todo Estados Unidos y en España, México y Colombia. La disponibilidad depende del servicio y la zona.
   link: Ver industrias
 closing:
   title: ¿Qué proyecto tienes en mente?

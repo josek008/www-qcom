@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const paths = {
   en: ['solutions','features','fintech','lifeline','industries','compliance','pricing','contact','blog','legal/privacy','legal/terms'].map(s => `/${s}/`),
@@ -71,13 +71,30 @@ for (const [lang, routes] of Object.entries(paths)) {
     }
   });
   test(`${lang} commercial focus is distinct from US Lifeline service areas`, () => {
+    const coverage = es
+      ? 'Atendemos a empresas en todo Estados Unidos y en España, México y Colombia. La disponibilidad depende del servicio y la zona.'
+      : 'We serve businesses across the United States and in Spain, Mexico and Colombia. Availability depends on the service and location.';
     for (const path of [home, routes[4]]) {
-      for (const market of ['Florida','Colombia', ...(es ? ['Nueva York','España','México'] : ['New York','Spain','Mexico'])]) {
-        assert.ok(main(path).includes(market), path + market);
-      }
+      assert.ok(main(path).includes(coverage), `${path} is missing nationwide coverage copy`);
     }
     for (const path of [home, routes[0], routes[3], routes[4]]) {
       assert.ok(main(path).includes(es ? 'Estados Unidos' : 'United States'), path);
     }
   });
 }
+
+test('built HTML omits state-specific markets in both locales', () => {
+  const pages = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'));
+  assert.ok(pages.includes('index.html'));
+  assert.ok(pages.includes('es/index.html'));
+  const stateName = /\b(?:Florida|New York|Nueva York)\b/i;
+  const violations = [];
+  for (const file of pages) {
+    const html = readFileSync(`dist/${file}`, 'utf8');
+    const outsidePostalAddress = html.replace(/<address\b[^>]*>[\s\S]*?<\/address>/gi, address =>
+      address.replace(/Miami, (?:FL|Florida) 33137, United States/i, ''));
+    const match = outsidePostalAddress.match(stateName);
+    if (match) violations.push(`${file}: ${match[0]}`);
+  }
+  assert.deepEqual(violations, []);
+});

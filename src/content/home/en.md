@@ -42,7 +42,7 @@ compliance:
   link: Review compliance topics
 industries:
   title: Industries
-  description: Our primary markets are Florida, New York, Spain, Mexico and Colombia. Availability depends on the service and location.
+  description: We serve businesses across the United States and in Spain, Mexico and Colombia. Availability depends on the service and location.
   link: Explore industries
 closing:
   title: What are you planning?
