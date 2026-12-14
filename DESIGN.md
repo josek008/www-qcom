@@ -110,13 +110,20 @@ El manual solo fija **Montserrat Black** para el wordmark. Para web:
 - Iconos: un solo set lineal (p. ej. Lucide), trazo 1.5 px, color `--qc-ink-300` sobre oscuro y verde solo en estado activo.
 - Ilustración: diagramas abstractos de infraestructura (rutas, nodos, capas, flujos de transacción) con la paleta de marca.
 - **Evitar:** personas con auriculares/call center sonriente, apretones de manos, globos terráqueos brillantes, candados genéricos, tarjetas de crédito flotando, monedas o estética cripto.
-- Si se usan fotos: reales, sobrias, con tratamiento oscuro/duotono navy; nunca como fondo detrás de texto sin overlay suficiente.
+- Se permiten fotografías reales y sobrias de bancos gratuitos con licencia comercial (p. ej. Pexels), con tratamiento duotono navy. Como pauta, usar un momento fotográfico cada 1–2 secciones.
+- No colocar texto sobre una foto sin una capa superpuesta cuyo contraste con el texto se haya verificado según WCAG AA. Mantener los créditos de las fotos en el repositorio.
 
 ## 8. Movimiento
 
-- Sutil y con propósito: entrada de secciones (opacity + translate ≤ 12 px, 200–300 ms), animación de rutas en el diagrama del hero.
-- Respetar `prefers-reduced-motion` (sin animación).
-- Sin parallax agresivo, sin cursores personalizados, sin auto-carruseles.
+- **Entradas al hacer scroll:** desplazamiento de 16–24 px y aparición en 400–600 ms con `cubic-bezier(0.22,1,0.36,1)`. Escalonar de 60–80 ms, con un máximo de 6 elementos por grupo. Activar cuando el elemento alcance un 15–20 % de visibilidad y reproducir una sola vez.
+- **Hero:** animar el titular línea por línea, 500 ms por línea y 120 ms entre líneas. El titular debe ser legible y los CTA utilizables en menos de 1,5 s.
+- **Diagrama:** dibujar las rutas en 800–1200 ms y continuar con pulsos en bucle. Los ciclos del diagrama duran 4–8 s. No mostrar más de 2–3 animaciones destacadas a la vez.
+- **Fondo:** desplazar la retícula en ciclos de 40–60 s. Usar pulsos de 3–6 s, con un máximo de 3–4 simultáneos y una opacidad del fondo de 8–15 %. Limitar el parallax al fondo, con un máximo del 10–20 %.
+- **Hover y foco:** transiciones de 150–200 ms; elevar las tarjetas 2–4 px y limitar la escala de los iconos a 1,05.
+- **Rendimiento:** animar solo `transform` y `opacity`, incluso al revelar rutas. Pausar los bucles cuando salgan de pantalla o la pestaña esté oculta. Mantener Lighthouse ≥ 95 (véase §10) sin librerías de animación pesadas.
+- **Accesibilidad:** ofrecer un control visible para pausar el movimiento ambiental. Con `prefers-reduced-motion`, mostrar el estado final estático sin ocultar contenido. No superar 3 destellos por segundo.
+- **Permitido:** narrativa al hacer scroll con elementos fijos en su tramo (`position: sticky`) y una franja deslizante de capacidades que pueda pausarse y se muestre estática con movimiento reducido.
+- **Prohibido:** cursores personalizados, carruseles automáticos, parallax agresivo en texto o tarjetas, resplandor difuso por todas partes y animaciones que se repitan cada vez que se vuelve a pasar por una sección.
 
 ## 9. Contenido e idioma
 
