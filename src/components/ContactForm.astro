@@ -1,4 +1,5 @@
 ---
+import { company, phoneLabel } from '../i18n/company';
 import { copy, pillars, type Language } from '../i18n/home';
 interface Props { lang: Language; page?: 'contact' | 'pricing' }
 const {lang, page} = Astro.props;
@@ -8,6 +9,12 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
 ---
 <form method="dialog" class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
   <p id={notice} class="text-qc-ink-300">{es ? 'Envío pendiente de integración. No se enviarán datos.' : 'Submission integration is pending. No data will be sent.'}</p>
+  <p class="[overflow-wrap:anywhere]">
+    {es ? 'Escríbenos a' : 'Email us at'}
+    <a class="underline" href={`mailto:${company.email}`}>{company.email}</a>
+    {es ? 'o llama al' : 'or call'}
+    <a class="underline whitespace-nowrap" href={`tel:${company.telephone}`}>{phoneLabel}</a>.
+  </p>
   {page && <p>{es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}</p>}
   <label>{es ? 'Tipo de interés' : 'Type of interest'}
     <select name="interest" required>

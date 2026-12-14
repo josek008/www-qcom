@@ -35,8 +35,8 @@ Miami, FL 33137, United States
 
 ## Tasks
 
-- [ ] T1 (route: worker; commit: pending) — Actualizar el catálogo y Home en EN y ES. Dar mayor relevancia a Fintech y ampliar el provisioning y los servicios para CLECs. Omitir tollfree y AI Dialing. Presentar los pagos y las finanzas integradas mediante terceros y describir Lifeline y los mercados prioritarios sin atribuir licencias, autorizaciones ni cobertura no confirmadas. (S1, S2, S3, S4)
-- [ ] T2 (route: worker; commit: pending) — Actualizar los datos corporativos públicos en Contact, Footer, formularios y datos estructurados (schema) en EN y ES. (S5)
+- [x] T1 (route: worker; commit: e58465d; 45 pruebas superadas) — Actualizar el catálogo y Home en EN y ES. Dar mayor relevancia a Fintech y ampliar el provisioning y los servicios para CLECs. Omitir tollfree y AI Dialing. Presentar los pagos y las finanzas integradas mediante terceros y describir Lifeline y los mercados prioritarios sin atribuir licencias, autorizaciones ni cobertura no confirmadas. (S1, S2, S3, S4)
+- [ ] T2 (route: worker; commit: pending; en curso) — Actualizar los datos corporativos públicos en Contact, Footer, formularios y datos estructurados (schema) en EN y ES. (S5)
 
 Sin publicación, cambios de DNS, envíos de formularios ni cambios legales.
 

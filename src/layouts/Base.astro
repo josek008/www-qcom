@@ -1,4 +1,5 @@
 ---
+import { company } from '../i18n/company';
 import '../styles/global.css';
 import { alternates, type Language } from '../i18n/home';
 import Header from '../components/Header.astro';
@@ -10,7 +11,7 @@ const routes = alternates(lang, Astro.url.pathname);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const organization = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: 'Quantum Com LLC',
+  '@context': 'https://schema.org', '@type': 'Organization', ...company,
   url: absolute('/'), logo: absolute('/brand/vector-file.svg'),
 };
 ---

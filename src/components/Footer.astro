@@ -1,4 +1,5 @@
 ---
+import { company, cityLine, phoneLabel } from '../i18n/company';
 import { copy, homeLinks, routes, pillars, type Language } from '../i18n/home';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
@@ -27,11 +28,17 @@ const destinations = [links.solutions, links.fintech, links.lifeline];
       <div>
         <strong>{t.sales}</strong>
         <a class="nav-item" href={links.contact}>{t.contact}</a>
+        <address class="not-italic mt-3 [overflow-wrap:anywhere]">
+          {company.address.streetAddress}<br />
+          {cityLine}
+          <a class="nav-item" href={`mailto:${company.email}`}>{company.email}</a>
+          <a class="nav-item" href={`tel:${company.telephone}`}>{phoneLabel}</a>
+        </address>
         <LanguageSelector lang={lang} />
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between border-t border-qc-navy-800 py-5">
-      Quantum Com LLC
+      {company.name}
       <div class="flex flex-wrap gap-6">
         <a class="nav-item" href={links.legal}>Legal</a>
         {[links.privacy,links.terms].map((href,i) => <a class="nav-item" href={href}>{t.legal[i]}</a>)}
