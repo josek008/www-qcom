@@ -1,7 +1,9 @@
 ---
 title: Terms and conditions
-description: Draft pending legal approval. For review only, not in force. Covers use of the Quantum Com LLC website.
+description: Covers use of the Quantum Com LLC website.
 ---
+
+Effective date: September 1, 2026
 
 ## Site use and intellectual property
 
@@ -11,11 +13,11 @@ Rights in the text, graphics and marks remain with their respective owners. View
 
 ## Business quotes and contracts
 
-Service descriptions and B2B quotes are for discussion. Neither browsing nor requesting a quote creates a service contract. Availability, pricing, scope and service levels depend on technical and commercial review and the agreement between the parties. These website terms would not replace that agreement.
+Service descriptions and B2B quotes are for discussion. Neither browsing nor requesting a quote creates a service contract. Availability, pricing, scope and service levels depend on technical and commercial review and the agreement between the parties. These website terms do not replace that agreement.
 
 ## Financial technology
 
-Payments and embedded finance integrations would depend on third parties, their availability, approvals and separate terms. The site describes technology integration, not an offer of banking or money transmission by Quantum Com LLC.
+Payments and embedded finance integrations depend on third parties, their availability, approvals and separate terms. The site describes technology integration, not an offer of banking or money transmission by Quantum Com LLC.
 
 ## US Lifeline
 
@@ -23,8 +25,8 @@ Support is intended for Eligible Telecommunications Carriers (ETCs) in US areas 
 
 ## Liability and applicable law
 
-Site information may change or contain errors. Verify requirements before making business decisions. To the extent permitted by law, Quantum Com would not be liable for indirect losses from reliance on site information. Nothing would exclude liability or rights that cannot legally be excluded.
+Site information may change or contain errors. Verify requirements before making business decisions. To the extent permitted by law, Quantum Com is not liable for indirect losses from reliance on site information. Nothing in these terms excludes liability or rights that cannot legally be excluded.
 
-[PENDING: Confirm governing law, jurisdiction, venue and enforceability of liability limits.]
+The laws of Florida govern these terms. To the extent permitted by law, the exclusive venue for disputes arising out of these terms or use of the site is the state or federal courts in Miami-Dade County, Florida.
 
 Questions: [contact@quantumcom.tech](mailto:contact@quantumcom.tech).

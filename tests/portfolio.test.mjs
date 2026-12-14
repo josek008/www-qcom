@@ -84,7 +84,9 @@ for (const [lang, routes] of Object.entries(paths)) {
 }
 
 test('built HTML omits state-specific markets in both locales', () => {
-  const pages = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'));
+  // Legal pages can name a jurisdiction without describing a commercial market.
+  const pages = readdirSync('dist', { recursive: true })
+    .filter(file => file.endsWith('.html') && !/^(?:es\/)?legal\//.test(file));
   assert.ok(pages.includes('index.html'));
   assert.ok(pages.includes('es/index.html'));
   const stateName = /\b(?:Florida|New York|Nueva York)\b/i;

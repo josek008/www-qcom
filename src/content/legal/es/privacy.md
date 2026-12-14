@@ -1,30 +1,24 @@
 ---
 title: Política de privacidad
-description: Borrador pendiente de aprobación legal. Solo para revisión, sin vigencia. Abarca el sitio web y las consultas comerciales de Quantum Com LLC.
+description: Abarca el sitio web y las consultas comerciales de Quantum Com LLC.
 ---
+
+Fecha de entrada en vigor: 1 de septiembre de 2026
 
 ## Consultas comerciales
 
-En este sitio estático, los formularios de contacto y cotizaciones abren un borrador en tu aplicación de correo con tu tipo de interés, empresa, correo empresarial y mensaje. El sitio no envía el borrador. Si decides enviar el mensaje, recibimos tu dirección de correo y la información que compartas. Incluye solo tus datos de contacto profesional, empresa y necesidades de servicio. No envíes contraseñas, información financiera ni documentos de elegibilidad para Lifeline.
+Los formularios de contacto y cotizaciones abren un mensaje en tu aplicación de correo con tu tipo de interés, empresa, correo empresarial y mensaje. El sitio no lo envía. Si decides enviarlo, recibimos tu dirección de correo y la información que compartas. Incluye solo tus datos de contacto profesional, empresa y necesidades de servicio. No envíes contraseñas, información financiera ni documentos de elegibilidad para Lifeline.
 
-Prevemos usar un buzón de correo y un sistema de gestión de clientes (CRM) para responder consultas, preparar cotizaciones y dar seguimiento comercial a la solicitud concreta.
+Recibimos las consultas por correo electrónico y las guardamos en el buzón de correo de la empresa y en nuestro sistema de gestión de clientes (CRM) para responder consultas, preparar cotizaciones y dar seguimiento a tu solicitud.
 
-## Promociones y boletines
+## Alojamiento, analítica y cookies
 
-Solicitar una cotización no te suscribiría a comunicaciones publicitarias. Solo enviaríamos promociones o boletines con tu autorización voluntaria y por separado. Podrías retirar tu consentimiento en cualquier momento escribiendo a la dirección indicada abajo, sin afectar tu consulta.
-
-## Alojamiento y medición
-
-El servicio de alojamiento puede tratar tu dirección IP, la página solicitada y la hora de la solicitud para mostrar y proteger el sitio. La analítica de visitas está prevista, pero no está activa. Su finalidad sería entender qué páginas usan los visitantes.
-
-[PENDIENTE: Confirmar registros de alojamiento, proveedores por finalidad, herramientas de analítica y cookies, lugares de tratamiento, transferencias internacionales y garantías. Validar las bases legales por finalidad y jurisdicción y los mecanismos para obtener, registrar y retirar el consentimiento antes de la activación.]
+GitHub Pages aloja este sitio estático. Como proveedor de alojamiento, GitHub puede tratar registros técnicos de las solicitudes. No usamos analítica ni cookies en este sitio. Actualizaremos esta política antes de incorporar cualquiera de las dos.
 
 ## Conservación
 
-Conservaríamos las consultas mientras gestionamos la solicitud, la cotización y su seguimiento. Revisaríamos los registros técnicos según las necesidades de seguridad y los datos de analítica según las de medición. Al retirar el consentimiento, cesaría el uso publicitario y solo guardaríamos lo necesario para respetar la baja o cumplir obligaciones legales. Eliminaríamos o anonimizaríamos los datos cuando dejen de ser necesarios.
-
-[PENDIENTE: Establecer plazos exactos de conservación por finalidad y confirmar las obligaciones de archivo.]
+Conservamos las consultas que no se convierten en contratos durante 24 meses desde el último contacto. Conservamos la información de las consultas durante más tiempo solo cuando sea necesario para una relación activa o para cumplir obligaciones legales.
 
 ## Tus derechos
 
-Según la ley aplicable, puedes solicitar acceso, rectificación, supresión, limitación o portabilidad de tus datos, oponerte al tratamiento o reclamar ante una autoridad de control. Para consultas, ejercicio de derechos o bajas publicitarias, escribe a Quantum Com LLC a [contact@quantumcom.tech](mailto:contact@quantumcom.tech).
+Según la ley aplicable, puedes solicitar acceso, rectificación, supresión, limitación o portabilidad de tus datos, oponerte al tratamiento o reclamar ante una autoridad de control. Para preguntas o para ejercer tus derechos, escribe a Quantum Com LLC a [contact@quantumcom.tech](mailto:contact@quantumcom.tech).

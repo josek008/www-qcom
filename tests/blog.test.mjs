@@ -27,6 +27,35 @@ const locales = [
   { lang: 'en', base: '/', docs: ['privacy','terms'], pending: '[PENDING:' },
   { lang: 'es', base: '/es/', docs: ['privacidad','terminos'], pending: '[PENDIENTE:' },
 ];
+const draftCopy = /\b(?:drafts?|pending|borrador(?:es)?|pendientes?)\b|not in force|sin vigencia|for review only|solo para revisi[oó]n/i;
+const legalCopy = {
+  en: {
+    effectiveDate: 'Effective date: September 1, 2026',
+    privacy: [
+      'GitHub Pages', 'technical request logs', 'company mailbox', 'CRM',
+      'We do not use analytics or cookies', 'before introducing either',
+      '24 months from the last contact', 'do not result in a contract',
+      'active relationship', 'legal obligations', 'rights',
+    ],
+    terms: [
+      'laws of Florida', 'exclusive venue', 'state or federal courts in Miami-Dade County, Florida',
+      'to the extent permitted by law', 'intellectual property', 'quotes', 'third parties', 'Lifeline', 'ETC', 'liability',
+    ],
+  },
+  es: {
+    effectiveDate: 'Fecha de entrada en vigor: 1 de septiembre de 2026',
+    privacy: [
+      'GitHub Pages', 'registros técnicos de las solicitudes', 'buzón de correo de la empresa', 'CRM',
+      'No usamos analítica ni cookies', 'antes de incorporar cualquiera de las dos',
+      '24 meses desde el último contacto', 'no se convierten en contratos',
+      'relación activa', 'obligaciones legales', 'derechos',
+    ],
+    terms: [
+      'leyes de Florida', 'competencia exclusiva', 'tribunales estatales o federales del condado de Miami-Dade, Florida',
+      'en la medida permitida por la ley', 'propiedad intelectual', 'cotizaciones', 'terceros', 'Lifeline', 'ETC', 'responsabilidad',
+    ],
+  },
+};
 for (const {lang, base, docs, pending} of locales) {
   test(`${lang} blog lists three published articles and their translations`, () => {
     const blog = main(read(`${base}blog/`));
@@ -44,31 +73,35 @@ for (const {lang, base, docs, pending} of locales) {
       for (const other of locales) assert.ok(html.includes(`hreflang="${other.lang}" href="${site}${other.base}blog/${slug}/"`));
     }
   });
-  test(`${lang} legal directory and review drafts`, () => {
-    const legal = `${base}legal/`;
-    const warning = lang === 'es' ? 'Borrador pendiente de aprobación legal' : 'Draft pending legal approval';
-    assert.ok(read(base).includes(`href="${legal}"`));
-    assert.ok(main(read(legal)).includes(warning));
-    for (const [i, doc] of docs.entries()) {
-      const path = `${legal}${doc}/`;
-      assert.ok(main(read(legal)).includes(`href="${path}"`));
-      const html = read(path);
-      const body = main(html);
-      assert.ok(body.includes(warning));
-      assert.ok(body.includes(pending));
-      assert.doesNotMatch(body, /effective date|fecha de vigencia/i);
-      assert.ok(body.includes('mailto:contact@quantumcom.tech'));
-      const topics = i === 0
-        ? (lang === 'es' ? ['borrador', 'CRM', 'analítica de visitas', 'retirar', 'conservación', 'derechos'] : ['email draft', 'CRM', 'visit analytics', 'withdraw', 'retention', 'rights'])
-        : (lang === 'es' ? ['propiedad intelectual', 'cotizaciones', 'terceros', 'Lifeline', 'ETC', 'responsabilidad'] : ['intellectual property', 'quotes', 'third parties', 'Lifeline', 'ETC', 'liability']);
-      for (const topic of topics) assert.ok(body.toLowerCase().includes(topic.toLowerCase()), `${path}: ${topic}`);
-      assert.ok(main(html).includes(`href="${legal}"`));
-      for (const other of locales) assert.ok(html.includes(`hreflang="${other.lang}" href="${site}${other.base}legal/${other.docs[i]}/"`));
-    }
-  });
 }
 
-test('isolated build lists and renders translated Markdown posts', t => {
+async function checkLegal(t, root, {lang, base, docs}) {
+  const legal = `${base}legal/`;
+  await t.test(`${lang} legal directory links to both documents without draft copy`, () => {
+    const html = read(legal, root);
+    assert.ok(read(base, root).includes(`href="${legal}"`));
+    for (const doc of docs) assert.ok(main(html).includes(`href="${legal}${doc}/"`));
+    assert.ok(!draftCopy.test(html), `${legal}: contains draft copy`);
+  });
+  for (const [i, doc] of docs.entries()) {
+    const path = `${legal}${doc}/`;
+    const { effectiveDate, privacy, terms } = legalCopy[lang];
+    await t.test(`${lang} ${i === 0 ? 'privacy policy' : 'terms'} publishes the approved text`, () => {
+      const html = read(path, root);
+      const body = main(html);
+      assert.ok(body.includes(effectiveDate), `${path}: missing ${effectiveDate}`);
+      assert.ok(!draftCopy.test(html), `${path}: contains draft copy`);
+      assert.ok(body.includes('mailto:contact@quantumcom.tech'));
+      for (const text of i === 0 ? privacy : terms) {
+        assert.ok(body.toLowerCase().includes(text.toLowerCase()), `${path}: missing ${text}`);
+      }
+      assert.ok(body.includes(`href="${legal}"`));
+      for (const other of locales) assert.ok(html.includes(`hreflang="${other.lang}" href="${site}${other.base}legal/${other.docs[i]}/"`));
+    });
+  }
+}
+
+test('isolated build renders translated Markdown posts and legal pages', async t => {
   const root = mkdtempSync(join(tmpdir(), 'qc-blog-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const file of ['src','public','package.json','astro.config.mjs','tsconfig.json']) {
@@ -97,4 +130,5 @@ test('isolated build lists and renders translated Markdown posts', t => {
     for (const other of locales) assert.ok(post.includes(`hreflang="${other.lang}" href="${site}${other.base}blog/fixture/"`));
   }
   checkLinks(root);
+  for (const locale of locales) await checkLegal(t, root, locale);
 });
