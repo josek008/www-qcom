@@ -1,0 +1,30 @@
+{
+  "title": "Quantum Com · Motion directions",
+  "brief": "Dos propuestas de movimiento y una dirección combinada del Home, con el copy de producción y fotografía real tratada en navy.",
+  "artboards": [
+    {
+      "file": "01-living-network.html",
+      "title": "Living Network",
+      "description": "Excepciones propuestas a DESIGN.md §8: ampliar las entradas de sección de ≤12 px y 200–300 ms a 24 px / 640 ms; admitir entrada escalonada del H1 (28 px / 760 ms por línea, con 105 ms de separación), retícula de fondo en deriva continua (32 px / 24 s por eje), pulsos de ruta en bucle (4 s) fuera del diagrama del hero y micromovimiento de iconos en hover/foco (3 px / 200 ms). Sin parallax agresivo, cursores personalizados ni carruseles; respeta movimiento reducido.",
+      "tradeoff": "El diagrama del hero y tres fichas comparables explican la oferta de un vistazo. La actividad visual es más constante; los bucles se pausan fuera de pantalla y hay un control para detenerlos.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-layered-depth.html",
+      "title": "Layered Depth",
+      "description": "Excepciones propuestas a DESIGN.md §8: ampliar entradas escalonadas de secciones e iconos de ≤12 px y 200–300 ms a 24 px / 640 ms (secciones), 24 px / 400 ms (iconos) y permitir entradas de capas del hero de 30 px / 800 ms; admitir un panel sticky que transforma nodos al cambiar de pilar (560 ms), trazado de líneas fuera del hero (660 ms), marquesina continua de capacidades (30 s por vuelta, no carrusel de contenido) y micromovimiento de iconos en hover/foco (3 px / 200 ms). Sin parallax agresivo ni cursores personalizados; respeta movimiento reducido.",
+      "tradeoff": "La visual fija convierte cada pilar en un paso de la historia, con Fintech como capítulo propio. Compararlos requiere más desplazamiento; en pantallas pequeñas o sin movimiento cada capítulo tiene su diagrama estático.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-combined.html",
+      "title": "Living Infrastructure",
+      "description": "Excepciones para este artboard a DESIGN.md §8: entradas únicas de 20 px / 500 ms al 18 % visible (escalonado de 70 ms), H1 por líneas de 500 ms con 120 ms entre inicios, retícula al 12 % en un ciclo de 48 s, pulsos de 4,8 s (máximo cuatro), panel sticky con nodos y conectores que se dibujan en 500 ms, marquesina de capacidades de 42 s y elevación de 3 px / 180 ms en hover o foco. Solo se animan transform y opacity. Los bucles se pausan fuera de pantalla; hay control manual y alternativa estática para movimiento reducido.",
+      "tradeoff": "El hero conserva el diagrama de red y las tres historias comparten una visual fija en escritorio. Las fotos de racks, verificación móvil y ciudad acompañan sin reemplazar los diagramas; en pantallas pequeñas o con movimiento reducido, cada pilar muestra su propio esquema.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

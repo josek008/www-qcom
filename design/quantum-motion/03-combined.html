@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Voice, mobile and fintech integration for carriers and platforms, plus Lifeline growth services for eligible telecommunications carriers.">
+<title>Quantum Com · Living Infrastructure</title>
+<style>
+
+:root{
+  --green:#39FF39;--green-hover:#1FB51F;--green-light:#0E7A0E;--navy:#000033;
+  --panel:#0A0A45;--edge:#15155A;--ink:#B8BCD4;--muted:#5A607F;--paper:#F5F5F7;
+  --light-border:#E3E4EC;--white:#F5F5F5;--display:Montserrat,ui-sans-serif,system-ui,sans-serif;
+  --sans:Inter,ui-sans-serif,system-ui,sans-serif;--accent:var(--green);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font:400 1rem/1.6 var(--sans)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900}
+h2{font-size:clamp(2rem,4.3vw,3.5rem)}
+h3{font-size:1.25rem}
+p{max-width:65ch;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,summary{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:min(calc(100% - 48px),1200px);margin-inline:auto}
+.icon{width:24px;height:24px;flex:none;vertical-align:middle;color:var(--ink)}
+.glyph{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:8px;background:var(--panel)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:.875rem;line-height:1.3;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--ink)}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--accent);flex:none}
+.caption{font-size:.875rem;color:var(--ink);line-height:1.4}
+.rule{border-block-start:1px solid var(--edge)}
+.pad{padding-block:96px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;padding:12px;margin:0;clip-path:none;background:var(--navy);z-index:9}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.top{position:relative;z-index:2;background:var(--navy);border-block-end:1px solid var(--edge)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding-block:8px}
+.brand{display:inline-flex;align-items:center;width:max-content;flex:none}
+.brand svg{width:96px;height:auto;display:block}
+.topnav,.topactions{display:flex;align-items:center;gap:16px}
+.navlink{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ink);font-size:.875rem;font-weight:600}
+.navlink:hover,.navlink:focus-visible{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;display:flex;align-items:center;gap:4px;padding-inline:8px;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menulinks{position:absolute;top:100%;right:0;min-width:176px;max-height:70dvh;overflow:auto;padding:12px 16px;border:1px solid var(--edge);border-radius:16px;background:var(--panel)}
+.menulinks a{display:flex}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border:1px solid var(--ink);border-radius:10px;font-size:.875rem;font-weight:600;line-height:1.4;text-align:center}
+.btn:hover{background:var(--edge)}
+.primary{background:var(--green);color:var(--navy);border-color:transparent}
+.primary:hover{background:var(--green-hover)}
+.btn .icon{width:20px;height:20px;color:currentColor}
+.textlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;width:fit-content;font-weight:600;line-height:1.4}
+.textlink .icon{width:20px;height:20px;color:var(--accent)}
+.textlink:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{position:relative;isolation:isolate}
+.hero p:not(.eyebrow){font-size:1.125rem;margin-block:24px}
+.hero h1{margin-top:16px}
+.coverage{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;min-height:64px}
+.coverage ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0;padding:0;font-size:.875rem;font-weight:600}
+.coverage li:not(:last-child)::after{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--ink);margin:0 0 .2em 16px}
+.sectionhead{display:grid;gap:16px;margin-bottom:32px}
+.fig{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.fig .wire{fill:none;stroke:currentColor;stroke-width:1.5;stroke-opacity:.64;stroke-linecap:round;stroke-linejoin:round}
+.fig .box{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
+.fig .quiet{stroke-opacity:.25}
+.fig .hot{stroke:var(--green);stroke-opacity:.8}
+.fig text{fill:var(--ink);font:600 16px var(--sans);text-anchor:middle}
+.pulse{fill:var(--green);opacity:0}
+.offers section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 8%;border-block-start:1px solid var(--edge);padding-block:32px}
+.offers section+section{margin-top:48px}
+.offerintro h2{font-size:clamp(2rem,3vw,2.5rem);margin-top:12px}
+.offerintro p:not(.eyebrow){margin-block:16px 8px}
+.offeritems{margin:0;padding:0;list-style:none}
+.offeritems li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:16px 0}
+.offeritems li+li{border-top:1px solid var(--edge)}
+.offeritems p{margin-top:8px}
+.offeritems li:first-child{padding-top:0}
+.offers #fintech{padding:32px;border:1px solid var(--edge);border-radius:24px;background:var(--panel)}
+#fintech .glyph{background:var(--navy)}
+.detailsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.detail{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--edge);border-radius:16px}
+.detail h2{font-size:1.5rem;margin-top:24px}
+.detail p{margin-block:12px}
+.detail .textlink{margin-top:auto}
+.light{--accent:var(--green-light);background:var(--paper);color:var(--navy);border-color:var(--light-border);color-scheme:light}
+.light p,.light .icon:not(.textlink .icon){color:var(--muted)}
+.light .glyph{background:var(--paper);border-color:var(--light-border)}
+.closing{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:48px;background:var(--panel);border:1px solid var(--edge);border-radius:24px;overflow:hidden}
+.closing h2{font-size:clamp(2rem,4vw,3.5rem)}
+.closing p{margin-top:12px}
+.footergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:48px}
+.footergrid strong{display:block;margin-bottom:8px}
+.footergrid .navlink{display:flex;width:fit-content}
+address{font-style:normal;overflow-wrap:anywhere}
+.footline{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:16px}
+.footline a{margin-right:16px}
+.pause{display:none;cursor:pointer;background:var(--navy);color:var(--ink);border-color:var(--ink)}
+.pause:hover,.pause:focus-visible{color:var(--white)}
+.motion .pause{display:inline-flex}
+.pausearea{margin-block:16px 0}
+@media(max-width:1023px){
+  .topnav,.lang{display:none}.menu{display:block}
+  .offers section{grid-template-columns:1fr;gap:24px}
+  .closing{grid-template-columns:1fr}
+}
+@media(max-width:767px){
+  .wrap{width:calc(100% - 32px)}
+  .pad{padding-block:64px}
+  .detailsgrid{grid-template-columns:1fr;gap:16px}
+  .footergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coverage{padding-block:12px}
+  .coverage ul{column-gap:8px}
+  .coverage li:not(:last-child)::after{margin-left:8px}
+  .closing{padding:24px}
+}
+@media(max-width:420px){
+  .topbar,.topactions{gap:4px}
+  .brand svg{width:76px}
+  .topactions .btn{padding-inline:8px}
+  .offers #fintech{padding:24px 16px}
+  .footergrid{grid-template-columns:1fr}
+}
+.hero{overflow:hidden;border-block-end:0}
+.hero-inner{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;min-height:640px;padding-block:64px}
+.hero-copy{z-index:1}
+.headline-line{display:block}
+.lattice{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 14%,var(--navy) 80%)}
+.lattice::before{content:"";position:absolute;inset:-64px;background:repeating-linear-gradient(0deg,transparent 0 31px,var(--ink) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--ink) 31px 32px);opacity:.12}
+.blueprint{padding:16px 24px 20px;border:1px solid var(--edge);border-radius:24px;background:color-mix(in srgb,var(--navy) 88%,transparent)}
+.blueprint figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-block:12px 4px;border-top:1px solid var(--edge)}
+.blueprint .fig text{font-size:18px}
+.schematic .plate{fill:var(--panel);stroke:var(--edge);stroke-width:1.5}
+.schematic .hub{fill:var(--panel);stroke:var(--green);stroke-width:1.5}
+.schematic .port{fill:var(--green)}
+.depth-heading{display:grid;grid-template-columns:3fr 2fr;align-items:end;gap:24px;margin-bottom:32px}
+.depth-heading h2{margin-top:12px}
+.depth-heading .caption{max-width:40ch}
+.story-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 8%;align-items:start}
+.story-stage{display:none;position:sticky;top:24px;grid-column:2;grid-row:1;min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:24px;padding:24px}
+.story-stagesvg{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.stage-grid{fill:none;stroke:var(--ink);stroke-opacity:.16}
+.stage-line{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene{opacity:0}
+.story-stage[data-stage="0"] .scene-0,.story-stage[data-stage="1"] .scene-1,.story-stage[data-stage="2"] .scene-2{opacity:1}
+.stage-node{color:var(--ink)}
+.stage-node rect{fill:var(--navy);stroke:var(--ink);stroke-width:1.5}
+.stage-node .middle rect{stroke:var(--green)}
+.story-stage[data-stage="0"] .n-a{transform:translate(87px,148px)}
+.story-stage[data-stage="0"] .n-b{transform:translate(258px,148px)}
+.story-stage[data-stage="0"] .n-c{transform:translate(434px,148px)}
+.story-stage[data-stage="1"] .n-a{transform:translate(89px,198px)}
+.story-stage[data-stage="1"] .n-b{transform:translate(258px,78px)}
+.story-stage[data-stage="1"] .n-c{transform:translate(432px,198px)}
+.story-stage[data-stage="2"] .n-a{transform:translate(89px,90px)}
+.story-stage[data-stage="2"] .n-b{transform:translate(258px,150px)}
+.story-stage[data-stage="2"] .n-c{transform:translate(432px,210px)}
+.stage-cap{display:none;border-block-start:1px solid var(--edge);padding-top:16px;min-height:92px}
+.stage-cap b{display:block;margin-top:4px;color:var(--white);font:800 1.25rem/1.3 var(--display)}
+.story-stage[data-stage="0"] .cap-0,.story-stage[data-stage="1"] .cap-1,.story-stage[data-stage="2"] .cap-2{display:block}
+.stories{grid-column:1/-1;grid-row:1;min-width:0}
+.story{display:grid;align-content:center;gap:12px;border-block-start:1px solid var(--edge);padding-block:32px}
+.story h3{font-size:clamp(1.5rem,3vw,2.5rem)}
+.story .mini{max-width:416px;padding:8px;background:var(--panel);border:1px solid var(--edge);border-radius:16px}
+.story .mini text{font-size:18px}
+.story .step{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);font-size:.875rem}
+.story .step span{display:inline-block;width:24px;height:1px;background:var(--green)}
+.visual-labels{color:var(--ink);font-size:.875rem}
+.strip{border-block:1px solid var(--edge);background:var(--panel);padding-block:16px;overflow:hidden}
+.strip-inner{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.strip ul,.ribbon{display:flex;align-items:center;gap:12px 24px;margin:0;padding:0;list-style:none;color:var(--ink);font-weight:600}
+.strip ul{flex-wrap:wrap}
+.strip li::before,.ribbon span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+.ribbon-window{display:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,var(--navy) 8%,var(--navy) 92%,transparent)}
+.ribbon{width:max-content;gap:0;white-space:nowrap}
+.ribbon span{display:inline-block;margin-right:24px}
+.strip+.offers{padding-top:96px}
+
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.hero-inner{isolation:isolate}
+.lattice{mask-image:linear-gradient(90deg,transparent,var(--navy) 70%)}
+.blueprint{overflow:hidden;padding-top:0}
+.blueprint figcaption{padding-inline:4px}
+.photo{position:relative;isolation:isolate;overflow:hidden;background:var(--panel);border-radius:8px}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:luminosity}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(0 0 51 / .12),rgb(0 0 51 / .56));pointer-events:none}
+.rack-photo{height:clamp(96px,11vw,144px);margin-inline:-24px;border-radius:0;border-bottom:1px solid var(--edge)}
+.rack-photo img{object-position:50% 42%}
+.phone-photo{height:clamp(160px,22vw,248px);margin-top:16px}
+.city-photo{width:100%;height:132px;margin-bottom:16px}
+.city-photo img{object-position:50% 68%}
+.story .mini text{font-size:18px}
+.stage-line{stroke-opacity:.84}
+.route-reveal{transform-box:fill-box;transform-origin:left center}
+.ribbon{gap:0}
+.ribbon-set{display:flex;flex:none}
+.ribbon span{margin-inline:0 24px}
+@keyframes section-in{from{opacity:.84;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes line-in{from{opacity:.72;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate(32px,-32px)}}
+@keyframes slide-keywords{to{transform:translateX(-50%)}}
+@keyframes draw-connection{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .motion:not(.paused) .arrived{animation:section-in 500ms var(--ease-out) var(--delay,0ms) both}
+  .motion.hero-intro .headline-line{animation:line-in 500ms var(--ease-out) calc(var(--line) * 120ms) both}
+  .motion .lattice::before{animation:drift 48s linear infinite paused}
+  .motion:not(.paused,.suspended) .lattice.live::before{animation-play-state:running}
+  .motion:not(.paused) .story-stage :is(.stage-node,.scene){transition:transform 500ms var(--ease-out),opacity 180ms ease}
+  .motion:not(.paused) .story-stage[data-stage="0"][data-drawn] #route-0 .route-reveal,
+  .motion:not(.paused) .story-stage[data-stage="1"][data-drawn] #route-1 .route-reveal,
+  .motion:not(.paused) .story-stage[data-stage="2"][data-drawn] #route-2 .route-reveal{animation:draw-connection 500ms var(--ease-out) both}
+  .motion:not(.paused) .strip.ribbon-ready .ribbon-window{display:block}
+  .motion:not(.paused) .strip.ribbon-ready ul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .motion .ribbon{animation:slide-keywords 42s linear infinite paused}
+  .motion:not(.paused,.suspended) .strip.live .ribbon{animation-play-state:running}
+  .motion:not(.paused) :is(.glyph .icon,.textlink .icon,.btn:not(.pause)){transition:transform 180ms var(--ease-out)}
+  .motion:not(.paused) :is(.btn:not(.pause),.textlink .icon):is(:hover,:focus-visible),
+  .motion:not(.paused) .textlink:is(:hover,:focus-visible) .icon,
+  .motion:not(.paused) :is(article,li):is(:hover,:focus-within)>.glyph .icon{transform:translateY(-3px)}
+}
+@media(min-width:1024px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
+  .motion .story-stage{display:block}
+  .motion .stories{grid-column:1}
+  .motion .story{min-height:clamp(320px,56vh,520px)}
+  .motion .story .mini{display:none}
+}
+@media(min-width:1024px) and (max-width:1199px){.hero h1{font-size:3.5rem}}
+@media(max-width:1023px){
+  .hero-inner{grid-template-columns:1fr;gap:32px;min-height:0}
+  .blueprint{max-width:624px;width:100%}
+}
+@media(max-width:767px){
+  .depth-heading,.story-layout,.strip-inner{grid-template-columns:1fr;gap:16px}
+  .strip+.offers{padding-top:64px}
+}
+@media(max-width:420px){.blueprint .fig text{font-size:23px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .motion .pause,.story-stage,.ribbon-window,.pulse{display:none!important}
+  .story .mini{display:block}
+}
+</style>
+</head><body>
+<svg class="defs" aria-hidden="true"><defs><symbol id="brand-logo" viewBox="102.79029846191406 254.6234893798828 866.6000366210938 560.4430541992188">
+      <g transform="translate(337.20864453703695, 254.6234964321829) scale(1.272)" opacity="1">
+      <g height="400.68" width="400.679922408" transform="rotate(0)">
+                  
+          <g>
+                          <linearGradient id="brand-gradient" gradientUnits="userSpaceOnUse" x1="65.7186127" y1="54.0275574" x2="274.7460327" y2="289.6808777">
+                                  <stop offset="0" style="stop-color:rgba(57, 255, 57, 1)"></stop>
+                  <stop offset="1" style="stop-color:rgba(31, 181, 31, 1)"></stop>
+                              </linearGradient>
+              <path fill="url(#brand-gradient)" d="M236.249939,315v-78.7499847h78.75v0.0000763C314.999939,279.7424622,279.7424011,315,236.2500153,315		H236.249939z M236.2500153,0h-0.0000763H78.7499847h-0.0000763C35.2575378,0,0,35.2575378,0,78.7499084v0.0000763v157.5000305		v0.0000763C0,279.7424622,35.2575378,315,78.7499084,315h0.0000763h78.7499847l78.7499695-78.7499847H78.7499847V78.7499847		H236.249939v157.5000305l78.75-78.7500458V78.7499847v-0.0000763C314.999939,35.2575378,279.7424011,0,236.2500153,0z"></path>
+                      </g>
+              </g>
+    </g>
+    <g transform="rotate(0)" opacity="1">
+      <g fill="rgba(245, 245, 245, 1)" transform="translate(101.05030074103689, 681.8764964321829)">
+                  <path d="M85.85 108.18C81.19 111.55 76.07 113.76 72.82 113.76C70.14 113.76 67.82 112.25 66.07 109.92C81.43 103.53 91.31 89.34 91.31 71.77C91.31 47.69 72.47 30.24 46.53 30.24C20.59 30.24 1.74 47.58 1.74 71.77C1.74 95.04 19.08 112.25 43.27 113.65C47.58 125.51 57.58 133.19 69.91 133.19C78.40 133.19 88.52 129.58 94.80 124.12ZM29.43 71.89C29.43 60.72 37.46 52.69 46.88 52.69C56.18 52.69 63.63 60.72 63.63 71.89C63.63 83.05 56.18 91.31 46.88 91.31C37.57 91.31 29.43 83.05 29.43 71.89ZM167.39 48.97L141.21 48.97L141.21 80.49C141.21 86.66 138.19 90.73 133.42 90.73C129.23 90.73 126.44 87.36 126.44 82.01L126.44 48.97L100.27 48.97L100.27 89.57C100.27 104.22 109.46 113.76 122.49 113.76C130.63 113.76 137.03 110.16 141.21 103.76L141.21 112.60L167.39 112.60ZM214.03 47.81C204.61 47.81 193.44 50.02 182.63 53.97L188.44 71.42C195.65 68.75 202.98 67.35 207.75 67.35C214.15 67.35 217.52 69.91 217.64 74.33L203.10 74.33C186.93 74.56 178.44 81.19 178.44 93.76C178.44 105.85 186.23 113.76 199.72 113.76C207.87 113.76 213.92 110.85 217.64 105.74L217.64 112.60L243.35 112.60L243.35 71.42C243.35 56.42 232.41 47.81 214.03 47.81ZM208.80 97.13C205.08 97.13 202.98 95.04 202.98 91.55C202.98 88.17 204.96 86.43 208.57 86.43L217.64 86.43L217.64 92.24C215.54 95.38 212.17 97.13 208.80 97.13ZM302.79 47.81C294.41 47.81 287.78 51.53 283.48 58.04L283.48 48.97L257.30 48.97L257.30 112.60L283.48 112.60L283.48 81.08C283.48 74.91 286.73 70.84 291.85 70.84C296.39 70.84 299.41 74.21 299.41 79.56L299.41 112.60L325.59 112.60L325.59 72.00C325.59 57.35 316.16 47.81 302.79 47.81ZM380.49 91.89C378.51 92.71 375.95 93.52 373.74 93.52C370.72 93.52 368.86 91.43 368.86 88.17L368.86 68.98L383.75 68.98L383.75 52.46L368.86 52.46L368.86 34.66L342.80 34.66L342.80 52.46L334.08 52.46L334.08 68.98L342.80 68.98L342.80 92.13C342.80 105.39 352.22 113.88 366.76 113.76C373.51 113.76 380.72 112.25 384.91 109.81ZM461.33 48.97L435.16 48.97L435.16 80.49C435.16 86.66 432.14 90.73 427.37 90.73C423.18 90.73 420.39 87.36 420.39 82.01L420.39 48.97L394.22 48.97L394.22 89.57C394.22 104.22 403.40 113.76 416.43 113.76C424.58 113.76 430.97 110.16 435.16 103.76L435.16 112.60L461.33 112.60ZM563.58 47.81C554.04 47.81 546.83 52.81 542.76 61.42C539.39 52.93 531.82 47.81 522.17 47.81C513.91 47.81 507.51 51.53 503.21 57.93L503.21 48.97L477.04 48.97L477.04 112.60L503.21 112.60L503.21 81.08C503.21 74.91 506.35 70.84 511.24 70.84C515.54 70.84 518.45 74.21 518.45 79.56L518.45 112.60L544.62 112.60L544.62 81.08C544.62 74.91 547.76 70.84 552.65 70.84C556.95 70.84 559.86 74.21 559.86 79.56L559.86 112.60L586.03 112.60L586.03 72.00C586.03 57.35 576.72 47.81 563.58 47.81ZM638.84 30.24C613.25 30.24 594.64 47.69 594.64 71.65C594.64 95.97 612.78 113.76 637.79 113.76C650.36 113.76 664.20 107.37 673.27 97.48L657.68 80.84C652.33 86.54 645.01 90.15 639.19 90.15C629.42 90.15 622.32 82.24 622.32 71.31C622.32 60.49 629.42 52.69 639.19 52.69C645.47 52.69 652.80 57.00 657.68 63.63L673.27 45.13C664.90 36.06 651.29 30.24 638.84 30.24ZM712.36 48.04C690.49 48.04 676.41 60.84 676.41 80.73C676.41 100.62 690.49 113.53 712.36 113.53C734.22 113.53 748.30 100.62 748.30 80.73C748.30 60.84 734.22 48.04 712.36 48.04ZM712.36 68.75C718.17 68.75 721.89 73.63 721.89 81.08C721.89 88.52 718.17 93.41 712.36 93.41C706.54 93.41 702.82 88.52 702.82 81.08C702.82 73.63 706.54 68.75 712.36 68.75ZM845.89 47.81C836.36 47.81 829.14 52.81 825.07 61.42C821.70 52.93 814.14 47.81 804.48 47.81C796.22 47.81 789.83 51.53 785.52 57.93L785.52 48.97L759.35 48.97L759.35 112.60L785.52 112.60L785.52 81.08C785.52 74.91 788.66 70.84 793.55 70.84C797.85 70.84 800.76 74.21 800.76 79.56L800.76 112.60L826.93 112.60L826.93 81.08C826.93 74.91 830.07 70.84 834.96 70.84C839.26 70.84 842.17 74.21 842.17 79.56L842.17 112.60L868.34 112.60L868.34 72.00C868.34 57.35 859.04 47.81 845.89 47.81Z"></path>
+              </g>
+    </g>
+  </symbol><symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol><symbol id="icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol><symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2z"/></symbol><symbol id="icon-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m-7 5v-5h14v5"/></symbol><symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20m-15 5h4"/></symbol><symbol id="icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/><path d="M8 11h8"/></symbol><symbol id="icon-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 8v7a4 4 0 0 0 4 4h7m-8-14h7a4 4 0 0 1 4 4v2m-3-1 3 3 3-3"/></symbol><symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10Z"/></symbol><symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7Zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol><symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-3-11a4 4 0 0 1 0 8"/><circle cx="9" cy="8" r="4"/></symbol><symbol id="icon-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4m-8.4 0a6 6 0 0 1 0-8.4m11.3-2.9a10 10 0 0 1 0 14.2m-14.2 0a10 10 0 0 1 0-14.2"/></symbol><symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></symbol></defs></svg>
+<a class="skip sr" href="#main">Skip to content</a><header class="top" id="top"><div class="wrap topbar"><a class="brand" href="#top" aria-label="Quantum Com home"><svg viewBox="0 0 866.6000366210938 560.4430541992188" aria-hidden="true"><use href="#brand-logo" width="866.6000366210938" height="560.4430541992188"/></svg></a><nav class="topnav" aria-label="Primary"><a class="navlink" href="#solutions">Solutions</a><a class="navlink" href="#fintech">Fintech</a><a class="navlink" href="#lifeline">Lifeline</a><a class="navlink" href="#industries">Industries</a><a class="navlink" href="#compliance">Compliance</a><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/blog/">Blog</a></nav><div class="topactions"><a class="navlink lang" lang="es" aria-label="Español" href="/es/">ES</a><a href="/contact/" class="btn primary">Contact Sales</a><details class="menu"><summary class="navlink">Menu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-chevron"/></svg></summary><nav class="menulinks" aria-label="Primary mobile"><a class="navlink" href="#solutions">Solutions</a><a class="navlink" href="#fintech">Fintech</a><a class="navlink" href="#lifeline">Lifeline</a><a class="navlink" href="#industries">Industries</a><a class="navlink" href="#compliance">Compliance</a><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/blog/">Blog</a><a class="navlink" href="/es/">Español (ES)</a></nav></details></div></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="lattice" data-live aria-hidden="true"></div><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">Quantum Com</p><h1><span class="headline-line" style="--line:0">Smart telecom</span> <span class="headline-line" style="--line:1">meets financial</span> <span class="headline-line" style="--line:2">infrastructure.</span></h1><p>Integrate fintech services through third parties and provision voice and mobile services for CLECs and MVNOs.</p><div class="actions"><a href="/contact/" class="btn primary">Contact Sales<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a><a href="#solutions" class="btn secondary">Explore Solutions<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-down"/></svg></a></div><div class="pausearea"><button class="btn pause" type="button">Pause motion</button></div></div><figure class="blueprint"><div class="photo rack-photo"><img src="photos/17323801.jpg" width="1600" height="1068" alt="" decoding="async"></div><svg class="fig schematic" data-live viewBox="0 0 560 348" role="img" aria-label="Illustrative routing schematic connecting carriers, platforms and ETC operations"><path class="wire quiet" d="M16 36H544M16 112H544M16 176H544M16 240H544M16 304H544M64 20V328M128 20V328M192 20V328M256 20V328M320 20V328M384 20V328M448 20V328M512 20V328"/><path class="wire quiet" d="M27 151H150L196 105V54L225 25H379Q401 25 401 47V110L354 157M116 321H296Q310 321 310 307V232M357 188H479L535 244V300"/><path class="wire hot" d="M68 176H166Q184 176 184 158V112L222 74H292Q328 74 328 110V132"/><path class="pulse-route" fill="none" d="M68 176H166Q184 176 184 158V112L222 74H292Q328 74 328 110V132"/><path class="wire hot" d="M312 172H388Q410 172 410 150V102L454 58H494"/><path class="pulse-route" fill="none" d="M312 172H388Q410 172 410 150V102L454 58H494"/><path class="wire hot" d="M314 200H420L454 234H502"/><path class="pulse-route" fill="none" d="M314 200H420L454 234H502"/><path class="wire quiet" d="M267 208V267Q267 286 248 286H127L82 241H38"/><path class="wire quiet" d="M330 211L367 248V281Q367 300 386 300H480"/><path class="plate" d="M238 114H312Q348 114 348 150V188L306 231H238Q202 231 202 195V150Q202 114 238 114Z"/><path class="hub" d="M244 126H306Q336 126 336 156V183L300 219H244Q214 219 214 189V156Q214 126 244 126Z"/><use href="#icon-network" x="250" y="150" width="50" height="50"/><circle class="port" cx="224" cy="71" r="3"/><circle class="port" cx="410" cy="125" r="3"/><circle class="port" cx="454" cy="234" r="3"/><rect class="box" x="44" y="152" width="48" height="48" rx="12"/><use href="#icon-phone" x="56" y="164" width="24" height="24"/><text x="68" y="222">Carriers</text><rect class="box" x="470" y="34" width="48" height="48" rx="12"/><use href="#icon-workflow" x="482" y="46" width="24" height="24"/><text x="494" y="104">Platforms</text><rect class="box" x="478" y="210" width="48" height="48" rx="12"/><use href="#icon-users" x="490" y="222" width="24" height="24"/><text x="502" y="280">ETCs</text></svg><figcaption><p class="eyebrow">Network routes</p><span class="caption">Illustrative schematic</span></figcaption></figure></div></section>
+<div class="rule"><div class="wrap coverage"><p class="eyebrow">Markets served</p><ul aria-label="Markets served"><li>United States</li><li>Spain</li><li>Mexico</li><li>Colombia</li></ul></div></div>
+<section id="solutions" class="wrap pad"><div class="depth-heading" data-reveal><div><p class="eyebrow">Solutions</p><h2>Telecom, fintech and Lifeline</h2></div><p class="caption">Three ways to work with Quantum Com, from carrier connectivity to fintech integration and ETC operations.</p></div><div class="story-layout"><div class="stories"><article class="story" id="pillar-telecom" data-step="0" data-reveal><div class="step"><span></span>01 / 03</div><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-network"/></svg></span><h3>Telecom</h3><p>Connect carrier networks with wholesale voice, CLEC interconnection and MVNO provisioning.</p><span class="sr">Call routing: Carrier → SIP routing → Destination.</span><svg class="fig mini" data-live viewBox="0 0 360 146" aria-hidden="true"><path class="wire quiet" d="M24 36H336M24 112H336M60 20V114M180 20V114M300 20V114"/><path class="wire hot" d="M60 74H96Q108 74 108 62V54L126 36H166Q180 36 180 50V74H300"/><path class="pulse-route" fill="none" d="M60 74H96Q108 74 108 62V54L126 36H166Q180 36 180 50V74H300"/><rect class="box" x="38" y="52" width="44" height="44" rx="11"/><use href="#icon-phone" x="48" y="62" width="24" height="24"/><text x="60" y="132">Carrier</text><rect class="box" x="158" y="52" width="44" height="44" rx="11"/><use href="#icon-network" x="168" y="62" width="24" height="24"/><text x="180" y="132">SIP routing</text><rect class="box" x="278" y="52" width="44" height="44" rx="11"/><use href="#icon-phone" x="288" y="62" width="24" height="24"/><text x="300" y="132">Destination</text></svg><a href="/pricing/" class="textlink">Request a Quote<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></article><article class="story" id="pillar-fintech" data-step="1" data-reveal><div class="step"><span></span>02 / 03</div><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-card"/></svg></span><h3>Fintech</h3><p>We provision fintech platforms and integrate payments and embedded finance through third parties.</p><span class="sr">Phone verification: Sign-up → SMS / Flash Call → Phone check.</span><svg class="fig mini" data-live viewBox="0 0 360 146" aria-hidden="true"><path class="wire quiet" d="M24 36H336M24 112H336M60 20V114M180 20V114M300 20V114"/><path class="wire hot" d="M60 74H114L144 104H216L246 74H300"/><path class="pulse-route" fill="none" d="M60 74H114L144 104H216L246 74H300"/><rect class="box" x="38" y="52" width="44" height="44" rx="11"/><use href="#icon-users" x="48" y="62" width="24" height="24"/><text x="60" y="132">Sign-up</text><rect class="box" x="158" y="52" width="44" height="44" rx="11"/><use href="#icon-message" x="168" y="62" width="24" height="24"/><text x="180" y="132">SMS / Flash Call</text><rect class="box" x="278" y="52" width="44" height="44" rx="11"/><use href="#icon-check" x="288" y="62" width="24" height="24"/><text x="300" y="132">Phone check</text></svg><a href="/contact/?interest=Fintech" class="textlink">Discuss an Integration<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></article><article class="story" id="pillar-lifeline" data-step="2" data-reveal><div class="step"><span></span>03 / 03</div><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-pin"/></svg></span><h3>Lifeline</h3><p>Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.</p><span class="sr">ETC customer journey: Market launch → Activation → Retention.</span><svg class="fig mini" data-live viewBox="0 0 360 146" aria-hidden="true"><path class="wire quiet" d="M24 36H336M24 112H336M60 20V114M180 20V114M300 20V114"/><path class="wire hot" d="M60 74H100L132 50H180L214 74H234L264 54H300V74"/><path class="pulse-route" fill="none" d="M60 74H100L132 50H180L214 74H234L264 54H300V74"/><rect class="box" x="38" y="52" width="44" height="44" rx="11"/><use href="#icon-pin" x="48" y="62" width="24" height="24"/><text x="60" y="132">Market launch</text><rect class="box" x="158" y="52" width="44" height="44" rx="11"/><use href="#icon-users" x="168" y="62" width="24" height="24"/><text x="180" y="132">Activation</text><rect class="box" x="278" y="52" width="44" height="44" rx="11"/><use href="#icon-phone" x="288" y="62" width="24" height="24"/><text x="300" y="132">Retention</text></svg><a href="/contact/?interest=Lifeline" class="textlink">Discuss Your Lifeline Market Launch<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></article></div><div class="story-stage" data-live data-stage="0" aria-hidden="true"><svg class="story-stagesvg" viewBox="0 0 520 288"><defs><clipPath id="route-0"><rect class="route-reveal" width="520" height="288"/></clipPath><clipPath id="route-1"><rect class="route-reveal" width="520" height="288"/></clipPath><clipPath id="route-2"><rect class="route-reveal" width="520" height="288"/></clipPath></defs><path class="stage-grid" d="M20 40H500M20 92H500M20 144H500M20 196H500M20 248H500M52 24V264M121 24V264M190 24V264M260 24V264M329 24V264M398 24V264M467 24V264"/><g class="scene scene-0"><path class="stage-grid" d="M87 148V94Q87 72 109 72H191L221 102H355L391 72H434V148"/><g clip-path="url(#route-0)"><path class="stage-line pulse-route" d="M87 148H194Q226 148 258 148H434"/></g></g><g class="scene scene-1"><path class="stage-grid" d="M89 198V236H432V198"/><g clip-path="url(#route-1)"><path class="stage-line pulse-route" d="M89 198H139L225 78H258H288L381 198H432"/></g></g><g class="scene scene-2"><path class="stage-grid" d="M89 90V210Q89 236 114 236H395L432 210"/><g clip-path="url(#route-2)"><path class="stage-line pulse-route" d="M89 90H164L224 150H258H308L368 210H432"/></g></g><g class="stage-node n-a"><g class=""><rect x="-34" y="-34" width="68" height="68" rx="17"/><use href="#icon-phone" class="scene scene-0" x="-16" y="-16" width="32" height="32"/><use href="#icon-users" class="scene scene-1" x="-16" y="-16" width="32" height="32"/><use href="#icon-pin" class="scene scene-2" x="-16" y="-16" width="32" height="32"/></g></g><g class="stage-node n-b"><g class="middle"><rect x="-34" y="-34" width="68" height="68" rx="17"/><use href="#icon-network" class="scene scene-0" x="-16" y="-16" width="32" height="32"/><use href="#icon-message" class="scene scene-1" x="-16" y="-16" width="32" height="32"/><use href="#icon-users" class="scene scene-2" x="-16" y="-16" width="32" height="32"/></g></g><g class="stage-node n-c"><g class=""><rect x="-34" y="-34" width="68" height="68" rx="17"/><use href="#icon-phone" class="scene scene-0" x="-16" y="-16" width="32" height="32"/><use href="#icon-check" class="scene scene-1" x="-16" y="-16" width="32" height="32"/><use href="#icon-phone" class="scene scene-2" x="-16" y="-16" width="32" height="32"/></g></g></svg><div class="stage-cap cap-0"><span class="caption">Illustrative schematic · Telecom</span><b>Call routing</b><span class="visual-labels">Carrier → SIP routing → Destination</span></div><div class="stage-cap cap-1"><span class="caption">Illustrative schematic · Fintech</span><b>Phone verification</b><span class="visual-labels">Sign-up → SMS / Flash Call → Phone check</span></div><div class="stage-cap cap-2"><span class="caption">Illustrative schematic · Lifeline</span><b>ETC customer journey</b><span class="visual-labels">Market launch → Activation → Retention</span></div></div></div></section>
+<div class="strip" data-live><div class="wrap strip-inner"><p class="eyebrow">Capabilities</p><ul aria-label="Capability keywords"><li>Wholesale VoIP</li><li>CLEC interconnection</li><li>MVNO provisioning</li><li>SIP trunking</li><li>Phone verification</li><li>Flash Call</li><li>STIR/SHAKEN</li><li>OSS/BSS integration</li><li>Traffic analytics</li></ul><div class="ribbon-window" aria-hidden="true"></div></div></div>
+<div class="wrap offers pad"><section id="provisioning" data-reveal><div class="offerintro"><p class="eyebrow">Carrier services</p><h2>Voice and provisioning for carriers</h2><p>We handle DID setup, assignment and porting for CLECs, configure SIP trunks and routing, and activate interconnected services.</p><a href="/solutions/" class="textlink">Explore telecom solutions<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></div><ol class="offeritems"><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-phone"/></svg></span><div><h3>Wholesale VoIP</h3><p>Connect to other carriers to complete outbound calls beyond your own network.</p></div></li><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-network"/></svg></span><div><h3>MVNO provisioning</h3><p>Connect your OSS/BSS to automate mobile line activation via API. Our operations team helps resolve incidents after launch.</p></div></li></ol></section><section id="fintech" data-reveal><div class="offerintro"><p class="eyebrow">Fintech</p><h2>Fintech integration and provisioning</h2><p>Integrate payments and embedded finance through third parties using their APIs. We also connect phone verification to your sign-up flow.</p><a href="/fintech/" class="textlink">Explore fintech integrations<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a><div class="photo phone-photo"><img src="photos/11341268.jpg" width="1600" height="1066" alt="Hands using a smartphone in low light." loading="lazy" decoding="async"></div></div><ol class="offeritems"><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-message"/></svg></span><div><h3>Phone verification</h3><p>Check access to a phone number with a text message or a one-time code via Flash Call.</p></div></li><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-workflow"/></svg></span><div><h3>Payment workflows</h3><p>Connect your application to a payment provider so customers can start a transaction within your product.</p></div></li></ol></section><section id="lifeline" data-reveal><div class="offerintro"><p class="eyebrow">ETC services</p><h2>Lifeline growth for eligible telecommunications carriers</h2><p>Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.</p><a href="/lifeline/" class="textlink">Explore Lifeline services<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></div><ol class="offeritems"><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-pin"/></svg></span><div><h3>Market launch</h3><p>Introduce one plan in one service area with local campaigns and bilingual materials.</p></div></li><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-users"/></svg></span><div><h3>Acquisition and activation</h3><p>Check coverage, guide households through the carrier’s enrollment steps and follow up until activation.</p></div></li><li><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-phone"/></svg></span><div><h3>Customer care and retention</h3><p>Help with installation and first bills, and escalate unresolved issues to the carrier.</p></div></li></ol></section></div>
+<div class="wrap detailsgrid"><section data-reveal style="--delay:0ms" id="capabilities" class="detail "><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-layers"/></svg></span><h2>Network capabilities</h2><p>Automate provisioning through OSS/BSS integration and use traffic analytics to spot bottlenecks.</p><a href="/features/" class="textlink">Explore capabilities<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></section><section data-reveal style="--delay:70ms" id="compliance" class="detail light"><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-shield"/></svg></span><h2>Compliance</h2><p>Review how STIR/SHAKEN supports caller ID authentication and how DNO lists help flag misuse.</p><a href="/compliance/" class="textlink">Review compliance topics<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></section><section data-reveal style="--delay:140ms" id="industries" class="detail"><div class="photo city-photo"><img src="photos/13025339.jpg" width="1066" height="1600" alt="Aerial view of city streets lit up at night." loading="lazy" decoding="async"></div><span class="glyph"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-globe"/></svg></span><h2>Industries</h2><p>We serve businesses across the United States and in Spain, Mexico and Colombia. Availability depends on the service and location.</p><a href="/industries/" class="textlink">Explore industries<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a></section></div>
+<div class="wrap pad"><section class="closing" data-reveal><div><p class="eyebrow">Talk to sales</p><h2>What are you planning?</h2><p>Tell sales about an integration or a Lifeline launch, or request a telecom quote for your destinations and expected traffic.</p></div><div class="actions"><a href="/contact/" class="btn primary">Contact Sales<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ><use href="#icon-arrow"/></svg></a><a href="/pricing/" class="btn secondary">Request a Quote</a></div></section></div>
+</main>
+<footer class="rule"><div class="wrap"><nav class="footergrid" aria-label="Footer"><div><a class="brand" href="#top" aria-label="Quantum Com home"><svg viewBox="0 0 866.6000366210938 560.4430541992188" aria-hidden="true"><use href="#brand-logo" width="866.6000366210938" height="560.4430541992188"/></svg></a></div><div><strong>Solutions</strong><a class="navlink" href="#pillar-telecom">Telecom</a><a class="navlink" href="#pillar-fintech">Fintech</a><a class="navlink" href="#pillar-lifeline">Lifeline</a><a class="navlink" href="#capabilities">Capabilities</a></div><div><strong>Resources</strong><a class="navlink" href="#industries">Industries</a><a class="navlink" href="#compliance">Compliance</a><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/blog/">Blog</a></div><div><strong>Sales</strong><a class="navlink" href="/contact/">Contact Sales</a><address class="caption">3250 NE 1st Ave Unit 305<br>Miami, FL 33137, United States<a class="navlink" href="mailto:contact@quantumcom.tech">contact@quantumcom.tech</a><a class="navlink" href="tel:+17863953628">+1 786 395 3628</a></address><a class="navlink" href="/es/">Español (ES)</a></div></nav><div class="footline rule"><span class="caption">Quantum Com LLC</span><div><a class="navlink" href="/legal/">Legal</a><a class="navlink" href="/legal/privacy/">Privacy</a><a class="navlink" href="/legal/terms/">Terms</a></div></div></div></footer>
+<script>
+const root = document.documentElement;
+const preference = matchMedia("(prefers-reduced-motion: no-preference)");
+const pause = document.querySelector(".pause");
+const stage = document.querySelector(".story-stage");
+const chapters = [...document.querySelectorAll("[data-step]")];
+const strip = document.querySelector(".strip");
+let paused = false;
+let pending = false;
+
+document.querySelectorAll(".menu").forEach(menu => {
+  menu.addEventListener("click", event => { if (event.target.closest("a")) menu.open = false; });
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+});
+
+if ("IntersectionObserver" in window) {
+  const ribbon = document.createElement("div");
+  ribbon.className = "ribbon";
+  const set = document.createElement("div");
+  set.className = "ribbon-set";
+  for (const item of strip.querySelectorAll("li")) {
+    const word = document.createElement("span");
+    word.textContent = item.textContent;
+    set.append(word);
+  }
+  ribbon.append(set, set.cloneNode(true));
+  strip.querySelector(".ribbon-window").append(ribbon);
+  strip.classList.add("ribbon-ready");
+
+  const routes = [...document.querySelectorAll(".pulse-route")].map((path, index) => ({
+    path, index, owner:path.closest("[data-live]"), scene:path.closest(".scene"), animation:null
+  }));
+
+  // Sample each SVG route once. During playback, only the dot's transform and opacity change.
+  function makePulse({path,index}) {
+    const length = path.getTotalLength();
+    if (!length || !path.animate) return null;
+    const dot = document.createElementNS(path.namespaceURI, "circle");
+    dot.setAttribute("class", "pulse");
+    dot.setAttribute("r", "3.5");
+    path.after(dot);
+    const steps = 40;
+    const frames = Array.from({length:steps + 1}, (_, i) => {
+      const progress = i / steps;
+      const {x,y} = path.getPointAtLength(length * progress);
+      return {transform:"translate(" + x + "px," + y + "px)", opacity:Math.min(1,progress * 8,(1-progress) * 8)};
+    });
+    const animation = dot.animate(frames, {duration:4800, iterations:Infinity});
+    animation.pause();
+    animation.currentTime = index * 920 % 4800;
+    return animation;
+  }
+
+  function syncPulses() {
+    let playing = 0;
+    for (const route of routes) {
+      const {owner, scene} = route;
+      const active = preference.matches && !paused && !document.hidden && playing < 4 &&
+        owner.classList.contains("live") && owner.getClientRects().length > 0 &&
+        (!scene || scene.classList.contains("scene-" + stage.dataset.stage));
+      if (active) route.animation ??= makePulse(route);
+      if (!route.animation) continue;
+      route.animation.effect.target.style.visibility = active ? "visible" : "hidden";
+      if (active) {
+        playing++;
+        if (route.animation.playState !== "running") route.animation.play();
+      } else if (route.animation.playState === "running") route.animation.pause();
+    }
+  }
+
+  function updateStage() {
+    pending = false;
+    if (preference.matches && !document.hidden && stage.classList.contains("live") &&
+        stage.getClientRects().length > 0) {
+      const guide = Math.min(innerHeight * .48, 360);
+      let current = chapters[0];
+      for (const item of chapters) {
+        if (item.getBoundingClientRect().top <= guide) current = item;
+      }
+      stage.dataset.stage = current.dataset.step;
+      if (!paused) stage.dataset.drawn = "";
+    }
+    syncPulses();
+  }
+
+  function queueStage() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(updateStage);
+    }
+  }
+
+  function motionState() {
+    root.classList.toggle("motion", preference.matches);
+    root.classList.toggle("paused", paused);
+    root.classList.toggle("suspended", document.hidden);
+    if (paused || !preference.matches) {
+      root.classList.remove("hero-intro");
+      document.querySelectorAll(".arrived").forEach(el => el.classList.remove("arrived"));
+      delete stage.dataset.drawn;
+    }
+    pause.textContent = paused ? "Resume motion" : "Pause motion";
+    syncPulses();
+    queueStage();
+  }
+
+  const onScreen = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      target.classList.toggle("live", isIntersecting && intersectionRatio > 0);
+    }
+    queueStage();
+  });
+  document.querySelectorAll("[data-live]").forEach(el => onScreen.observe(el));
+
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio < .18) continue;
+      if (preference.matches && !paused && !document.hidden) target.classList.add("arrived");
+      reveal.unobserve(target);
+    }
+  }, {threshold:.18});
+  document.querySelectorAll("[data-reveal]").forEach(el => reveal.observe(el));
+  const lastLine = document.querySelector(".headline-line:last-child");
+  lastLine.addEventListener("animationend", () => root.classList.remove("hero-intro"));
+  if (preference.matches && !document.hidden) root.classList.add("hero-intro");
+
+  pause.addEventListener("click", () => { paused = !paused; motionState(); });
+  preference.addEventListener("change", motionState);
+  document.addEventListener("visibilitychange", motionState);
+  addEventListener("scroll", queueStage, {passive:true});
+  addEventListener("resize", queueStage);
+  motionState();
+}
+</script>
+</body></html>
