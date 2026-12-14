@@ -1,5 +1,5 @@
 ---
-import { copy, pillars, type Language } from '../i18n/home';
+import { copy, homeLinks, type Language } from '../i18n/home';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import Button from './Button.astro';
@@ -7,6 +7,9 @@ import Resources from './Resources.astro';
 interface Props { lang: Language }
 const {lang} = Astro.props;
 const t = copy[lang];
+const links = homeLinks[lang];
+const products = [[links.solutions, t.solutions], [links.features, t.features]];
+const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
 ---
 <header class="border-y border-qc-navy-800">
   <div class="wrap flex flex-wrap items-center justify-between gap-3 py-5 text-sm font-semibold">
@@ -15,20 +18,19 @@ const t = copy[lang];
       <details>
         <summary class="nav-item">{t.solutions} ▾</summary>
         <div class="pop left-0">
-          {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+          {products.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
         </div>
       </details>
-      {pillars.slice(1).map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+      {pillars.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
       <Resources lang={lang} />
     </nav>
     <div class="flex items-center gap-3 xl:gap-6 max-lg:ml-auto">
       <div class="hidden lg:block"><LanguageSelector lang={lang} /></div>
-      <Button interest="" class="max-sm:px-3 max-sm:py-2">{t.contact}</Button>
+      <Button href={links.contact} class="max-sm:px-3 max-sm:py-2">{t.contact}</Button>
       <details class="lg:hidden">
         <summary class="nav-item">{t.menu} ▾</summary>
         <nav class="pop right-0">
-          <a class="nav-item" href="#solutions">{t.solutions}</a>
-          {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+          {[...products,...pillars].map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
           <Resources lang={lang} />
           <LanguageSelector lang={lang} />
         </nav>

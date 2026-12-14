@@ -1,6 +1,7 @@
 ---
-import { routes, type Language } from '../i18n/home';
+import { alternates, type Language } from '../i18n/home';
 interface Props { lang: Language }
+const routes = alternates(Astro.props.lang, Astro.url.pathname);
 ---
 <div class="inline-flex items-center gap-1 text-sm font-semibold">
   {Object.entries(routes).map(([code, href]) => <>

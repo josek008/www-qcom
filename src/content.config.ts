@@ -24,7 +24,19 @@ const offer = section.extend({
   items: z.array(summary).min(1),
 });
 
+const product = summary.extend({ status: z.enum(['proposed', 'available']) });
 export const collections = {
+  pages: defineCollection({
+    loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
+    schema: summary.extend({
+      lang: z.enum(['en','es']),
+      page: z.enum(['solutions','features','fintech']),
+      groups: z.array(z.object({
+        title: text,
+        items: z.array(product).min(1),
+      })).min(1),
+    }),
+  }),
   home: defineCollection({
     loader: glob({ base: './src/content/home', pattern: '*.md' }),
     schema: z.object({

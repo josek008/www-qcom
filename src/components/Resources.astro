@@ -1,5 +1,7 @@
 ---
-import { copy, type Language } from '../i18n/home';
+import { copy, homeLinks, type Language } from '../i18n/home';
 interface Props { lang: Language }
+const {lang} = Astro.props;
+const keys = ['industries', 'compliance', 'pricing', 'blog'] as const;
 ---
-{copy[Astro.props.lang].pages.map(page => <button type="button" class="nav-item" data-pending>{page}</button>)}
+{keys.map((key,i) => <a class="nav-item" href={homeLinks[lang][key]}>{copy[lang].pages[i]}</a>)}

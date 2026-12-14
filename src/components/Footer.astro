@@ -1,5 +1,5 @@
 ---
-import { copy, pillars, type Language } from '../i18n/home';
+import { copy, homeLinks, routes, pillars, type Language } from '../i18n/home';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
 
@@ -7,6 +7,9 @@ import Resources from './Resources.astro';
 interface Props { lang: Language }
 const {lang} = Astro.props;
 const t = copy[lang];
+const links = homeLinks[lang];
+const onHome = Astro.url.pathname === routes[lang];
+const destinations = [links.solutions, links.fintech, links.lifeline];
 ---
 <footer class="border-y border-qc-navy-800 text-sm text-qc-ink-300">
   <div class="wrap">
@@ -14,7 +17,8 @@ const t = copy[lang];
       <Logo lang={lang} />
       <div>
         <strong>{t.solutions}</strong>
-        {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+        {pillars.map((name,i) => <a class="nav-item" href={onHome ? '#'+name : destinations[i]}>{name}</a>)}
+        <a class="nav-item" href={links.features}>{t.features}</a>
       </div>
       <div>
         <strong>{t.resources}</strong>
@@ -22,14 +26,14 @@ const t = copy[lang];
       </div>
       <div>
         <strong>{t.sales}</strong>
-        <button class="nav-item" data-interest="">{t.contact}</button>
+        <a class="nav-item" href={links.contact}>{t.contact}</a>
         <LanguageSelector lang={lang} />
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between border-t border-qc-navy-800 py-5">
       Quantum Com LLC
       <div class="flex gap-6">
-        {t.legal.map(label => <button class="nav-item" data-pending>{label}</button>)}
+        {[links.privacy,links.terms].map((href,i) => <a class="nav-item" href={href}>{t.legal[i]}</a>)}
       </div>
     </div>
   </div>

@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
-import { routes, type Language } from '../i18n/home';
+import { alternates, type Language } from '../i18n/home';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Dialogs from '../components/Dialogs.astro';
 interface Props { lang: Language; title: string; description: string }
 const {lang, title, description} = Astro.props;
+const routes = alternates(lang, Astro.url.pathname);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const organization = {
@@ -44,6 +45,8 @@ const organization = {
 <style is:global>
   .wrap { width:min(var(--container-site), 100% - 3rem); margin:auto }
   .nav-item { display:flex; align-items:center; min-height:44px; cursor:pointer; width:fit-content }
-  .nav-item:hover { color:var(--color-qc-green-400) }
+  :focus-visible { outline:2px solid var(--color-qc-green-400); outline-offset:2px }
+  .surface-light :focus-visible { outline-color:var(--color-qc-green-700) }
+  .nav-item[aria-current], .nav-item:hover { color:var(--color-qc-green-400) }
   @media(max-width:767px) { .wrap { width:calc(100% - 2rem) } }
 </style>
