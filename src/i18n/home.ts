@@ -7,13 +7,13 @@ export const homeLinks = {
     solutions: '/solutions/', fintech: '/fintech/', lifeline: '/lifeline/',
     features: '/features/', compliance: '/compliance/', industries: '/industries/',
     contact: '/contact/', pricing: '/pricing/', blog: '/blog/',
-    privacy: '/legal/privacy/', terms: '/legal/terms/',
+    legal: '/legal/', privacy: '/legal/privacy/', terms: '/legal/terms/',
   },
   es: {
     solutions: '/es/soluciones/', fintech: '/es/fintech/', lifeline: '/es/lifeline/',
     features: '/es/capacidades/', compliance: '/es/cumplimiento/', industries: '/es/industrias/',
     contact: '/es/contacto/', pricing: '/es/cotizaciones/', blog: '/es/blog/',
-    privacy: '/es/legal/privacidad/', terms: '/es/legal/terminos/',
+    legal: '/es/legal/', privacy: '/es/legal/privacidad/', terms: '/es/legal/terminos/',
   },
 };
 export function inquiryLink(lang: Language, pillar: Pillar) {
@@ -24,6 +24,10 @@ export function inquiryLink(lang: Language, pillar: Pillar) {
 export function alternates(lang: Language, pathname: string) {
   if (pathname === routes[lang]) return routes;
   const links = homeLinks[lang];
+  if (pathname.startsWith(links.blog)) {
+    const suffix = pathname.slice(links.blog.length);
+    return { en: homeLinks.en.blog + suffix, es: homeLinks.es.blog + suffix };
+  }
   const key = (Object.keys(links) as (keyof typeof links)[]).find(k => links[k] === pathname);
   if (!key) throw new Error(`Missing translations for ${pathname}`);
   return { en: homeLinks.en[key], es: homeLinks.es[key] };

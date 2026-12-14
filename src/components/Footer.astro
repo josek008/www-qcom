@@ -32,7 +32,8 @@ const destinations = [links.solutions, links.fintech, links.lifeline];
     </div>
     <div class="flex flex-wrap items-center justify-between border-t border-qc-navy-800 py-5">
       Quantum Com LLC
-      <div class="flex gap-6">
+      <div class="flex flex-wrap gap-6">
+        <a class="nav-item" href={links.legal}>Legal</a>
         {[links.privacy,links.terms].map((href,i) => <a class="nav-item" href={href}>{t.legal[i]}</a>)}
       </div>
     </div>

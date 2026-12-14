@@ -1,60 +1,37 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import LifelineTable from '../components/LifelineTable.astro';
-import Button from '../components/Button.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { copy, homeLinks, inquiryLink } from '../i18n/home';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CorporatePage from '../components/CorporatePage.astro';
+import Reading, { type ReadingProps } from '../components/Reading.astro';
+import { homeLinks } from '../i18n/home';
 
+type Props = { entry: CollectionEntry<'pages'> } | ReadingProps;
 export async function getStaticPaths() {
-  const entries = await getCollection('pages');
-  return entries.map(entry => {
+  const route = (href: string, props: Props) => ({ params: { path: href.slice(1,-1) }, props });
+  const paths = (await getCollection('pages')).map(entry => {
     const {lang, page} = entry.data;
-    return { params: { path: homeLinks[lang][page].slice(1,-1) }, props: { entry } };
+    return route(homeLinks[lang][page], { entry });
   });
+  // en.md and es.md are the indexes. Translations share a filename under en/ and es/.
+  const blog = new Map((await getCollection('blog')).map(entry => [entry.id, entry]));
+  for (const lang of ['en','es'] as const) {
+    const links = homeLinks[lang];
+    for (const page of ['legal','privacy','terms'] as const) {
+      paths.push(route(links[page], { lang, page }));
+    }
+    const index = blog.get(lang);
+    if (!index) throw new Error(`Missing blog index: ${lang}`);
+    const posts = [];
+    for (const [id, post] of blog) {
+      if (!id.startsWith(`${lang}/`)) continue;
+      const slug = id.slice(lang.length + 1);
+      if (!blog.has(`en/${slug}`) || !blog.has(`es/${slug}`)) throw new Error(`Missing translation for ${id}`);
+      const href = `${links.blog}${slug}/`;
+      posts.push({href, ...post.data});
+      paths.push(route(href, { lang, page: 'post', post }));
+    }
+    paths.push(route(links.blog, { lang, page: 'blog', index, posts }));
+  }
+  return paths;
 }
-interface Props { entry: CollectionEntry<'pages'> }
-const {entry} = Astro.props;
-const {Content} = await render(entry);
-const data = entry.data;
-const {lang,page,title,description} = data;
-
-const t = copy[lang];
-const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : 'Telecom';
 ---
-<Base lang={lang} title={title + ' | Quantum Com'} description={description}>
-  <div class="py-16 md:py-24 [overflow-wrap:anywhere]">
-    <h1 class="max-w-[24ch] text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
-    <p class="max-w-[64ch] my-6 text-lg text-qc-ink-300">{description}</p>
-    {!('groups' in data || 'rows' in data) ? (
-      <div class="max-w-2xl rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
-        <ContactForm lang={lang} page={data.page} />
-      </div>
-    ) : (
-      <Button href={inquiryLink(lang, audience)}>{t.actions[audience]}</Button>
-    )}
-    {data.page === 'lifeline' ? (
-      <div class="mt-16 md:mt-24" data-status={data.status}>
-        <LifelineTable lang={lang} rows={data.rows} />
-      </div>
-    ) : 'groups' in data && data.groups.map(group => (
-      <section class="mt-16 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
-        <h2 class="text-2xl">{group.title}</h2>
-        <div class="lg:col-span-2 grid gap-4">
-          {group.items.map(item => (
-            <article data-status={item.status} class="rounded-card bg-qc-navy-900 border border-qc-navy-800 p-6">
-              <div class="flex flex-wrap justify-between items-center gap-3">
-                <h3 class="text-xl">{item.title}</h3>
-                {item.status === 'proposed' && <span class="text-sm border border-qc-ink-500 rounded-lg px-3 py-1">{t.proposed}</span>}
-              </div>
-              <p class="mt-3 max-w-[70ch] text-qc-ink-300">{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    ))}
-    <div class="mt-16 md:mt-24 max-w-[70ch] space-y-4 text-qc-ink-300 [&_a]:underline [&_a]:text-qc-white-50">
-      <Content />
-    </div>
-  </div>
-</Base>
+{'entry' in Astro.props ? <CorporatePage entry={Astro.props.entry} /> : <Reading {...Astro.props} />}

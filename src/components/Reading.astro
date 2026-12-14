@@ -1,0 +1,47 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { homeLinks, type Language } from '../i18n/home';
+
+type Entry = CollectionEntry<'blog'>;
+export type ReadingProps = { lang: Language } & (
+  | { page: 'legal' | 'privacy' | 'terms' }
+  | { page: 'blog'; index: Entry; posts: (Entry['data'] & { href: string })[] }
+  | { page: 'post'; post: Entry }
+);
+type Props = ReadingProps;
+const data = Astro.props;
+const { lang, page } = data;
+const links = homeLinks[lang];
+const legal = lang === 'es' ? {
+  legal: { title: 'Legal', description: 'Documentos legales de Quantum Com pendientes de publicación.' },
+  privacy: { title: 'Política de privacidad', description: '[PENDIENTE: política de privacidad definitiva de Quantum Com.]' },
+  terms: { title: 'Términos y condiciones', description: '[PENDIENTE: términos y condiciones definitivos de Quantum Com.]' },
+} : {
+  legal: { title: 'Legal', description: 'Quantum Com legal documents awaiting publication.' },
+  privacy: { title: 'Privacy policy', description: '[PENDING: final Quantum Com privacy policy.]' },
+  terms: { title: 'Terms and conditions', description: '[PENDING: final Quantum Com terms and conditions.]' },
+};
+const { title, description } = data.page === 'blog' ? data.index.data : data.page === 'post' ? data.post.data : legal[data.page];
+const body = data.page === 'post' ? await render(data.post) : data.page === 'blog' && !data.posts.length ? await render(data.index) : null;
+const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy' ? 'legal' : null;
+---
+<Base lang={lang} title={`${title} | Quantum Com`} description={description}>
+  <div class="mx-auto my-16 md:my-24 max-w-[75ch] [overflow-wrap:anywhere]">
+    {parent && <a class="nav-item mb-4 text-qc-ink-300" href={links[parent]}>← {parent === 'blog' ? 'Blog' : 'Legal'}</a>}
+    <h1 class="text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
+    <p class="mt-6 text-lg text-qc-ink-300">{description}</p>
+    {page === 'legal' && <ul class="mt-8 divide-y divide-qc-navy-800 border-y border-qc-navy-800">
+      {(['privacy','terms'] as const).map(key => <li><a class="nav-item py-4 font-semibold" href={links[key]}>{legal[key].title} →</a></li>)}
+    </ul>}
+    {data.page === 'blog' && data.posts.map(post => (
+      <article class="mt-8 border-t border-qc-navy-800 pt-6">
+        <h2 class="text-2xl"><a class="nav-item" href={post.href}>{post.title}</a></h2>
+        <p class="mt-2 text-qc-ink-300">{post.description}</p>
+      </article>
+    ))}
+    {body && <div class="surface-light rounded-card mt-8 p-6 sm:p-8 leading-relaxed space-y-4 [&_a]:underline [&_a]:text-qc-green-700 [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_pre]:overflow-auto">
+      <body.Content />
+    </div>}
+  </div>
+</Base>
