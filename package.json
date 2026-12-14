@@ -15,6 +15,7 @@
     "@lucide/astro": "latest",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "latest",
+    "nodemailer": "10.6.7",
     "sharp": "latest",
     "tailwindcss": "^4.0.0"
   }

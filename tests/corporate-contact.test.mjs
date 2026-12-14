@@ -35,13 +35,14 @@ for (const [home, contact, quote] of [['/', '/contact/', '/pricing/'], ['/es/', 
     });
   });
   for (const path of [contact, quote]) {
-    test(`${path} direct contact without submission`, () => {
+    test(`${path} direct contact alongside same-origin submission`, () => {
       const main = read(path).split('<main')[1].split('</main>')[0];
       if (path === contact) identity(main);
       const form = main.match(/<form\b.*?<\/form>/s)[0];
-      assert.match(form, /method="dialog"/);
+      assert.match(form, /<form method="post" action="\/api\/contact"/);
+      assert.ok(form.includes(`data-inquiry="${path === quote ? 'pricing' : 'contact'}"`));
       assert.match(form, /type="submit" disabled/);
-      assert.doesNotMatch(form, /action=/);
+      assert.doesNotMatch(form, /formaction=/);
       directLinks(form);
     });
   }

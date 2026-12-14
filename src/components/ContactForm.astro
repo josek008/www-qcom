@@ -7,15 +7,15 @@ const es = lang === 'es';
 const quote = page === 'pricing';
 const notice = page ? 'inquiry-notice' : 'preview-notice';
 ---
-<form method="dialog" class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
-  <p id={notice} class="text-qc-ink-300">{es ? 'Envío pendiente de integración. No se enviarán datos.' : 'Submission integration is pending. No data will be sent.'}</p>
+<form method={page ? 'post' : 'dialog'} action={page ? '/api/contact' : undefined} class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
+  {!page && <p id={notice} class="text-qc-ink-300">{es ? 'Vista previa. No se enviarán datos.' : 'Preview. No data will be sent.'}</p>}
   <p class="[overflow-wrap:anywhere]">
     {es ? 'Escríbenos a' : 'Email us at'}
     <a class="underline" href={`mailto:${company.email}`}>{company.email}</a>
     {es ? 'o llama al' : 'or call'}
     <a class="underline whitespace-nowrap" href={`tel:${company.telephone}`}>{phoneLabel}</a>.
   </p>
-  {page && <p>{es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}</p>}
+  {page && <p id={notice}>{es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}</p>}
   <label>{es ? 'Tipo de interés' : 'Type of interest'}
     <select name="interest" required>
       <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
@@ -24,14 +24,12 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
     </select>
   </label>
   <fieldset disabled={!page} class="grid gap-4 min-w-0">
-    {page && <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" required /></label>}
-    <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" autocomplete="email" required /></label>
-    <label>{quote ? (es ? 'Requisitos de la cotización' : 'Quote requirements') : (es ? 'Mensaje' : 'Message')}<textarea name="message" required rows={page ? 4 : 2}></textarea></label>
-    {page && <button type="button" hidden class="cursor-pointer underline min-h-11">
-      {es ? 'Revisar campos' : 'Check fields'}
-    </button>}
+    {page && <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>}
+    {page && <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" maxlength="120" required /></label>}
+    <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+    <label>{quote ? (es ? 'Requisitos de la cotización' : 'Quote requirements') : (es ? 'Mensaje' : 'Message')}<textarea name="message" maxlength="4000" required rows={page ? 4 : 2}></textarea></label>
     {page && <output aria-live="polite" class="empty:hidden"></output>}
-    <button type="submit" disabled aria-describedby={notice} class="rounded-btn border border-qc-ink-300 text-qc-ink-300 p-3 cursor-not-allowed">
+    <button type="submit" disabled aria-describedby={notice} class="rounded-btn border p-3 disabled:cursor-not-allowed disabled:border-qc-ink-300 disabled:text-qc-ink-300 enabled:cursor-pointer enabled:bg-qc-green-400 enabled:text-qc-navy-950 enabled:hover:bg-qc-green-600">
       {quote ? copy[lang].actions.Telecom : (es ? 'Enviar' : 'Send')}
     </button>
   </fieldset>
@@ -39,21 +37,45 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
 <script>
   const form = document.querySelector<HTMLFormElement>('form[data-inquiry]');
   if (form) {
-    const check = form.querySelector<HTMLButtonElement>('button[type="button"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const es = document.documentElement.lang === 'es';
     const result = form.querySelector('output')!;
     // Native tab scrolling can leave a partially visible multiline field below the fold.
     form.querySelector('textarea')?.addEventListener('focus', event => {
       if (event.target instanceof HTMLTextAreaElement) event.target.scrollIntoView({ block: 'nearest' });
     });
-    check.hidden = false;
+    const fields = form.querySelector('fieldset')!;
     form.addEventListener('input', () => result.value = '');
-    check.addEventListener('click', () => {
-      if (form.reportValidity()) {
-        result.value = document.documentElement.lang === 'es'
-          ? 'Campos completos. No se ha enviado la solicitud.'
-          : 'Fields complete. No request has been sent.';
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (fields.disabled) return;
+      const data = Object.fromEntries(new FormData(form));
+      fields.disabled = true;
+      form.querySelector('select')!.disabled = true;
+      result.value = es ? 'Enviando…' : 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST', mode: 'same-origin', redirect: 'error',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({...data, page: form.dataset.inquiry}),
+        });
+        if (response.status === 400) {
+          result.value = es ? 'Revisa los campos y el correo.' : 'Check the fields and email address.';
+          return;
+        }
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+        form.reset();
+        result.value = es ? 'Mensaje enviado.' : 'Message sent.';
+      } catch {
+        result.value = es
+          ? 'No pudimos confirmar el envío. Escríbenos al correo indicado arriba.'
+          : 'We could not confirm submission. Please email us at the address above.';
+      } finally {
+        fields.disabled = false;
+        form.querySelector('select')!.disabled = false;
       }
     });
+    submit.disabled = false;
   }
   const interest = new URLSearchParams(location.search).get('interest');
   const select = document.querySelector<HTMLSelectElement>('form[data-inquiry] select');

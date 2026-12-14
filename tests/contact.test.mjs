@@ -9,16 +9,18 @@ for (const lang of ['en','es']) {
   const contact = es ? '/es/contacto/' : '/contact/';
   const pricing = es ? '/es/cotizaciones/' : '/pricing/';
   for (const path of [contact, pricing]) {
-    test(`${path} localized local-only inquiry`, () => {
+    test(`${path} localized same-origin inquiry`, () => {
       const html = main(path);
-      assert.match(html, /<form method="dialog"/);
-      assert.ok(html.includes(es ? 'No se enviarán datos' : 'No data will be sent'));
+      assert.ok(html.includes('<form method="post" action="/api/contact"'));
+      assert.ok(html.includes('mailto:contact@quantumcom.tech'));
+      assert.ok(html.includes('name="website"'));
+      assert.ok(html.includes('<output aria-live="polite"'));
       for (const label of es ? ['Tipo de interés','Alianza','Correo empresarial','Empresa'] : ['Type of interest','Partnership','Work email','Company']) assert.ok(html.includes(label), label);
       for (const interest of ['Telecom','Fintech','Lifeline','Partnership']) assert.ok(html.includes(`value="${interest}"`));
       assert.match(html, /<label[^>]*>[^<]+<input type="email"[^>]*required/);
       assert.match(html, /<label[^>]*>[^<]+<textarea[^>]*required/);
-      assert.match(html, /<button[^>]*disabled/);
-      assert.doesNotMatch(html, / action=|\$\s*\d|\d+\s*USD/);
+      assert.match(html, /<button type="submit"[^>]*disabled/);
+      assert.doesNotMatch(html, /No data will be sent|No se enviarán datos|\$\s*\d|\d+\s*USD/);
       if (path === pricing) {
         assert.match(html, /value="Telecom" selected/);
         assert.ok(html.includes(es ? 'Solicitar cotización' : 'Request a Quote'));
