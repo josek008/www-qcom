@@ -1,4 +1,5 @@
 ---
+import { ChevronDown } from '@lucide/astro';
 import { company, phoneLabel } from '../i18n/company';
 import { copy, pillars, type Language } from '../i18n/home';
 interface Props { lang: Language; page: 'contact' | 'pricing' }
@@ -8,11 +9,11 @@ const quote = page === 'pricing';
 const api = import.meta.env.PUBLIC_CONTACT_API === 'on';
 const notice = 'inquiry-notice';
 ---
-<form method="post" action={api ? '/api/contact' : `mailto:${company.email}`} class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
+<form method="post" action={api ? '/api/contact' : `mailto:${company.email}`} class="grid gap-6" aria-describedby={notice} data-inquiry={page}>
   <p class="[overflow-wrap:anywhere]">
-    {es ? 'Escríbenos a' : 'Email us at'}
+    {es ? 'Escríbenos a ' : 'Email us at '}
     <a class="underline" href={`mailto:${company.email}`}>{company.email}</a>
-    {es ? 'o llama al' : 'or call'}
+    {es ? ' o llama al ' : ' or call '}
     <a class="underline whitespace-nowrap" href={`tel:${company.telephone}`}>{phoneLabel}</a>.
   </p>
   <p id={notice}>
@@ -20,13 +21,16 @@ const notice = 'inquiry-notice';
     {!api && (es ? ' Tu aplicación de correo abrirá un borrador para que lo revises y envíes.' : ' Your email app will open a draft for you to review and send.')}
   </p>
   <label>{es ? 'Tipo de interés' : 'Type of interest'}
-    <select name="interest" required>
-      <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
-      {pillars.map(name => <option value={name} selected={quote && name === 'Telecom'}>{name}</option>)}
-      <option value="Partnership">{es ? 'Alianza' : 'Partnership'}</option>
-    </select>
+    <span class="relative mt-2 block">
+      <select name="interest" required>
+        <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
+        {pillars.map(name => <option value={name} selected={quote && name === 'Telecom'}>{name}</option>)}
+        <option value="Partnership">{es ? 'Alianza' : 'Partnership'}</option>
+      </select>
+      <ChevronDown aria-hidden="true" size={16} stroke-width={1.5} class="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-qc-ink-300" />
+    </span>
   </label>
-  <fieldset class="grid gap-4 min-w-0">
+  <fieldset class="grid gap-6 min-w-0">
     {api && <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>}
     <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" maxlength="120" required /></label>
     <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
@@ -103,9 +107,12 @@ const notice = 'inquiry-notice';
   textarea { scroll-margin-block:.5rem }
   label { min-width:0 }
   select,input,textarea {
-    display:block; width:100%; margin-top:.25rem; padding:.75rem;
+    display:block; width:100%; min-block-size:3rem;
+    padding:.5rem .75rem;
     background:var(--color-qc-navy-950); border:1px solid var(--color-qc-ink-300);
     border-radius:var(--radius-sm);
   }
+  input,textarea { margin-block-start:.5rem }
+  select { appearance:none; padding-inline-end:2.5rem }
   fieldset:disabled { color:var(--color-qc-ink-300) }
 </style>

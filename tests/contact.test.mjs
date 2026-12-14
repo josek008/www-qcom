@@ -79,6 +79,22 @@ for (const lang of ['en','es']) {
   const contact = es ? '/es/contacto/' : '/contact/';
   const pricing = es ? '/es/cotizaciones/' : '/pricing/';
   for (const path of [contact, pricing]) {
+    test(`${path} direct-contact sentence separates the links from the surrounding words`, () => {
+      const sentence = main(path).match(/<form\b[^>]*data-inquiry="[^"]+"[^>]*>\s*<p\b[^>]*>(.*?)<\/p>/s)?.[1];
+      assert.ok(sentence, 'Built inquiry form starts with the direct-contact sentence');
+      assert.match(sentence, /<a\b[^>]*href="mailto:contact@quantumcom\.tech"/);
+      assert.match(sentence, /<a\b[^>]*href="tel:\+17863953628"/);
+      const text = sentence.replace(/<\/?a\b[^>]*>/g, '').replace(/[\t\n\f\r ]+/g, ' ').trim();
+      assert.equal(text, es
+        ? 'Escríbenos a contact@quantumcom.tech o llama al +1 786 395 3628.'
+        : 'Email us at contact@quantumcom.tech or call +1 786 395 3628.');
+    });
+    test(`${path} interest select has a decorative inline chevron`, () => {
+      const chevron = main(path).match(/<select\b[^>]*name="interest"[^>]*>.*?<\/select>\s*(<svg\b[^>]*>)/s)?.[1];
+      assert.ok(chevron, 'The interest select has an inline SVG indicator');
+      assert.match(chevron, /\baria-hidden="true"/);
+      assert.match(chevron, /\bstroke-width="1\.5"/);
+    });
     test(`${path} localized mail draft by default`, async () => {
       const html = main(path);
       assert.match(html, /<form method="post" action="mailto:contact@quantumcom\.tech"/);
