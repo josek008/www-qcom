@@ -27,6 +27,10 @@ const offer = section.extend({
 const page = summary.extend({ lang: z.enum(['en', 'es']) });
 const product = summary.extend({ status: z.enum(['proposed', 'available']) });
 export const collections = {
+  legal: defineCollection({
+    loader: glob({ base: './src/content/legal', pattern: '**/*.md' }),
+    schema: summary,
+  }),
   blog: defineCollection({
     loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
     schema: summary,

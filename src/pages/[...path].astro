@@ -13,10 +13,16 @@ export async function getStaticPaths() {
   });
   // en.md and es.md are the indexes. Translations share a filename under en/ and es/.
   const blog = new Map((await getCollection('blog')).map(entry => [entry.id, entry]));
+  const legal = new Map((await getCollection('legal')).map(entry => [entry.id, entry]));
   for (const lang of ['en','es'] as const) {
     const links = homeLinks[lang];
-    for (const page of ['legal','privacy','terms'] as const) {
-      paths.push(route(links[page], { lang, page }));
+    const privacy = legal.get(`${lang}/privacy`);
+    const terms = legal.get(`${lang}/terms`);
+    if (!privacy || !terms) throw new Error(`Missing legal document: ${lang}`);
+    const documents = { privacy, terms };
+    paths.push(route(links.legal, { lang, page: 'legal', documents }));
+    for (const page of ['privacy','terms'] as const) {
+      paths.push(route(links[page], { lang, page, document: documents[page] }));
     }
     const index = blog.get(lang);
     if (!index) throw new Error(`Missing blog index: ${lang}`);

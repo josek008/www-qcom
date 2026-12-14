@@ -33,14 +33,24 @@ for (const {lang, base, docs, pending} of locales) {
     assert.ok(blog.includes(pending));
     assert.doesNotMatch(blog, /<article|href="[^"]*blog\/.+/);
   });
-  test(`${lang} legal directory and pending documents`, () => {
+  test(`${lang} legal directory and review drafts`, () => {
     const legal = `${base}legal/`;
+    const warning = lang === 'es' ? 'Borrador pendiente de aprobación legal' : 'Draft pending legal approval';
     assert.ok(read(base).includes(`href="${legal}"`));
+    assert.ok(main(read(legal)).includes(warning));
     for (const [i, doc] of docs.entries()) {
       const path = `${legal}${doc}/`;
       assert.ok(main(read(legal)).includes(`href="${path}"`));
       const html = read(path);
-      assert.ok(main(html).includes(pending));
+      const body = main(html);
+      assert.ok(body.includes(warning));
+      assert.ok(body.includes(pending));
+      assert.doesNotMatch(body, /effective date|fecha de vigencia/i);
+      assert.ok(body.includes('mailto:contact@quantumcom.tech'));
+      const topics = i === 0
+        ? (lang === 'es' ? ['formulario deshabilitado', 'CRM', 'analítica de visitas', 'retirar', 'conservación', 'derechos'] : ['disabled form', 'CRM', 'visit analytics', 'withdraw', 'retention', 'rights'])
+        : (lang === 'es' ? ['propiedad intelectual', 'cotizaciones', 'terceros', 'Lifeline', 'ETC', 'responsabilidad'] : ['intellectual property', 'quotes', 'third parties', 'Lifeline', 'ETC', 'liability']);
+      for (const topic of topics) assert.ok(body.toLowerCase().includes(topic.toLowerCase()), `${path}: ${topic}`);
       assert.ok(main(html).includes(`href="${legal}"`));
       for (const other of locales) assert.ok(html.includes(`hreflang="${other.lang}" href="${site}${other.base}legal/${other.docs[i]}/"`));
     }

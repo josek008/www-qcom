@@ -6,7 +6,8 @@ import { homeLinks, type Language } from '../i18n/home';
 
 type Entry = CollectionEntry<'blog'>;
 export type ReadingProps = { lang: Language } & (
-  | { page: 'legal' | 'privacy' | 'terms' }
+  | { page: 'legal'; documents: Record<'privacy' | 'terms', CollectionEntry<'legal'>> }
+  | { page: 'privacy' | 'terms'; document: CollectionEntry<'legal'> }
   | { page: 'blog'; index: Entry; posts: (Entry['data'] & { href: string })[] }
   | { page: 'post'; post: Entry }
 );
@@ -14,17 +15,18 @@ type Props = ReadingProps;
 const data = Astro.props;
 const { lang, page } = data;
 const links = homeLinks[lang];
-const legal = lang === 'es' ? {
-  legal: { title: 'Legal', description: 'Documentos legales de Quantum Com pendientes de publicación.' },
-  privacy: { title: 'Política de privacidad', description: '[PENDIENTE: política de privacidad definitiva de Quantum Com.]' },
-  terms: { title: 'Términos y condiciones', description: '[PENDIENTE: términos y condiciones definitivos de Quantum Com.]' },
-} : {
-  legal: { title: 'Legal', description: 'Quantum Com legal documents awaiting publication.' },
-  privacy: { title: 'Privacy policy', description: '[PENDING: final Quantum Com privacy policy.]' },
-  terms: { title: 'Terms and conditions', description: '[PENDING: final Quantum Com terms and conditions.]' },
+const directory = {
+  title: 'Legal',
+  description: lang === 'es'
+    ? 'Borrador pendiente de aprobación legal. Ambos documentos son solo para revisión.'
+    : 'Draft pending legal approval. Both documents are for review only.',
 };
-const { title, description } = data.page === 'blog' ? data.index.data : data.page === 'post' ? data.post.data : legal[data.page];
-const body = data.page === 'post' ? await render(data.post) : data.page === 'blog' && !data.posts.length ? await render(data.index) : null;
+const { title, description } = data.page === 'blog' ? data.index.data
+  : data.page === 'post' ? data.post.data
+  : data.page === 'legal' ? directory : data.document.data;
+const body = 'document' in data ? await render(data.document)
+  : data.page === 'post' ? await render(data.post)
+  : data.page === 'blog' && !data.posts.length ? await render(data.index) : null;
 const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy' ? 'legal' : null;
 ---
 <Base lang={lang} title={`${title} | Quantum Com`} description={description}>
@@ -32,8 +34,8 @@ const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy'
     {parent && <a class="nav-item mb-4 text-qc-ink-300" href={links[parent]}><ArrowLeft aria-hidden="true" size={18} stroke-width={1.5} class="mr-1" />{parent === 'blog' ? 'Blog' : 'Legal'}</a>}
     <h1 class="text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
     <p class="mt-6 text-lg text-qc-ink-300">{description}</p>
-    {page === 'legal' && <ul class="mt-8 divide-y divide-qc-navy-800 border-y border-qc-navy-800">
-      {(['privacy','terms'] as const).map(key => <li><a class="nav-item py-4 font-semibold" href={links[key]}>{legal[key].title} <ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="ml-1" /></a></li>)}
+    {data.page === 'legal' && <ul class="mt-8 divide-y divide-qc-navy-800 border-y border-qc-navy-800">
+      {(['privacy','terms'] as const).map(key => <li><a class="nav-item py-4 font-semibold" href={links[key]}>{data.documents[key].data.title} <ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="ml-1" /></a></li>)}
     </ul>}
     {data.page === 'blog' && data.posts.map(post => (
       <article class="mt-8 border-t border-qc-navy-800 pt-6">
