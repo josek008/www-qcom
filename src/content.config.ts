@@ -16,7 +16,27 @@ function solutions(locale: 'en' | 'es') {
   });
 }
 
+const text = z.string().trim().min(1);
+const summary = z.object({ title: text, description: text });
+const section = summary.extend({ link: text });
+const offer = section.extend({
+  status: z.enum(['proposed', 'available']),
+  items: z.array(summary).min(1),
+});
+
 export const collections = {
+  home: defineCollection({
+    loader: glob({ base: './src/content/home', pattern: '*.md' }),
+    schema: z.object({
+      solutions: offer.extend({ items: z.array(summary).length(2) }),
+      fintech: offer,
+      lifeline: offer.extend({ items: z.array(summary).length(3) }),
+      features: section.extend({ status: z.enum(['proposed', 'available']) }),
+      compliance: section,
+      industries: section,
+      closing: summary,
+    }),
+  }),
   solutionsEn: solutions('en'),
   solutionsEs: solutions('es'),
 };

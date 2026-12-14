@@ -1,0 +1,76 @@
+---
+import { getEntry } from 'astro:content';
+import { ArrowRight, PhoneIncoming, Network, MessageSquare, Workflow } from '@lucide/astro';
+import { copy, homeLinks, type Language } from '../i18n/home';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const entry = await getEntry('home', lang);
+if (!entry) throw new Error(`Missing home content: ${lang}`);
+const home = entry.data;
+const links = homeLinks[lang];
+const t = copy[lang];
+const offers = ['solutions', 'fintech', 'lifeline'] as const;
+const icons = { solutions: [Network, PhoneIncoming], fintech: [MessageSquare, Workflow] };
+const details = ['features', 'compliance', 'industries'] as const;
+const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
+---
+<div class="grid gap-16 md:gap-24 pb-16 md:pb-24 [overflow-wrap:anywhere]">
+  {offers.map(key => {
+    const offer = home[key];
+    return (
+      <section class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          {offer.status === 'proposed' && <Eyebrow>{t.proposed}</Eyebrow>}
+          <h2 class:list={[heading, 'mt-3']}>{offer.title}</h2>
+          <p class="my-4 max-w-[65ch] text-qc-ink-300">{offer.description}</p>
+          <Button variant="ghost" href={links[key]}>
+            {offer.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
+          </Button>
+        </div>
+        <ol class="divide-y divide-qc-navy-800 lg:col-span-6 lg:col-start-7">
+          {offer.items.map((item, index) => {
+            const Icon = key === 'lifeline' ? null : icons[key][index];
+            return (
+              <li class="flex gap-4 py-6 first:pt-0 last:pb-0">
+                {Icon ? <Icon aria-hidden="true" size={28} stroke-width={1.5} class="shrink-0 text-qc-ink-300" />
+                  : <span class="w-7 shrink-0 text-xl font-semibold text-qc-green-400">0{index + 1}</span>}
+                <div>
+                  <h3 class="text-xl">{item.title}</h3>
+                  <p class="mt-2 text-qc-ink-300">{item.description}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    );
+  })}
+  <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
+    {details.map(key => {
+      const detail = home[key];
+      return (
+        <section class="flex flex-col border-t border-qc-navy-800 pt-6">
+          <h2 class="text-2xl">{detail.title}</h2>
+          <p class="my-4 max-w-[65ch] text-qc-ink-300">
+            {'status' in detail && detail.status === 'proposed' && <strong class="font-semibold">{t.proposed}: </strong>}
+            {detail.description}
+          </p>
+          <Button href={links[key]} variant="ghost" class="mt-auto">
+            {detail.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
+          </Button>
+        </section>
+      );
+    })}
+  </div>
+  <section class="rounded-3xl border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-12">
+    <h2 class={heading}>{home.closing.title}</h2>
+    <p class="mt-4 mb-6 max-w-[65ch] text-qc-ink-300">{home.closing.description}</p>
+    <div class="flex flex-wrap gap-4 max-sm:[&>*]:w-full">
+      <Button href={links.contact}>{t.contact}</Button>
+      <Button href={links.pricing} variant="secondary">{t.actions.Telecom}</Button>
+    </div>
+  </section>
+</div>

@@ -2,6 +2,18 @@ export const pillars = ['Telecom', 'Fintech', 'Lifeline'] as const;
 export type Pillar = typeof pillars[number];
 export type Language = 'en' | 'es';
 export const routes = { en: '/', es: '/es/' };
+export const homeLinks = {
+  en: {
+    solutions: '/solutions/', fintech: '/fintech/', lifeline: '/lifeline/',
+    features: '/features/', compliance: '/compliance/', industries: '/industries/',
+    contact: '/contact/', pricing: '/pricing/',
+  },
+  es: {
+    solutions: '/es/soluciones/', fintech: '/es/fintech/', lifeline: '/es/lifeline/',
+    features: '/es/capacidades/', compliance: '/es/cumplimiento/', industries: '/es/industrias/',
+    contact: '/es/contacto/', pricing: '/es/cotizaciones/',
+  },
+};
 export const copy = {
   en: {
     title: 'Telecom and fintech infrastructure | Quantum Com',
