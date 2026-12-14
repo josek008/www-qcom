@@ -16,6 +16,11 @@ export const homeLinks = {
     privacy: '/es/legal/privacidad/', terms: '/es/legal/terminos/',
   },
 };
+export function inquiryLink(lang: Language, pillar: Pillar) {
+  const links = homeLinks[lang];
+  return pillar === 'Telecom' ? links.pricing : `${links.contact}?interest=${pillar}`;
+}
+
 export function alternates(lang: Language, pathname: string) {
   if (pathname === routes[lang]) return routes;
   const links = homeLinks[lang];

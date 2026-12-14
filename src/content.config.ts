@@ -30,6 +30,7 @@ export const collections = {
   pages: defineCollection({
     loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
     schema: z.union([
+      page.extend({ page: z.enum(['contact', 'pricing']) }),
       page.extend({
         page: z.enum(['solutions', 'features', 'fintech', 'industries', 'compliance']),
         groups: z.array(z.object({

@@ -65,6 +65,6 @@ groups:
 ---
 [Explore network features](/features/) · [Review compliance topics](/compliance/)
 
-[Fintech](/fintech/) — [Discuss an Integration](/contact/)
+[Fintech](/fintech/) — [Discuss an Integration](/contact/?interest=Fintech)
 
-[Lifeline](/lifeline/) — [Discuss Your Lifeline Market Launch](/contact/)
+[Lifeline](/lifeline/) — [Discuss Your Lifeline Market Launch](/contact/?interest=Lifeline)

@@ -32,6 +32,6 @@ groups:
         status: proposed
         description: Connect phone systems across offices with SIP trunks to manage voice traffic centrally.
 ---
-[Fintech](/fintech/) — [Discuss an Integration](/contact/)
+[Fintech](/fintech/) — [Discuss an Integration](/contact/?interest=Fintech)
 
-[Lifeline](/lifeline/) — [Discuss Your Lifeline Market Launch](/contact/)
+[Lifeline](/lifeline/) — [Discuss Your Lifeline Market Launch](/contact/?interest=Lifeline)

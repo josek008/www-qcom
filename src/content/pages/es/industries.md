@@ -32,6 +32,6 @@ groups:
         status: proposed
         description: Conecta los sistemas telefónicos de tus oficinas con troncales SIP para centralizar la gestión del tráfico de voz.
 ---
-[Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/)
+[Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/?interest=Fintech)
 
-[Lifeline](/es/lifeline/) — [Planificar el lanzamiento de Lifeline](/es/contacto/)
+[Lifeline](/es/lifeline/) — [Planificar el lanzamiento de Lifeline](/es/contacto/?interest=Lifeline)

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { ArrowRight, ArrowDown } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
-import { copy, pillars, type Language } from '../i18n/home';
+import { copy, homeLinks, pillars, type Language } from '../i18n/home';
 import Section from './Section.astro';
 import Button from './Button.astro';
 import HomeSections from './HomeSections.astro';
@@ -19,7 +19,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
       <h1 class="text-[2.5rem] md:max-lg:text-[3.5rem] xl:text-[3.5rem] leading-[1.1] tracking-[-.02em] font-extrabold xl:font-black [overflow-wrap:anywhere]">{t.heading}</h1>
       <p class="mt-6 mb-8 max-w-[56ch] sm:text-lg text-qc-ink-300">{t.intro}</p>
       <div class="flex flex-wrap gap-4 [&>*]:text-base [&>*]:min-h-13 max-sm:[&>*]:w-full">
-        <Button interest="">{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+        <Button href={homeLinks[lang].contact}>{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>
         <Button href="#solutions" variant="secondary">{t.explore}<ArrowDown aria-hidden="true" size={20} stroke-width={1.5} /></Button>
       </div>
     </div>
@@ -29,4 +29,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
     {pillars.map(pillar => <PillarCard lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />)}
   </Section>
   <HomeSections lang={lang} />
+  <button type="button" data-interest="" class="mb-8 min-h-11 cursor-pointer underline text-qc-ink-300">
+    {lang === 'es' ? 'Vista previa del formulario de contacto' : 'Preview contact form'}
+  </button>
 </Base>

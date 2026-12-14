@@ -65,6 +65,6 @@ groups:
 ---
 [Explorar capacidades de red](/es/capacidades/) · [Revisar temas de cumplimiento](/es/cumplimiento/)
 
-[Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/)
+[Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/?interest=Fintech)
 
-[Lifeline](/es/lifeline/) — [Planificar el lanzamiento de Lifeline](/es/contacto/)
+[Lifeline](/es/lifeline/) — [Planificar el lanzamiento de Lifeline](/es/contacto/?interest=Lifeline)

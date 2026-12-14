@@ -1,28 +1,61 @@
 ---
-import { pillars, type Language } from '../i18n/home';
-interface Props { lang: Language }
-const es = Astro.props.lang === 'es';
+import { copy, pillars, type Language } from '../i18n/home';
+interface Props { lang: Language; page?: 'contact' | 'pricing' }
+const {lang, page} = Astro.props;
+const es = lang === 'es';
+const quote = page === 'pricing';
+const notice = page ? 'inquiry-notice' : 'preview-notice';
 ---
-<form method="dialog" class="grid gap-4">
-  <p class="text-qc-ink-300">{es ? 'Formulario aún no disponible. No se enviarán datos.' : 'Contact form not yet available. No data will be sent.'}</p>
+<form method="dialog" class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
+  <p id={notice} class="text-qc-ink-300">{es ? 'Envío pendiente de integración. No se enviarán datos.' : 'Submission integration is pending. No data will be sent.'}</p>
+  {page && <p>{es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}</p>}
   <label>{es ? 'Tipo de interés' : 'Type of interest'}
-    <select name="interest">
+    <select name="interest" required>
       <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
-      {pillars.map(name => <option value={name}>{name}</option>)}
+      {pillars.map(name => <option value={name} selected={quote && name === 'Telecom'}>{name}</option>)}
       <option value="Partnership">{es ? 'Alianza' : 'Partnership'}</option>
     </select>
   </label>
-  <fieldset disabled class="grid gap-4 min-w-0">
-    <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" required /></label>
-    <label>{es ? 'Mensaje' : 'Message'}<textarea name="message" required rows="2"></textarea></label>
-    <button class="rounded-btn border border-qc-ink-300 p-3">{es ? 'Enviar' : 'Send'}</button>
+  <fieldset disabled={!page} class="grid gap-4 min-w-0">
+    {page && <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" required /></label>}
+    <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" autocomplete="email" required /></label>
+    <label>{quote ? (es ? 'Requisitos de la cotización' : 'Quote requirements') : (es ? 'Mensaje' : 'Message')}<textarea name="message" required rows={page ? 4 : 2}></textarea></label>
+    {page && <button type="button" hidden class="cursor-pointer underline min-h-11">
+      {es ? 'Revisar campos' : 'Check fields'}
+    </button>}
+    {page && <output aria-live="polite" class="empty:hidden"></output>}
+    <button type="submit" disabled aria-describedby={notice} class="rounded-btn border border-qc-ink-300 text-qc-ink-300 p-3 cursor-not-allowed">
+      {quote ? copy[lang].actions.Telecom : (es ? 'Enviar' : 'Send')}
+    </button>
   </fieldset>
 </form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-inquiry]');
+  if (form) {
+    const check = form.querySelector<HTMLButtonElement>('button[type="button"]')!;
+    const result = form.querySelector('output')!;
+    check.hidden = false;
+    form.addEventListener('input', () => result.value = '');
+    check.addEventListener('click', () => {
+      if (form.reportValidity()) {
+        result.value = document.documentElement.lang === 'es'
+          ? 'Campos completos. No se ha enviado la solicitud.'
+          : 'Fields complete. No request has been sent.';
+      }
+    });
+  }
+  const interest = new URLSearchParams(location.search).get('interest');
+  const select = document.querySelector<HTMLSelectElement>('form[data-inquiry] select');
+  if (select && interest && Array.from(select.options).some(option => option.value === interest)) {
+    select.value = interest;
+  }
+</script>
 <style>
+  label { min-width:0 }
   select,input,textarea {
     display:block; width:100%; margin-top:.25rem; padding:.75rem;
     background:var(--color-qc-navy-950); border:1px solid var(--color-qc-ink-300);
     border-radius:var(--radius-sm);
   }
-  fieldset { color:var(--color-qc-ink-300) }
+  fieldset:disabled { color:var(--color-qc-ink-300) }
 </style>

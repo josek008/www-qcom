@@ -1,6 +1,6 @@
 ---
 import { ArrowRight, Repeat, CreditCard, MapPin } from '@lucide/astro';
-import { copy, type Language, type Pillar } from '../i18n/home';
+import { copy, inquiryLink, type Language, type Pillar } from '../i18n/home';
 import SolutionCard from './SolutionCard.astro';
 import Button from './Button.astro';
 interface Props {
@@ -12,7 +12,7 @@ const { lang, pillar, data } = Astro.props;
 const icons = { Telecom: Repeat, Fintech: CreditCard, Lifeline: MapPin };
 ---
 <SolutionCard {...data} id={pillar} lang={lang} Icon={icons[pillar]}>
-  <Button variant="ghost" interest={pillar} class="mt-auto justify-between border-t !border-qc-navy-800 pt-5 text-left">
+  <Button variant="ghost" href={inquiryLink(lang, pillar)} class="mt-auto justify-between border-t !border-qc-navy-800 pt-5 text-left">
     {copy[lang].actions[pillar]}
     <ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
   </Button>
