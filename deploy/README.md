@@ -12,7 +12,7 @@ From the repository on a build machine (replace `YOUR_SSH_USER`; grant that acco
 
 ```sh
 npm ci
-npm run build
+PUBLIC_CONTACT_API=on npm run build
 HOST=YOUR_SSH_USER@135.181.58.44
 rsync -a dist/ "$HOST:/var/www/quantumcom/dist/"
 rsync -aR package.json package-lock.json api/contact.mjs server/contact-server.mjs \

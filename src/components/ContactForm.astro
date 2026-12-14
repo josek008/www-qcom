@@ -1,21 +1,24 @@
 ---
 import { company, phoneLabel } from '../i18n/company';
 import { copy, pillars, type Language } from '../i18n/home';
-interface Props { lang: Language; page?: 'contact' | 'pricing' }
+interface Props { lang: Language; page: 'contact' | 'pricing' }
 const {lang, page} = Astro.props;
 const es = lang === 'es';
 const quote = page === 'pricing';
-const notice = page ? 'inquiry-notice' : 'preview-notice';
+const api = import.meta.env.PUBLIC_CONTACT_API === 'on';
+const notice = 'inquiry-notice';
 ---
-<form method={page ? 'post' : 'dialog'} action={page ? '/api/contact' : undefined} class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
-  {!page && <p id={notice} class="text-qc-ink-300">{es ? 'Vista previa. No se enviarán datos.' : 'Preview. No data will be sent.'}</p>}
+<form method="post" action={api ? '/api/contact' : `mailto:${company.email}`} class="grid gap-4" aria-describedby={notice} data-inquiry={page}>
   <p class="[overflow-wrap:anywhere]">
     {es ? 'Escríbenos a' : 'Email us at'}
     <a class="underline" href={`mailto:${company.email}`}>{company.email}</a>
     {es ? 'o llama al' : 'or call'}
     <a class="underline whitespace-nowrap" href={`tel:${company.telephone}`}>{phoneLabel}</a>.
   </p>
-  {page && <p id={notice}>{es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}</p>}
+  <p id={notice}>
+    {es ? 'Todos los campos son obligatorios.' : 'All fields are required.'}
+    {!api && (es ? ' Tu aplicación de correo abrirá un borrador para que lo revises y envíes.' : ' Your email app will open a draft for you to review and send.')}
+  </p>
   <label>{es ? 'Tipo de interés' : 'Type of interest'}
     <select name="interest" required>
       <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
@@ -23,14 +26,14 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
       <option value="Partnership">{es ? 'Alianza' : 'Partnership'}</option>
     </select>
   </label>
-  <fieldset disabled={!page} class="grid gap-4 min-w-0">
-    {page && <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>}
-    {page && <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" maxlength="120" required /></label>}
+  <fieldset class="grid gap-4 min-w-0">
+    {api && <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>}
+    <label>{es ? 'Empresa' : 'Company'}<input name="company" autocomplete="organization" maxlength="120" required /></label>
     <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
-    <label>{quote ? (es ? 'Requisitos de la cotización' : 'Quote requirements') : (es ? 'Mensaje' : 'Message')}<textarea name="message" maxlength="4000" required rows={page ? 4 : 2}></textarea></label>
-    {page && <output aria-live="polite" class="empty:hidden"></output>}
+    <label>{quote ? (es ? 'Requisitos de la cotización' : 'Quote requirements') : (es ? 'Mensaje' : 'Message')}<textarea name="message" maxlength="4000" required rows="4"></textarea></label>
+    <output aria-live="polite" class="empty:hidden"></output>
     <button type="submit" disabled aria-describedby={notice} class="rounded-btn border p-3 disabled:cursor-not-allowed disabled:border-qc-ink-300 disabled:text-qc-ink-300 enabled:cursor-pointer enabled:bg-qc-green-400 enabled:text-qc-navy-950 enabled:hover:bg-qc-green-600">
-      {quote ? copy[lang].actions.Telecom : (es ? 'Enviar' : 'Send')}
+      {!api ? (es ? 'Abrir borrador de correo' : 'Open email draft') : quote ? copy[lang].actions.Telecom : (es ? 'Enviar' : 'Send')}
     </button>
   </fieldset>
 </form>
@@ -45,13 +48,31 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
       if (event.target instanceof HTMLTextAreaElement) event.target.scrollIntoView({ block: 'nearest' });
     });
     const fields = form.querySelector('fieldset')!;
+    const select = form.querySelector('select')!;
+    const interest = new URLSearchParams(location.search).get('interest');
+    if (interest && Array.from(select.options).some(option => option.value === interest)) select.value = interest;
     form.addEventListener('input', () => result.value = '');
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (fields.disabled) return;
       const data = Object.fromEntries(new FormData(form));
+      if (form.action.startsWith('mailto:')) {
+        const quote = form.dataset.inquiry === 'pricing';
+        const subjectPrefix = quote ? (es ? 'Solicitud de cotización' : 'Quote request') : (es ? 'Consulta comercial' : 'Sales inquiry');
+        const subject = `${subjectPrefix}: ${data.interest}`;
+        const body = [
+          `${es ? 'Tipo de interés' : 'Type of interest'}: ${data.interest}`,
+          `${es ? 'Empresa' : 'Company'}: ${data.company}`,
+          `${es ? 'Correo empresarial' : 'Work email'}: ${data.email}`,
+          '',
+          es ? 'Mensaje:' : 'Message:',
+          String(data.message).replace(/\r\n|\r|\n/g, '\r\n'),
+        ].join('\r\n');
+        location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
       fields.disabled = true;
-      form.querySelector('select')!.disabled = true;
+      select.disabled = true;
       result.value = es ? 'Enviando…' : 'Sending…';
       try {
         const response = await fetch(form.action, {
@@ -72,15 +93,10 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
           : 'We could not confirm submission. Please email us at the address above.';
       } finally {
         fields.disabled = false;
-        form.querySelector('select')!.disabled = false;
+        select.disabled = false;
       }
     });
     submit.disabled = false;
-  }
-  const interest = new URLSearchParams(location.search).get('interest');
-  const select = document.querySelector<HTMLSelectElement>('form[data-inquiry] select');
-  if (select && interest && Array.from(select.options).some(option => option.value === interest)) {
-    select.value = interest;
   }
 </script>
 <style>

@@ -5,7 +5,7 @@ description: Draft pending legal approval. For review only, not in force. Covers
 
 ## Business inquiries
 
-The disabled form on the contact and pricing pages does not send your entries. If you email us directly, we receive your address and the information you choose to share. Include only your business contact details, company and service needs. Do not send passwords, financial records or Lifeline eligibility documents.
+On this static site, the contact and pricing forms open an email draft in your email application with your interest, company, work email and message. The site does not send the draft. If you choose to send the message, we receive your address and the information you share. Include only your business contact details, company and service needs. Do not send passwords, financial records or Lifeline eligibility documents.
 
 We plan to use an email inbox and a customer relationship management system (CRM) to answer inquiries, prepare quotes and follow up on the specific request.
 

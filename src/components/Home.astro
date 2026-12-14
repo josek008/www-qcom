@@ -29,7 +29,4 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
     {pillars.map(pillar => <PillarCard lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />)}
   </Section>
   <HomeSections lang={lang} />
-  <button type="button" data-interest="" class="mb-8 min-h-11 cursor-pointer underline text-qc-ink-300">
-    {lang === 'es' ? 'Vista previa del formulario de contacto' : 'Preview contact form'}
-  </button>
 </Base>

@@ -8,12 +8,11 @@ const read = path => readFileSync(`dist/${path}`, 'utf8');
 for (const lang of ['en', 'es']) {
   const es = lang === 'es';
   const path = es ? 'es/' : '';
-  test(`${lang} routing core and contact preview`, () => {
+  test(`${lang} routing core without contact preview`, () => {
     const html = read(`${path}index.html`);
     assert.ok(html.includes(`lang="${lang}"`));
-    for (const label of es ? ['Ver soluciones', 'Solicitar cotización', 'Hablar de una integración', 'Planificar el lanzamiento de Lifeline', 'Tipo de interés', 'No se enviarán datos'] : ['Explore Solutions', 'Request a Quote', 'Discuss an Integration', 'Discuss Your Lifeline Market Launch', 'Type of interest', 'No data will be sent']) assert.ok(html.includes(label), label);
-    assert.match(html, /<fieldset disabled/);
-    assert.match(html, /<table\b/);
+    for (const label of es ? ['Ver soluciones', 'Solicitar cotización', 'Hablar de una integración', 'Planificar el lanzamiento de Lifeline'] : ['Explore Solutions', 'Request a Quote', 'Discuss an Integration', 'Discuss Your Lifeline Market Launch']) assert.ok(html.includes(label), label);
+    assert.doesNotMatch(html, /<dialog\b|data-interest=|Preview contact form|Vista previa del formulario de contacto/);
     assert.equal(html.match(/<article\b/g)?.length, 3);
     for (const id of ['solutions','Telecom','Fintech','Lifeline']) {
       assert.ok(html.includes(`href="#${id}"`));

@@ -16,12 +16,9 @@ for (const lang of ['en', 'es']) {
     assert.equal(arrows?.length, 2);
     assert.ok(arrows.every(icon => icon.includes('aria-hidden="true"')));
   });
-  test(`${lang} compact Lifeline products and metrics match the full proposal`, () => {
+  test(`${lang} full Lifeline proposal retains all products and metrics`, () => {
     const cells = html => [...html.matchAll(/<td\b[^>]*>.*?<\/strong>(.*?)<\/td>/gs)].map(match => match[1].trim());
     const full = cells(page('lifeline/').split('</main>')[0]);
-    const compact = cells(page().split('<dialog')[1]);
     assert.equal(full.length, 9);
-    assert.equal(compact.length, 9);
-    for (const index of [0, 2, 3, 5, 6, 8]) assert.equal(compact[index], full[index]);
   });
 }

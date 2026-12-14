@@ -37,8 +37,4 @@ for (const es of [false, true]) {
   test(`${lang} compliance topics and telecom CTA`, () => {
     contains(page('compliance','cumplimiento'), [quote,'STIR/SHAKEN','DNO', ...(es ? ['identificador de llamadas','numeración','llamadas entrantes'] : ['caller ID','numbering','inbound calls'])]);
   });
-  test(`${lang} home retains compact Lifeline service in contact dialog`, () => {
-    const dialog = readFileSync(`dist/${es ? 'es/' : ''}index.html`, 'utf8').split('<dialog')[1];
-    contains(dialog, ['<table', es ? 'Apoyo en la inscripción oficial del ETC' : 'Guidance through official ETC enrollment']);
-  });
 }

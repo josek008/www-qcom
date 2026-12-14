@@ -25,8 +25,7 @@ const { title, description } = data.page === 'blog' ? data.index.data
   : data.page === 'post' ? data.post.data
   : data.page === 'legal' ? directory : data.document.data;
 const body = 'document' in data ? await render(data.document)
-  : data.page === 'post' ? await render(data.post)
-  : data.page === 'blog' && !data.posts.length ? await render(data.index) : null;
+  : data.page === 'post' ? await render(data.post) : null;
 const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy' ? 'legal' : null;
 ---
 <Base lang={lang} title={`${title} | Quantum Com`} description={description}>

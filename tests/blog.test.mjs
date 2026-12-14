@@ -28,10 +28,21 @@ const locales = [
   { lang: 'es', base: '/es/', docs: ['privacidad','terminos'], pending: '[PENDIENTE:' },
 ];
 for (const {lang, base, docs, pending} of locales) {
-  test(`${lang} blog has no invented articles`, () => {
+  test(`${lang} blog lists three published articles and their translations`, () => {
     const blog = main(read(`${base}blog/`));
-    assert.ok(blog.includes(pending));
-    assert.doesNotMatch(blog, /<article|href="[^"]*blog\/.+/);
+    assert.ok(!blog.includes(pending));
+    assert.equal([...blog.matchAll(/<article\b/g)].length, 3);
+    for (const slug of ['carrier-provisioning', 'fintech-communications', 'lifeline-growth']) {
+      const path = `${base}blog/${slug}/`;
+      assert.ok(blog.includes(`href="${path}"`));
+      const html = read(path);
+      const body = main(html);
+      assert.ok(body.includes('Quantum Com'));
+      assert.match(body, /<time datetime="\d{4}-\d{2}-\d{2}"/);
+      assert.doesNotMatch(body, /toll[\s-]*free|ai[\s-]*dialing|marcaci[oó]n con ia/i);
+      assert.ok(html.includes(`rel="canonical" href="${site}${path}"`));
+      for (const other of locales) assert.ok(html.includes(`hreflang="${other.lang}" href="${site}${other.base}blog/${slug}/"`));
+    }
   });
   test(`${lang} legal directory and review drafts`, () => {
     const legal = `${base}legal/`;
@@ -48,7 +59,7 @@ for (const {lang, base, docs, pending} of locales) {
       assert.doesNotMatch(body, /effective date|fecha de vigencia/i);
       assert.ok(body.includes('mailto:contact@quantumcom.tech'));
       const topics = i === 0
-        ? (lang === 'es' ? ['formulario deshabilitado', 'CRM', 'analítica de visitas', 'retirar', 'conservación', 'derechos'] : ['disabled form', 'CRM', 'visit analytics', 'withdraw', 'retention', 'rights'])
+        ? (lang === 'es' ? ['borrador', 'CRM', 'analítica de visitas', 'retirar', 'conservación', 'derechos'] : ['email draft', 'CRM', 'visit analytics', 'withdraw', 'retention', 'rights'])
         : (lang === 'es' ? ['propiedad intelectual', 'cotizaciones', 'terceros', 'Lifeline', 'ETC', 'responsabilidad'] : ['intellectual property', 'quotes', 'third parties', 'Lifeline', 'ETC', 'liability']);
       for (const topic of topics) assert.ok(body.toLowerCase().includes(topic.toLowerCase()), `${path}: ${topic}`);
       assert.ok(main(html).includes(`href="${legal}"`));

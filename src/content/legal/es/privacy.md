@@ -5,7 +5,7 @@ description: Borrador pendiente de aprobación legal. Solo para revisión, sin v
 
 ## Consultas comerciales
 
-El formulario deshabilitado de las páginas de contacto y cotizaciones no envía los datos que introduces. Si nos escribes directamente, recibimos tu dirección de correo y la información que decidas compartir. Incluye solo tus datos de contacto profesional, empresa y necesidades de servicio. No envíes contraseñas, información financiera ni documentos de elegibilidad para Lifeline.
+En este sitio estático, los formularios de contacto y cotizaciones abren un borrador en tu aplicación de correo con tu tipo de interés, empresa, correo empresarial y mensaje. El sitio no envía el borrador. Si decides enviar el mensaje, recibimos tu dirección de correo y la información que compartas. Incluye solo tus datos de contacto profesional, empresa y necesidades de servicio. No envíes contraseñas, información financiera ni documentos de elegibilidad para Lifeline.
 
 Prevemos usar un buzón de correo y un sistema de gestión de clientes (CRM) para responder consultas, preparar cotizaciones y dar seguimiento comercial a la solicitud concreta.
 
