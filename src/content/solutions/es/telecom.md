@@ -1,5 +1,5 @@
 ---
 title: Telecom
-description: Explora números gratuitos para recibir llamadas y servicios de voz mayorista para conectar operadores.
-status: proposed
+description: Conecta redes de operadores con voz mayorista, interconexión para CLEC y aprovisionamiento para MVNO.
+status: available
 ---

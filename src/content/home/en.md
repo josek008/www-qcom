@@ -1,18 +1,18 @@
 ---
 solutions:
-  title: Voice services for carriers and contact centers
-  status: proposed
-  description: Plan how calls reach their destination, whether you route traffic between networks or take calls from customers.
+  title: Voice and provisioning for carriers
+  status: available
+  description: We handle DID setup, assignment and porting for CLECs, configure SIP trunks and routing, and activate interconnected services.
   link: Explore telecom solutions
   items:
     - title: Wholesale VoIP
       description: Connect to other carriers to complete outbound calls beyond your own network.
-    - title: Toll-free numbers
-      description: Give customers one number to reach your team without paying for the call.
+    - title: MVNO provisioning
+      description: Connect your OSS/BSS to automate mobile line activation via API. Our operations team helps resolve incidents after launch.
 fintech:
-  title: Fintech integration for customer onboarding
-  status: proposed
-  description: Bring phone verification into your existing sign-up flow. We also propose API integrations for digital payments and embedded finance.
+  title: Fintech integration and provisioning
+  status: available
+  description: Integrate payments and embedded finance through third parties using their APIs. We also connect phone verification to your sign-up flow.
   link: Explore fintech integrations
   items:
     - title: Phone verification
@@ -21,9 +21,9 @@ fintech:
       description: Connect your application to a payment provider so customers can start a transaction within your product.
 lifeline:
   title: Lifeline growth for eligible telecommunications carriers
-  status: proposed
-  description: Reach households where your ETC is already authorized and able to serve them. Quantum Com supports the carrier’s official process and does not determine eligibility.
-  link: Explore the Lifeline proposal
+  status: available
+  description: Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.
+  link: Explore Lifeline services
   items:
     - title: Market launch
       description: Introduce one plan in one service area with local campaigns and bilingual materials.
@@ -33,16 +33,16 @@ lifeline:
       description: Help with installation and first bills, and escalate unresolved issues to the carrier.
 features:
   title: Network capabilities
-  status: proposed
-  description: Plan how to provision numbers, route calls and use traffic analytics to spot bottlenecks.
+  status: available
+  description: Automate provisioning through OSS/BSS integration and use traffic analytics to spot bottlenecks.
   link: Explore capabilities
 compliance:
   title: Compliance
-  description: Review how STIR/SHAKEN supports caller ID authentication and what to consider when screening toll-free numbers.
+  description: Review how STIR/SHAKEN supports caller ID authentication and how DNO lists help flag misuse.
   link: Review compliance topics
 industries:
   title: Industries
-  description: Compare voice routing for carriers and contact centers with verification needs at fintech platforms and financial institutions.
+  description: Our primary markets are Florida, New York, Spain, Mexico and Colombia. Availability depends on the service and location.
   link: Explore industries
 closing:
   title: What are you planning?

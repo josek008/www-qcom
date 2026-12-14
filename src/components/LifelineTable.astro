@@ -7,7 +7,7 @@ const es = Astro.props.lang === 'es';
 const headers = es ? ['Producto','Qué recibe el ETC','Métricas'] : ['Product','What the ETC receives','Metrics'];
 async function compactRows() {
   const entry = await getEntry('pages', `${Astro.props.lang}/lifeline`);
-  if (entry?.data.page !== 'lifeline') throw new Error('Missing Lifeline proposal');
+  if (entry?.data.page !== 'lifeline') throw new Error('Missing Lifeline services');
   const summaries = es
     ? ['Campañas locales y materiales bilingües', 'Apoyo en la inscripción oficial del ETC', 'Soporte inicial y escalamiento']
     : ['Local campaigns and bilingual materials', 'Guidance through official ETC enrollment', 'First-line support and escalation'];
@@ -16,7 +16,7 @@ async function compactRows() {
 const rows = Astro.props.rows ?? await compactRows();
 ---
 <table class={Astro.props.rows ? 'full w-full text-left' : 'w-full text-left text-sm'}>
-  <caption class="text-left py-3"><Eyebrow>{es ? 'Propuesta Lifeline' : 'Lifeline proposal'}</Eyebrow></caption>
+  <caption class="text-left py-3"><Eyebrow>{es ? 'Servicios Lifeline' : 'Lifeline services'}</Eyebrow></caption>
   <thead class="max-sm:sr-only"><tr>{headers.map(label => <th scope="col">{label}</th>)}</tr></thead>
   <tbody>
     {rows.map(row => <tr class="max-sm:block max-sm:mb-4 max-sm:rounded-card max-sm:bg-qc-navy-950">

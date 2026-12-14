@@ -9,11 +9,11 @@ const paths = {
 for (const lang of ['en','es']) {
   const es = lang === 'es';
   const phrases = es ? [
-    ['VoIP mayorista','VoIP minorista','SIP','BYOC','Números gratuitos','DID','A2P','P2P','Flash Call','PBX','WebRTC','Enrutamiento','IA','CLEC','STIR/SHAKEN','Fintech','no determina la elegibilidad','Planificar el lanzamiento de Lifeline'],
+    ['VoIP mayorista','VoIP minorista','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Enrutamiento','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','no determina la elegibilidad','Planificar el lanzamiento de Lifeline'],
     ['Enrutamiento','Aprovisionamiento','Análisis','Infraestructura'],
     ['Aprovisionamiento','pagos','finanzas integradas','API','Flash Call','Conectividad'],
   ] : [
-    ['Wholesale VoIP','Retail VoIP','SIP','BYOC','Toll-free','DID','A2P','P2P','Flash Call','PBX','WebRTC','Intelligent routing','AI','CLEC','STIR/SHAKEN','Fintech','does not determine eligibility','Discuss Your Lifeline Market Launch'],
+    ['Wholesale VoIP','Retail VoIP','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Intelligent routing','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','does not determine eligibility','Discuss Your Lifeline Market Launch'],
     ['Routing','Provisioning','Analytics','Infrastructure'],
     ['Provisioning','payments','embedded finance','API','Flash Call','Connectivity'],
   ];
@@ -37,8 +37,47 @@ for (const lang of ['en','es']) {
       for (const word of words) assert.ok(main.includes(word), word);
       const count = main.match(/<article\b/g)?.length;
       assert.ok(count >= [16,4,5][index]);
-      assert.equal(main.match(/data-status="proposed"/g)?.length, count);
-      assert.equal(main.split(es ? 'Servicio propuesto' : 'Proposed service').length - 1, count);
+      assert.equal(main.match(/data-status="available"/g)?.length, count);
+      assert.equal(main.split(es ? 'Servicio propuesto' : 'Proposed service').length - 1, 0);
     });
   }
+}
+
+for (const [lang, routes] of Object.entries(paths)) {
+  const es = lang === 'es';
+  const home = es ? '/es/' : '/';
+  const read = path => readFileSync(`dist${path}index.html`, 'utf8');
+  const main = path => read(path).split('<main')[1].split('</main>')[0];
+
+  test(`${lang} public catalog and metadata omit retired offers and proposals`, () => {
+    for (const path of [home, ...routes, home + 'legal/']) {
+      const retired = /toll[\s-]*free|números? gratuitos?|ai[\s-]*dialing|marcación[^<.]*\bIA\b|propos(?:al|ed)|propuest[oa]/i;
+      assert.ok(!retired.test(read(path)), path);
+    }
+  });
+  test(`${lang} fintech integrations use third-party providers`, () => {
+    for (const path of [home, routes[0], routes[2], routes[4]]) {
+      const copy = main(path);
+      const terms = es ? /pagos[^<.]*finanzas integradas[^<.]*terceros/i : /payments[^<.]*embedded finance[^<.]*third parties/i;
+      assert.ok(terms.test(copy), path);
+    }
+  });
+  test(`${lang} provisioning covers network activation and operations`, () => {
+    for (const path of [home, routes[0], routes[1], routes[4]]) {
+      const copy = main(path);
+      for (const term of ['CLEC','MVNO','DID','SIP','OSS/BSS','API', ...(es ? ['portabilidad','incidencias'] : ['porting','incident'])]) {
+        assert.ok(copy.includes(term), path + term);
+      }
+    }
+  });
+  test(`${lang} commercial focus is distinct from US Lifeline service areas`, () => {
+    for (const path of [home, routes[4]]) {
+      for (const market of ['Florida','Colombia', ...(es ? ['Nueva York','España','México'] : ['New York','Spain','Mexico'])]) {
+        assert.ok(main(path).includes(market), path + market);
+      }
+    }
+    for (const path of [home, routes[0], routes[3], routes[4]]) {
+      assert.ok(main(path).includes(es ? 'Estados Unidos' : 'United States'), path);
+    }
+  });
 }

@@ -12,7 +12,7 @@ const t = copy[lang];
   <div id="contact">
     <ContactForm lang={lang} />
     <details class="mt-4">
-      <summary class="cursor-pointer py-3">Lifeline — {t.proposed}</summary>
+      <summary class="cursor-pointer py-3">Lifeline — {lang === 'es' ? 'Estados Unidos' : 'United States'}</summary>
       <LifelineTable lang={lang} />
     </details>
   </div>

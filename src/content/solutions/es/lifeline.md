@@ -1,5 +1,5 @@
 ---
 title: Lifeline
-description: Proponemos apoyar a los ETC en sus mercados autorizados. Acompañamos el proceso oficial de inscripción del operador sin determinar la elegibilidad.
-status: proposed
+description: Apoyamos a los ETC solo en zonas de Estados Unidos donde tienen autorización y cobertura. Quantum Com apoya la inscripción oficial del ETC y no determina la elegibilidad.
+status: available
 ---

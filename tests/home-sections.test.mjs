@@ -13,10 +13,10 @@ for (const lang of ['en', 'es']) {
       : ['solutions', 'fintech', 'lifeline', 'features', 'compliance', 'industries', 'contact', 'pricing'];
     assert.deepEqual([...sections.matchAll(/href="([^"]+)"/g)].map(m => m[1]), slugs.map(s => `${base}${s}/`));
     const phrases = es
-      ? ['VoIP mayorista', 'Números gratuitos', 'pagos', 'finanzas integradas', 'Lanzamiento local', 'Captación y activación', 'Atención y retención', 'no determina la elegibilidad', 'STIR/SHAKEN', 'Contactar a ventas', 'Solicitar cotización']
-      : ['Wholesale VoIP', 'Toll-free numbers', 'payments', 'embedded finance', 'Market launch', 'Acquisition and activation', 'Customer care and retention', 'does not determine eligibility', 'STIR/SHAKEN', 'Contact Sales', 'Request a Quote'];
+      ? ['VoIP mayorista', 'MVNO', 'pagos', 'finanzas integradas', 'Lanzamiento local', 'Captación y activación', 'Atención y retención', 'no determina la elegibilidad', 'STIR/SHAKEN', 'Contactar a ventas', 'Solicitar cotización']
+      : ['Wholesale VoIP', 'MVNO', 'payments', 'embedded finance', 'Market launch', 'Acquisition and activation', 'Customer care and retention', 'does not determine eligibility', 'STIR/SHAKEN', 'Contact Sales', 'Request a Quote'];
     for (const phrase of phrases) assert.ok(sections.includes(phrase), phrase);
-    assert.equal(sections.split(es ? 'Servicio propuesto' : 'Proposed service').length - 1, 4);
+    assert.equal(sections.split(es ? 'Servicio propuesto' : 'Proposed service').length - 1, 0);
     assert.doesNotMatch(sections, /blog/i);
   });
 }

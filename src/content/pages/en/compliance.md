@@ -7,15 +7,15 @@ groups:
   - title: Caller authentication
     items:
       - title: STIR/SHAKEN
-        status: proposed
+        status: available
         description: Assess where providers sign and verify caller ID information on IP calls to help identify possible spoofing. A verified signature alone does not establish the caller’s intent.
   - title: Responsible numbering
     items:
       - title: Number assignment
-        status: proposed
+        status: available
         description: Check which numbers a business may present on outbound calls against its assignments and applicable numbering rules.
       - title: Do Not Originate (DNO) screening
-        status: proposed
-        description: Compare outbound caller IDs with DNO lists to flag possible misuse of toll-free numbers reserved for inbound calls.
+        status: available
+        description: Compare outbound caller IDs with DNO lists to flag possible misuse of numbers reserved for inbound calls.
 ---
 [Explore telecom solutions](/solutions/)

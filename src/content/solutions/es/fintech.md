@@ -1,5 +1,5 @@
 ---
 title: Fintech
-description: Nuestra propuesta combina verificación telefónica durante el registro con integraciones de pagos y finanzas integradas.
-status: proposed
+description: Aprovisionamos plataformas fintech e integramos pagos y finanzas integradas mediante terceros.
+status: available
 ---

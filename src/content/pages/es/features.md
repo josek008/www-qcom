@@ -2,23 +2,29 @@
 lang: es
 page: features
 title: Capacidades de red para servicios de voz
-description: Planifica una nueva ruta de voz desde la conexión inicial con el operador hasta el análisis del tráfico.
+description: Aprovisiona servicios para CLEC y MVNO, desde la interconexión y activación hasta el soporte operativo.
 groups:
   - title: Conexión de la red
     items:
       - title: Infraestructura
-        status: proposed
-        description: Identifica dónde se conecta tu central al operador para evaluar si necesitas una troncal SIP o una interconexión CLEC.
+        status: available
+        description: Configura troncales SIP y enrutamiento para la interconexión de redes CLEC y activa el servicio.
       - title: Aprovisionamiento
-        status: proposed
-        description: Asigna números entrantes a sedes y equipos para dirigir las llamadas a la sucursal correcta desde el lanzamiento.
+        status: available
+        description: Gestiona el alta y la asignación de números DID por sede. Coordina la portabilidad para que los clientes conserven sus números.
+      - title: Aprovisionamiento para MVNO
+        status: available
+        description: Conecta tus sistemas OSS/BSS para automatizar la activación de líneas móviles por API.
+      - title: Soporte operativo para CLEC y MVNO
+        status: available
+        description: Investigamos fallos de activación y ayudamos a resolver incidencias de enrutamiento tras el lanzamiento.
   - title: Gestión del tráfico
     items:
       - title: Enrutamiento
-        status: proposed
+        status: available
         description: Define destinos alternativos para las llamadas cuando se congestione la ruta preferida.
       - title: Análisis
-        status: proposed
+        status: available
         description: Compara los intentos de llamada con las llamadas completadas por destino para detectar rutas que requieren atención.
 ---
 [Comparar soluciones de voz y mensajería](/es/soluciones/)

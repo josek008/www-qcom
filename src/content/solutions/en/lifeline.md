@@ -1,5 +1,5 @@
 ---
 title: Lifeline
-description: Our proposed service helps ETCs grow in authorized markets. We support the carrier’s enrollment process and leave eligibility decisions to official channels.
-status: proposed
+description: Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.
+status: available
 ---

@@ -1,18 +1,18 @@
 ---
 solutions:
-  title: Voz para operadores y centros de contacto
-  status: proposed
-  description: Planifica cómo llegarán las llamadas a su destino, tanto si gestionas tráfico entre redes como si recibes llamadas de clientes.
+  title: Voz y aprovisionamiento para operadores
+  status: available
+  description: Gestionamos el alta, la asignación y la portabilidad de números DID para CLEC. Configuramos troncales SIP y enrutamiento, interconectamos redes y activamos servicios.
   link: Ver soluciones de telecomunicaciones
   items:
     - title: VoIP mayorista
       description: Conecta tu red con otros operadores para completar llamadas salientes fuera de tu cobertura.
-    - title: Números gratuitos
-      description: Ofrece a tus clientes un solo número para hablar con tu equipo sin pagar por la llamada.
+    - title: Aprovisionamiento para MVNO
+      description: Conecta tus sistemas OSS/BSS para automatizar la activación de líneas móviles por API. Nuestro equipo de soporte operativo ayuda a resolver incidencias tras el lanzamiento.
 fintech:
-  title: Integración fintech para el registro de clientes
-  status: proposed
-  description: Incorpora la verificación telefónica al registro de clientes. También proponemos integraciones mediante API para pagos digitales y finanzas integradas.
+  title: Integración y aprovisionamiento fintech
+  status: available
+  description: Integra pagos y finanzas integradas mediante las API de terceros. También incorporamos la verificación telefónica al registro de clientes.
   link: Ver integraciones fintech
   items:
     - title: Verificación telefónica
@@ -21,9 +21,9 @@ fintech:
       description: Conecta tu aplicación con un proveedor de pagos para que tus clientes puedan iniciar transacciones desde la propia aplicación.
 lifeline:
   title: Crecimiento de Lifeline para operadores elegibles (ETC)
-  status: proposed
-  description: Llega a los hogares donde tu operadora ya tiene autorización y cobertura. Quantum Com apoya el proceso oficial del ETC y no determina la elegibilidad.
-  link: Ver la propuesta de Lifeline
+  status: available
+  description: Apoyamos a los ETC solo en zonas de Estados Unidos donde tienen autorización y cobertura. Quantum Com apoya la inscripción oficial del ETC y no determina la elegibilidad.
+  link: Ver servicios de Lifeline
   items:
     - title: Lanzamiento local
       description: Presenta un plan en una zona de servicio con campañas locales y materiales bilingües.
@@ -33,16 +33,16 @@ lifeline:
       description: Ayuda con la instalación y las primeras facturas, y deriva al operador los casos pendientes.
 features:
   title: Capacidades de red
-  status: proposed
-  description: Planifica cómo asignar números, enrutar llamadas y analizar el tráfico para detectar cuellos de botella.
+  status: available
+  description: Automatiza el aprovisionamiento mediante la integración con OSS/BSS y analiza el tráfico para detectar cuellos de botella.
   link: Ver capacidades
 compliance:
   title: Cumplimiento
-  description: Conoce el papel de STIR/SHAKEN en la autenticación del identificador de llamadas y los criterios para revisar números gratuitos.
+  description: Conoce el papel de STIR/SHAKEN en la autenticación del identificador de llamadas y el uso de listas DNO para detectar posibles abusos.
   link: Consultar temas de cumplimiento
 industries:
   title: Industrias
-  description: Compara las necesidades de enrutamiento de operadores y centros de contacto con las de verificación de plataformas fintech y entidades financieras.
+  description: Nuestros mercados prioritarios son Florida, Nueva York, España, México y Colombia. La disponibilidad depende del servicio y la zona.
   link: Ver industrias
 closing:
   title: ¿Qué proyecto tienes en mente?

@@ -19,7 +19,7 @@ for (const lang of ['en', 'es']) {
       assert.ok(html.includes(`href="#${id}"`));
       assert.ok(html.includes(`id="${id}"`));
     }
-    assert.equal(html.match(/data-status="proposed"/g)?.length, 3);
+    assert.equal(html.match(/data-status="available"/g)?.length, 3);
     assert.ok(!html.includes('#preview'));
   });
   test(`${lang} search metadata`, () => {

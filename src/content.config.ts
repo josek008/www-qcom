@@ -44,7 +44,7 @@ export const collections = {
       }),
       page.extend({
         page: z.literal('lifeline'),
-        status: z.literal('proposed'),
+        status: z.literal('available'),
         rows: z.array(z.tuple([text, text, text])).length(3),
       }),
     ]),
