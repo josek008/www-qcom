@@ -40,6 +40,32 @@ test('only sends plain text to QCOM with a fixed sender and validated reply addr
   }
 });
 
+test('supports a single named sender and rejects malformed or multiple senders', async () => {
+  const env = {...config, SMTP_FROM: 'Quantum Com <web@example.org>'};
+  const messages = await submit(inquiry, 200, {env});
+  assert.equal(messages[0].from, env.SMTP_FROM);
+  assert.equal(messages[0].to, inbox);
+
+  for (const SMTP_FROM of ['Quantum Com <not-an-email>', 'Quantum Com\r\n <web@example.org>',
+    'Quantum Com <web@example.org>, other@example.org', 'Quantum, Com <web@example.org>']) {
+    assert.deepEqual(await submit(inquiry, 503, {env: {...env, SMTP_FROM}}), []);
+  }
+});
+
+test('matches SMTP acceptance by address, ignoring case and display names', async t => {
+  for (const accepted of ['CONTACT@QUANTUMCOM.TECH', 'Quantum Com <contact@quantumcom.tech>',
+    '"Quantum Com" <CONTACT@QUANTUMCOM.TECH>']) {
+    await t.test(accepted, async () => {
+      const messages = await submit(inquiry, 200, {deliver: async () => ({accepted: [accepted]})});
+      assert.equal(messages[0].to, inbox);
+    });
+  }
+  await t.test('a display name containing the inbox is not acceptance', async () => {
+    const accepted = '"contact@quantumcom.tech" <other@example.org>';
+    assert.equal((await submit(inquiry, 502, {deliver: async () => ({accepted: [accepted]})})).length, 1);
+  });
+});
+
 test('invalid inquiries and honeypots never send', async () => {
   for (const patch of [
     {website: 'spam'}, {page: 'other'}, {interest: 'other'}, {company: ' '},

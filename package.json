@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "contact:serve": "node server/contact-server.mjs",
     "astro": "astro"
   },
   "dependencies": {

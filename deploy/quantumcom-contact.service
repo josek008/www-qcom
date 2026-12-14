@@ -1,0 +1,30 @@
+[Unit]
+Description=Quantum Com contact HTTP service
+After=network.target
+
+[Service]
+Type=simple
+User=quantumcom-contact
+Group=quantumcom-contact
+WorkingDirectory=/opt/quantumcom
+EnvironmentFile=/etc/quantumcom/contact.env
+ExecStart=/usr/bin/node /opt/quantumcom/server/contact-server.mjs
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=40s
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
