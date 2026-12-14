@@ -7,6 +7,10 @@
 @import "@fontsource/inter/latin-500.css";
 @import "@fontsource/inter/latin-600.css";
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
 @layer base {
   body {
     background-color: var(--color-qc-navy-950);

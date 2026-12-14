@@ -1,5 +1,6 @@
 ---
 import { copy, homeLinks, type Language } from '../i18n/home';
+import { ChevronDown } from '@lucide/astro';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import Button from './Button.astro';
@@ -8,15 +9,16 @@ interface Props { lang: Language }
 const {lang} = Astro.props;
 const t = copy[lang];
 const links = homeLinks[lang];
+const primary = lang === 'es' ? 'Principal' : 'Primary';
 const products = [[links.solutions, t.solutions], [links.features, t.features]];
 const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
 ---
 <header class="border-y border-qc-navy-800">
   <div class="wrap flex flex-wrap items-center justify-between gap-3 py-5 text-sm font-semibold">
     <Logo lang={lang} />
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-6">
+    <nav aria-label={primary} class="hidden lg:flex items-center gap-4 xl:gap-6">
       <details>
-        <summary class="nav-item">{t.solutions} ▾</summary>
+        <summary class="nav-item">{t.solutions}<ChevronDown aria-hidden="true" size={16} stroke-width={1.5} /></summary>
         <div class="pop left-0">
           {products.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
         </div>
@@ -28,8 +30,8 @@ const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
       <div class="hidden lg:block"><LanguageSelector lang={lang} /></div>
       <Button href={links.contact} class="max-sm:px-3 max-sm:py-2">{t.contact}</Button>
       <details class="lg:hidden">
-        <summary class="nav-item">{t.menu} ▾</summary>
-        <nav class="pop right-0">
+        <summary class="nav-item">{t.menu}<ChevronDown aria-hidden="true" size={16} stroke-width={1.5} /></summary>
+        <nav aria-label={primary} class="pop right-0">
           {[...products,...pillars].map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
           <Resources lang={lang} />
           <LanguageSelector lang={lang} />

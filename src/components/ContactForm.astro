@@ -34,6 +34,10 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
   if (form) {
     const check = form.querySelector<HTMLButtonElement>('button[type="button"]')!;
     const result = form.querySelector('output')!;
+    // Native tab scrolling can leave a partially visible multiline field below the fold.
+    form.querySelector('textarea')?.addEventListener('focus', event => {
+      if (event.target instanceof HTMLTextAreaElement) event.target.scrollIntoView({ block: 'nearest' });
+    });
     check.hidden = false;
     form.addEventListener('input', () => result.value = '');
     check.addEventListener('click', () => {
@@ -51,6 +55,7 @@ const notice = page ? 'inquiry-notice' : 'preview-notice';
   }
 </script>
 <style>
+  textarea { scroll-margin-block:.5rem }
   label { min-width:0 }
   select,input,textarea {
     display:block; width:100%; margin-top:.25rem; padding:.75rem;

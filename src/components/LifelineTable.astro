@@ -1,18 +1,19 @@
 ---
+import { getEntry } from 'astro:content';
 import Eyebrow from './Eyebrow.astro';
 import type { Language } from '../i18n/home';
 interface Props { lang: Language; rows?: [string, string, string][] }
 const es = Astro.props.lang === 'es';
 const headers = es ? ['Producto','Qué recibe el ETC','Métricas'] : ['Product','What the ETC receives','Metrics'];
-const rows = Astro.props.rows ?? (es ? [
-  ['Lanzamiento','Campañas locales y materiales bilingües','Costo por contacto'],
-  ['Captación y activación','Apoyo en la inscripción oficial del ETC','Días hasta la activación'],
-  ['Atención y retención','Soporte inicial y escalamiento','Resolución en el primer contacto'],
-] : [
-  ['Market launch','Local campaigns and bilingual materials','Cost per contact'],
-  ['Acquisition and activation','Guidance through official ETC enrollment','Days to activation'],
-  ['Care and retention','First-line support and escalation','First-contact resolution'],
-]);
+async function compactRows() {
+  const entry = await getEntry('pages', `${Astro.props.lang}/lifeline`);
+  if (entry?.data.page !== 'lifeline') throw new Error('Missing Lifeline proposal');
+  const summaries = es
+    ? ['Campañas locales y materiales bilingües', 'Apoyo en la inscripción oficial del ETC', 'Soporte inicial y escalamiento']
+    : ['Local campaigns and bilingual materials', 'Guidance through official ETC enrollment', 'First-line support and escalation'];
+  return entry.data.rows.map(([product, , metrics], index) => [product, summaries[index], metrics]);
+}
+const rows = Astro.props.rows ?? await compactRows();
 ---
 <table class={Astro.props.rows ? 'full w-full text-left' : 'w-full text-left text-sm'}>
   <caption class="text-left py-3"><Eyebrow>{es ? 'Propuesta Lifeline' : 'Lifeline proposal'}</Eyebrow></caption>

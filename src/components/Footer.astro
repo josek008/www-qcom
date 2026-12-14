@@ -12,7 +12,7 @@ const onHome = Astro.url.pathname === routes[lang];
 const destinations = [links.solutions, links.fintech, links.lifeline];
 ---
 <footer class="border-y border-qc-navy-800 text-sm text-qc-ink-300">
-  <div class="wrap">
+  <nav class="wrap" aria-label={lang === 'es' ? 'Pie de página' : 'Footer'}>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 py-16">
       <Logo lang={lang} />
       <div>
@@ -37,7 +37,7 @@ const destinations = [links.solutions, links.fintech, links.lifeline];
         {[links.privacy,links.terms].map((href,i) => <a class="nav-item" href={href}>{t.legal[i]}</a>)}
       </div>
     </div>
-  </div>
+  </nav>
 </footer>
 <style>
   strong { display:block; margin-bottom:.75rem; font-weight:600; color:var(--color-qc-white-50) }

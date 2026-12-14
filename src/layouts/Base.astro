@@ -36,13 +36,16 @@ const organization = {
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
+    <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <Header lang={lang} />
-    <main class="wrap"><slot /></main>
+    <main id="main" tabindex="-1" class="wrap"><slot /></main>
     <Footer lang={lang} />
     <Dialogs lang={lang} />
   </body>
 </html>
 <style is:global>
+  .skip-link { position:fixed; top:1rem; left:1rem; z-index:3; padding:.75rem; background:var(--color-qc-navy-900) }
+  .skip-link:not(:focus) { transform:translateY(-200%) }
   .wrap { width:min(var(--container-site), 100% - 3rem); margin:auto }
   .nav-item { display:flex; align-items:center; min-height:44px; cursor:pointer; width:fit-content }
   :focus-visible { outline:2px solid var(--color-qc-green-400); outline-offset:2px }

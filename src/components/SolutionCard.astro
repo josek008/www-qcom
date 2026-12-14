@@ -17,6 +17,6 @@ const { title, description, status, Icon, href, lang, id } = Astro.props;
   <h2 class="text-[2rem] font-extrabold tracking-[-.02em] leading-[1.1]">{title}</h2>
   <p class="mt-4 mb-6 text-qc-ink-300">{description}</p>
   <slot>
-    {href && <Button href={href} variant="ghost" class="mt-auto">{lang === 'es' ? 'Más información' : 'Learn more'} <ArrowRight size={20} stroke-width={1.5} /></Button>}
+    {href && <Button href={href} variant="ghost" class="mt-auto">{lang === 'es' ? 'Más información' : 'Learn more'} <ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>}
   </slot>
 </article>
