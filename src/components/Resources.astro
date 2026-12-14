@@ -1,0 +1,5 @@
+---
+import { copy, type Language } from '../i18n/home';
+interface Props { lang: Language }
+---
+{copy[Astro.props.lang].pages.map(page => <button type="button" class="nav-item" data-pending>{page}</button>)}

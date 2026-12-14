@@ -1,0 +1,65 @@
+---
+import { copy, pillars, type Language } from '../i18n/home';
+import Logo from './Logo.astro';
+import LanguageSelector from './LanguageSelector.astro';
+import Button from './Button.astro';
+import Resources from './Resources.astro';
+interface Props { lang: Language }
+const {lang} = Astro.props;
+const t = copy[lang];
+---
+<header class="border-y border-qc-navy-800">
+  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-5 text-sm font-semibold">
+    <Logo lang={lang} />
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-6">
+      <details>
+        <summary class="nav-item">{t.solutions} ▾</summary>
+        <div class="pop left-0">
+          {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+        </div>
+      </details>
+      {pillars.slice(1).map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+      <Resources lang={lang} />
+    </nav>
+    <div class="flex items-center gap-3 xl:gap-6 max-lg:ml-auto">
+      <div class="hidden lg:block"><LanguageSelector lang={lang} /></div>
+      <Button interest="" class="max-sm:px-3 max-sm:py-2">{t.contact}</Button>
+      <details class="lg:hidden">
+        <summary class="nav-item">{t.menu} ▾</summary>
+        <nav class="pop right-0">
+          <a class="nav-item" href="#solutions">{t.solutions}</a>
+          {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+          <Resources lang={lang} />
+          <LanguageSelector lang={lang} />
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<style>
+  details { position:relative }
+  summary::-webkit-details-marker { display:none }
+  .pop {
+    position:absolute; top:100%; z-index:2; padding:1.5rem;
+    width:13.75rem; max-height:72dvh; overflow:auto;
+    border:1px solid var(--color-qc-navy-800);
+    border-radius:var(--radius-card); background:var(--color-qc-navy-900);
+  }
+</style>
+<script>
+  document.querySelectorAll('header details').forEach(menu => {
+    const close = () => menu.removeAttribute('open');
+    document.addEventListener('click', event => {
+      if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest('a'))) close();
+    });
+    document.addEventListener('focusin', event => {
+      if (event.target instanceof Element && !menu.contains(event.target) && !event.target.closest('dialog')) close();
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        close();
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>

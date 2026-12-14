@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight, ArrowDown } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import { copy, pillars, type Language } from '../i18n/home';
+import Section from './Section.astro';
+import Button from './Button.astro';
+import Network from './Network.astro';
+import PillarCard from './PillarCard.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn');
+---
+<Base lang={lang} title={t.title} description={t.intro}>
+  <div class="grid items-center gap-4 py-16 md:gap-6 lg:grid-cols-2 lg:py-24">
+    <div>
+      <h1 class="text-[2.5rem] md:max-lg:text-[3.5rem] xl:text-[3.5rem] leading-[1.1] tracking-[-.02em] font-extrabold xl:font-black [overflow-wrap:anywhere]">{t.heading}</h1>
+      <p class="mt-6 mb-8 max-w-[56ch] sm:text-lg text-qc-ink-300">{t.intro}</p>
+      <div class="flex flex-wrap gap-4 [&>*]:text-base [&>*]:min-h-13 max-sm:[&>*]:w-full">
+        <Button interest="">{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+        <Button href="#solutions" variant="secondary">{t.explore}<ArrowDown aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+      </div>
+    </div>
+    <Network />
+  </div>
+  <Section id="solutions" label={t.solutions}>
+    {pillars.map(pillar => <PillarCard lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />)}
+  </Section>
+</Base>

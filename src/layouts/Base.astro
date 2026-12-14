@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { routes, type Language } from '../i18n/home';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dialogs from '../components/Dialogs.astro';
+interface Props { lang: Language; title: string; description: string }
+const {lang, title, description} = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const organization = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'Quantum Com LLC',
+  url: absolute('/'), logo: absolute('/brand/vector-file.svg'),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(routes).map(([locale,path]) => <link rel="alternate" hreflang={locale} href={absolute(path)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(routes.en)} />
+    <link rel="icon" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/favicon-180.png" />
+    <link rel="icon" sizes="512x512" href="/brand/favicon-512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute('/brand/og.png')} />
+    <meta property="og:image:alt" content="Quantum Com" />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body>
+    <Header lang={lang} />
+    <main class="wrap"><slot /></main>
+    <Footer lang={lang} />
+    <Dialogs lang={lang} />
+  </body>
+</html>
+<style is:global>
+  .wrap { width:min(var(--container-site), 100% - 3rem); margin:auto }
+  .nav-item { display:flex; align-items:center; min-height:44px; cursor:pointer; width:fit-content }
+  .nav-item:hover { color:var(--color-qc-green-400) }
+  @media(max-width:767px) { .wrap { width:calc(100% - 2rem) } }
+</style>

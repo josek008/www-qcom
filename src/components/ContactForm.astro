@@ -1,0 +1,28 @@
+---
+import { pillars, type Language } from '../i18n/home';
+interface Props { lang: Language }
+const es = Astro.props.lang === 'es';
+---
+<form method="dialog" class="grid gap-4">
+  <p class="text-qc-ink-300">{es ? 'Formulario aún no disponible. No se enviarán datos.' : 'Contact form not yet available. No data will be sent.'}</p>
+  <label>{es ? 'Tipo de interés' : 'Type of interest'}
+    <select name="interest">
+      <option value="">{es ? 'Selecciona una opción' : 'Select an option'}</option>
+      {pillars.map(name => <option value={name}>{name}</option>)}
+      <option value="Partnership">{es ? 'Alianza' : 'Partnership'}</option>
+    </select>
+  </label>
+  <fieldset disabled class="grid gap-4 min-w-0">
+    <label>{es ? 'Correo empresarial' : 'Work email'}<input type="email" name="email" required /></label>
+    <label>{es ? 'Mensaje' : 'Message'}<textarea name="message" required rows="2"></textarea></label>
+    <button class="rounded-btn border border-qc-ink-300 p-3">{es ? 'Enviar' : 'Send'}</button>
+  </fieldset>
+</form>
+<style>
+  select,input,textarea {
+    display:block; width:100%; margin-top:.25rem; padding:.75rem;
+    background:var(--color-qc-navy-950); border:1px solid var(--color-qc-ink-300);
+    border-radius:var(--radius-sm);
+  }
+  fieldset { color:var(--color-qc-ink-300) }
+</style>

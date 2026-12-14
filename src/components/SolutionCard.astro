@@ -1,0 +1,22 @@
+---
+import { ArrowRight, Repeat } from '@lucide/astro';
+import Button from './Button.astro';
+interface Props {
+  title: string;
+  description: string;
+  status: 'proposed' | 'available';
+  Icon: typeof Repeat;
+  href?: string;
+  lang: 'en' | 'es';
+  id?: string;
+}
+const { title, description, status, Icon, href, lang, id } = Astro.props;
+---
+<article id={id} data-status={status} class="flex flex-col rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-8">
+  <Icon size={32} stroke-width={1.5} aria-hidden="true" class="mb-6 text-qc-ink-300" />
+  <h2 class="text-[2rem] font-extrabold tracking-[-.02em] leading-[1.1]">{title}</h2>
+  <p class="mt-4 mb-6 text-qc-ink-300">{description}</p>
+  <slot>
+    {href && <Button href={href} variant="ghost" class="mt-auto">{lang === 'es' ? 'Más información' : 'Learn more'} <ArrowRight size={20} stroke-width={1.5} /></Button>}
+  </slot>
+</article>

@@ -1,0 +1,72 @@
+---
+import { CodeXml, Landmark, ShieldCheck, User, Users } from '@lucide/astro';
+
+const nodes = [[4,7],[6,5],[6,2],[9,4],[11,7],[17,7],[9,10]];
+const endpoints = [
+  { x: 1, y: 7, Icon: User },
+  { x: 2, y: 2, Icon: Users },
+  { x: 13, y: 4, Icon: CodeXml },
+  { x: 17, y: 2, Icon: Landmark },
+  { x: 17, y: 12, Icon: ShieldCheck },
+];
+const routes = [
+  'M32 224H128L192 160V96Q192 32 256 32H352Q416 32 416 96V160L352 224H288V320H192Q128 320 128 256V224',
+  'M64 64H192L352 224V288Q352 384 448 384H544',
+  'M288 224V128H480L544 64',
+  'M288 320L384 224H544',
+];
+const lanes = [96,112,128,144,160];
+---
+<svg class="w-full max-lg:max-w-[560px] mx-auto text-qc-green-400" viewBox="0 0 576 448" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" class="stroke-qc-navy-800 fill-none" />
+      <circle r="2" class="fill-qc-ink-300 opacity-45" />
+    </pattern>
+  </defs>
+  <rect width="576" height="448" fill="url(#grid)" />
+  <g class="stroke-qc-ink-300 fill-none" stroke-opacity=".38" stroke-width="1.5">
+    {lanes.map(x => <path d={`M0 ${x}H64Q${x} ${x} ${x} 192V288Q${x} ${512-x} 224 ${512-x}H320L${640-x} 192V0`} />)}
+    <path d="M288 0V448M0 320H576M192 0V448M0 224H576M416 448V352L512 256H576" />
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round">
+    {routes.map((d, i) => <g>
+      <path d={d} stroke-opacity=".65" />
+      <path class="pulse" d={d} pathLength="100" style={`animation-delay: ${i * .4}s`} />
+    </g>)}
+  </g>
+  {endpoints.map(({ x, y, Icon }) => <g transform={`translate(${32*x} ${32*y})`}>
+    <rect x="-24" y="-24" width="48" height="48" rx="12" class="fill-qc-navy-900 stroke-current" stroke-width="1.5" />
+    <g transform="translate(-14 -14)" class="text-qc-ink-300">
+      <Icon size={28} stroke-width={1.5} />
+    </g>
+  </g>)}
+  {nodes.map(([x,y]) => <g transform={`translate(${32*x} ${32*y})`}>
+    <rect x="-10" y="-10" width="20" height="20" rx="5" class="fill-qc-navy-950 stroke-current" stroke-width="1.5" />
+    <circle r="4" fill="currentColor" />
+  </g>)}
+  <g transform="translate(288 224)">
+    <rect x="-42" y="-42" width="84" height="84" rx="21" class="fill-qc-navy-900 stroke-current" />
+    <path fill="currentColor" d="M-12-24H12Q24-24 24-12V0L0 24H-12Q-24 24-24 12V-12Q-24-24-12-24Z" />
+    <path d="M-11 0H11M0-11V11" class="stroke-qc-navy-950" stroke-width="4" />
+  </g>
+</svg>
+
+<style>
+  .pulse {
+    opacity: 0;
+    stroke-dasharray: 6 106;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: route-pulse 3.6s linear;
+    }
+  }
+
+  @keyframes route-pulse {
+    from { stroke-dashoffset: 6; }
+    10%, 90% { opacity: 1; }
+    to { stroke-dashoffset: -100; }
+  }
+</style>

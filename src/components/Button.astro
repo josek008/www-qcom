@@ -1,0 +1,17 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  interest?: string;
+  class?: string;
+}
+const { variant = 'primary', href, interest, class: extra } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : 'button'} data-interest={interest}
+  class:list={['inline-flex cursor-pointer items-center gap-3 min-h-11 font-semibold text-sm leading-[1.4]',
+    variant !== 'ghost' && 'rounded-btn border px-5 py-3 justify-center',
+    variant === 'primary' ? 'bg-qc-green-400 border-transparent text-qc-navy-950 hover:bg-qc-green-600' : 'hover:text-qc-green-400 border-qc-ink-300',
+    extra]}>
+  <slot />
+</Tag>

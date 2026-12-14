@@ -1,0 +1,41 @@
+---
+import {copy, type Language} from '../i18n/home';
+import ContactForm from './ContactForm.astro';
+import LifelineTable from './LifelineTable.astro';
+interface Props { lang: Language }
+const {lang} = Astro.props;
+const t = copy[lang];
+---
+<dialog aria-labelledby="dialog-heading" class="m-auto w-[min(92%,36rem)] rounded-card border border-qc-navy-800 bg-qc-navy-900 text-qc-white-50 p-6 backdrop:bg-qc-navy-950/85">
+  <h2 id="dialog-heading" class="mb-4 text-2xl"></h2>
+  <p id="pending">{t.pending}</p>
+  <div id="contact">
+    <ContactForm lang={lang} />
+    <details class="mt-4">
+      <summary class="cursor-pointer py-3">Lifeline — {t.proposed}</summary>
+      <LifelineTable lang={lang} />
+    </details>
+  </div>
+  <form method="dialog">
+    <button autofocus class="mt-6 cursor-pointer rounded-btn bg-qc-green-400 px-5 py-3 font-semibold text-qc-navy-950 hover:bg-qc-green-600">{t.close}</button>
+  </form>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog')!;
+  const select = dialog.querySelector('select')!;
+  const details = dialog.querySelector('details')!;
+  select.addEventListener('change', () => details.hidden = select.value !== 'Lifeline');
+  document.querySelectorAll<HTMLElement>('[data-interest],[data-pending]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const {interest} = trigger.dataset;
+      dialog.querySelector('h2')!.textContent = trigger.textContent?.trim() ?? '';
+      dialog.querySelector<HTMLElement>('#pending')!.hidden = interest !== undefined;
+      dialog.querySelector<HTMLElement>('#contact')!.hidden = interest === undefined;
+      select.value = interest ?? '';
+      details.open = false;
+      details.hidden = interest !== 'Lifeline';
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+</script>

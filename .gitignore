@@ -1,0 +1,9 @@
+node_modules/
+/.npm-cache/
+.astro/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+npm-debug.log*

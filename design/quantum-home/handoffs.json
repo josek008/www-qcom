@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "01-routing-core.html",
+  "handoffs": {
+    "01-routing-core.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-14T00:53:01.850Z",
+      "startedAt": "2026-12-14T00:53:06.471Z",
+      "implementedAt": "2026-12-14T01:06:08.450Z",
+      "note": "Astro EN/ES, 5 tests passing; no horizontal overflow at 375 and 1440. Contact preview only.",
+      "previewUrl": "http://127.0.0.1:4321/"
+    }
+  }
+}

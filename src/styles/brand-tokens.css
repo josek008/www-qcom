@@ -1,0 +1,61 @@
+/* Quantum Com — brand tokens (Tailwind v4)
+   Import from src/styles/global.css:  @import "tailwindcss"; @import "./brand-tokens.css";
+   Source of truth: DESIGN.md */
+
+@theme {
+  /* Official palette (brand guidelines) */
+  --color-qc-green-400: #39FF39;
+  --color-qc-green-600: #1FB51F;
+  --color-qc-navy-950: #000033;
+  --color-qc-white-50: #F5F5F5;
+
+  /* Extended web palette (derived) */
+  --color-qc-navy-900: #0A0A45;
+  --color-qc-navy-800: #15155A;
+  --color-qc-ink-300: #B8BCD4;
+  --color-qc-ink-500: #5A607F;
+  --color-qc-green-700: #0E7A0E; /* green for text/links on light backgrounds */
+  --color-qc-surface-light: #F5F5F7;
+  --color-qc-border-light: #E3E4EC;
+  --color-qc-error: #E5484D;
+  --color-qc-warning: #F5A524;
+
+  /* Typography */
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius (echoes the logo symbol) */
+  --radius-sm: 8px;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  /* Layout */
+  --container-site: 1200px;
+
+  /* Brand gradient — logo + at most one emphasis element per page */
+  --gradient-qc: linear-gradient(135deg, #39FF39 0%, #1FB51F 100%);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-qc-green-400);
+  outline-offset: 2px;
+}
+
+.surface-light :focus-visible {
+  outline-color: var(--color-qc-green-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,7 @@
+---
+import { routes, type Language } from '../i18n/home';
+interface Props { lang: Language }
+---
+<a href={routes[Astro.props.lang]} class="block shrink-0 w-20 md:w-26">
+  <img width="104" height="67" class="w-full h-auto" src="/brand/vector-file.svg" alt="Quantum Com" />
+</a>

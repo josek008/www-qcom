@@ -1,0 +1,39 @@
+---
+import { copy, pillars, type Language } from '../i18n/home';
+import Logo from './Logo.astro';
+import LanguageSelector from './LanguageSelector.astro';
+
+import Resources from './Resources.astro';
+interface Props { lang: Language }
+const {lang} = Astro.props;
+const t = copy[lang];
+---
+<footer class="border-y border-qc-navy-800 text-sm text-qc-ink-300">
+  <div class="wrap">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 py-16">
+      <Logo lang={lang} />
+      <div>
+        <strong>{t.solutions}</strong>
+        {pillars.map(name => <a class="nav-item" href={'#'+name}>{name}</a>)}
+      </div>
+      <div>
+        <strong>{t.resources}</strong>
+        <Resources lang={lang} />
+      </div>
+      <div>
+        <strong>{t.sales}</strong>
+        <button class="nav-item" data-interest="">{t.contact}</button>
+        <LanguageSelector lang={lang} />
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between border-t border-qc-navy-800 py-5">
+      Quantum Com LLC
+      <div class="flex gap-6">
+        {t.legal.map(label => <button class="nav-item" data-pending>{label}</button>)}
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  strong { display:block; margin-bottom:.75rem; font-weight:600; color:var(--color-qc-white-50) }
+</style>

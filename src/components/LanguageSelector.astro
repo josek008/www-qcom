@@ -1,0 +1,12 @@
+---
+import { routes, type Language } from '../i18n/home';
+interface Props { lang: Language }
+---
+<div class="inline-flex items-center gap-1 text-sm font-semibold">
+  {Object.entries(routes).map(([code, href]) => <>
+    {code === 'es' && <span aria-hidden="true">/</span>}
+    <a class="nav-item justify-center min-w-7" href={href} lang={code} hreflang={code}
+      aria-current={code === Astro.props.lang ? 'page' : undefined}
+      aria-label={code === 'es' ? 'Español' : 'English'}>{code.toUpperCase()}</a>
+  </>)}
+</div>

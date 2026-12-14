@@ -1,0 +1,31 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import type { Language } from '../i18n/home';
+interface Props { lang: Language }
+const es = Astro.props.lang === 'es';
+const headers = es ? ['Producto','Qué recibe el ETC','Métricas'] : ['Product','What the ETC receives','Metrics'];
+const rows = es ? [
+  ['Lanzamiento','Campañas locales y materiales bilingües','Costo por contacto'],
+  ['Captación y activación','Apoyo en la inscripción oficial del ETC','Días hasta la activación'],
+  ['Atención y retención','Soporte inicial y escalamiento','Resolución en el primer contacto'],
+] : [
+  ['Market launch','Local campaigns and bilingual materials','Cost per contact'],
+  ['Acquisition and activation','Guidance through official ETC enrollment','Days to activation'],
+  ['Care and retention','First-line support and escalation','First-contact resolution'],
+];
+---
+<table class="w-full text-left text-sm">
+  <caption class="text-left py-3"><Eyebrow>{es ? 'Propuesta Lifeline' : 'Lifeline proposal'}</Eyebrow></caption>
+  <thead class="max-sm:sr-only"><tr>{headers.map(label => <th scope="col">{label}</th>)}</tr></thead>
+  <tbody>
+    {rows.map(row => <tr class="max-sm:block max-sm:mb-4 max-sm:rounded-card max-sm:bg-qc-navy-950">
+      {row.map((value,i) => <td class="max-sm:block">
+        <strong aria-hidden="true" class="block sm:hidden">{headers[i]}</strong>{value}
+      </td>)}
+    </tr>)}
+  </tbody>
+</table>
+<style>
+  td,th { padding:.5rem; vertical-align:top; overflow-wrap:anywhere }
+  td { color:var(--color-qc-ink-300) }
+</style>

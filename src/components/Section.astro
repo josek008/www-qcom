@@ -1,0 +1,7 @@
+---
+interface Props { id: string; label: string }
+const {id, label} = Astro.props;
+---
+<section id={id} aria-label={label} class="grid auto-rows-fr gap-4 pb-16 md:gap-6 lg:grid-cols-3 md:pb-24">
+  <slot />
+</section>

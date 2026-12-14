@@ -1,0 +1,20 @@
+{
+  "title": "Quantum Com · Home",
+  "brief": "Dos propuestas B2B en inglés para comparar Telecom, Fintech y Lifeline, con navegación, diagrama de rutas y pie de página.",
+  "artboards": [
+    {
+      "file": "01-routing-core.html",
+      "title": "Núcleo de rutas",
+      "tradeoff": "El mapa lateral explica la conexión y las tarjetas permiten comparar de un vistazo. El titular ocupa más líneas.",
+      "width": 1440,
+      "height": 1800
+    },
+    {
+      "file": "02-signal-branches.html",
+      "title": "Ramificaciones",
+      "tradeoff": "El titular centrado y las rutas compartidas dan unidad a la oferta. Las fichas horizontales dejan más espacio al texto, pero requieren más desplazamiento.",
+      "width": 1440,
+      "height": 1800
+    }
+  ]
+}
