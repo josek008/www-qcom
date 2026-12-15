@@ -7,6 +7,9 @@ import LifelineSections from './LifelineSections.astro';
 import PillarLinks from './PillarLinks.astro';
 import Button from './Button.astro';
 import ContactForm from './ContactForm.astro';
+import IntegratedOffer from './IntegratedOffer.astro';
+import IntegrationLinks from './IntegrationLinks.astro';
+import { groupIntros } from '../i18n/group-intros';
 import { copy, inquiryLink } from '../i18n/home';
 
 interface Props { entry: CollectionEntry<'pages'> }
@@ -20,10 +23,14 @@ const audience = page === 'lifeline' ? 'Lifeline'
   : ['fintech', 'industries', 'solutions'].includes(page) ? 'Fintech' : 'Telecom';
 const crossLinks = ['solutions', 'industries', 'features'].includes(page);
 const form = page === 'contact' || page === 'pricing';
+const area = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : page === 'features' ? 'Telecom' : null;
+const localizedIntros = groupIntros[lang];
+const intros = page in localizedIntros ? localizedIntros[page as keyof typeof localizedIntros] : null;
 ---
 <Base lang={lang} title={title + ' | Quantum Com'} description={description}>
   <PageHero {lang} {title} {description} {page}>
     {('groups' in data || 'rows' in data) && <div class="mt-6"><Button href={inquiryLink(lang, audience)}>{t.actions[audience]}</Button></div>}
+    {area && <IntegrationLinks {lang} current={area} />}
   </PageHero>
   {data.page === 'lifeline' ? (
     <LifelineSections {lang} rows={data.rows} status={data.status}><Content /></LifelineSections>
@@ -34,7 +41,7 @@ const form = page === 'contact' || page === 'pricing';
         <div data-reveal class="min-w-0 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
           <ContactForm lang={lang} page={data.page} />
         </div>
-        <aside data-reveal class="rounded-card border border-qc-navy-800 p-6 text-qc-ink-300 [&_a]:font-semibold [&_a]:underline [&_a]:text-qc-white-50">
+        <aside data-reveal class="catalog-context rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300 [&_a]:font-semibold [&_a]:underline [&_a]:text-qc-white-50">
           {page === 'contact' && (
             <address class="mb-4 not-italic">
               <strong class="text-qc-white-50">{company.name}</strong><br />
@@ -46,9 +53,21 @@ const form = page === 'contact' || page === 'pricing';
         </aside>
       </div>
     )}
+    {page === 'solutions' && <IntegratedOffer {lang} compact />}
     {'groups' in data && data.groups.map((group, i) => (
-      <section id={page === 'solutions' && i === 2 ? 'telecom' : undefined} class="mt-16 first:mt-0 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
-        <h2 class="text-2xl" data-reveal>{group.title}</h2>
+      <section id={page === 'solutions' && i === 2 ? 'telecom' : undefined}
+        class:list={['grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-3', intros ? 'mt-16 first:mt-0' : 'mt-16 first:mt-0 md:mt-24']}>
+        <div class:list={['min-w-0', intros && 'catalog-context']}>
+          {intros && <svg aria-hidden="true" width="96" height="40" viewBox="0 0 96 40" class="mb-4 hidden text-qc-green-400 lg:block">
+            <path d="M16 20H32L44 8H56L68 20H80" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" />
+            <rect x="4" y="14" width="12" height="12" rx="3" class="fill-qc-navy-900" stroke="currentColor" />
+            <path d="M44 2H56V9L51 14H44Z" class="fill-qc-navy-900" stroke="currentColor" />
+            <rect x="80" y="14" width="12" height="12" rx="3" class="fill-qc-navy-900" stroke="currentColor" />
+          </svg>}
+          <h2 class="text-2xl" data-reveal>{group.title}</h2>
+          {intros && <p class="mt-3 max-w-[34ch] text-qc-ink-300">{intros[i]}</p>}
+          {page === 'solutions' && i === 2 && <IntegrationLinks {lang} current="Telecom" />}
+        </div>
         <div class="lg:col-span-2 grid gap-4">
           {group.items.map((item, index) => (
             <article data-status={item.status} data-reveal style={`--reveal-delay:${index % 6 * 70}ms`} class="depth-card min-w-0 rounded-card p-6">
@@ -62,7 +81,7 @@ const form = page === 'contact' || page === 'pricing';
         </div>
       </section>
     ))}
-    {!form && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300 md:mt-24">
+    {!form && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300">
       <div class="max-w-[70ch] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold [&_a]:text-qc-white-50 [&_a]:underline"><Content /></div>
     </div>}
     {crossLinks && <PillarLinks {lang} showResources={page === 'solutions'} />}

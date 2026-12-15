@@ -44,7 +44,14 @@ const organization = {
   <body>
     <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <Header lang={lang} />
-    <main id="main" tabindex="-1" class="wrap"><slot /></main>
+    <div class="site-shell">
+      <div class="site-depth" aria-hidden="true">
+        <div class="site-depth-grid"></div>
+        <div class="site-depth-shapes"></div>
+        <div class="site-depth-route"></div>
+      </div>
+      <main id="main" tabindex="-1" class="wrap"><slot /></main>
+    </div>
     <Footer lang={lang} />
 <script is:inline type="module" data-site-motion>
   const main = document.getElementById('main');

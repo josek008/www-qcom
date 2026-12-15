@@ -7,13 +7,13 @@ const fixtures = {
     pause: 'Pause motion', resume: 'Resume motion',
     ctas: ['Discuss an Integration', 'Discuss Your Lifeline Market Launch', 'Request a Quote'],
     links: ['/contact/?interest=Fintech', '/contact/?interest=Lifeline', '/pricing/'],
-    photos: ['Server racks in a data center.', 'Hands using a smartphone in low light.', 'A team reviews plans around a table.'],
+    photos: ['Hands using a smartphone in low light.', 'A team reviews plans around a table.', 'Server racks in a data center.'],
   },
   '/es/': {
     pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
     ctas: ['Hablar de una integración', 'Planificar el lanzamiento de Lifeline', 'Solicitar cotización'],
     links: ['/es/contacto/?interest=Fintech', '/es/contacto/?interest=Lifeline', '/es/cotizaciones/'],
-    photos: ['Racks de servidores en un centro de datos.', 'Manos usando un teléfono móvil con poca luz.', 'Un equipo revisa planes alrededor de una mesa.'],
+    photos: ['Manos usando un teléfono móvil con poca luz.', 'Un equipo revisa planes alrededor de una mesa.', 'Racks de servidores en un centro de datos.'],
   },
 };
 
@@ -53,6 +53,7 @@ for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixt
 
   test(`${path} uses only local responsive photos with localized alt and fixed dimensions`, () => {
     const html = read();
+    assert.doesNotMatch(html.split('</section>')[0], /<picture\b/);
     const pictures = [...html.matchAll(/<picture\b[^>]*>.*?<\/picture>/gs)].map(([picture]) => picture);
     assert.equal(pictures.length, photos.length);
     for (const [index, picture] of pictures.entries()) {
@@ -65,7 +66,7 @@ for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixt
       assert.match(image, /\bwidth="\d+"/);
       assert.match(image, /\bheight="\d+"/);
       assert.ok(image.includes('loading="eager"'));
-      if (index > 0) assert.ok(image.includes('fetchpriority="low"'));
+      assert.ok(image.includes('fetchpriority="low"'));
     }
     for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
       for (const [, value] of tag.matchAll(/\b(?:src|srcset)="([^"]+)"/g)) {

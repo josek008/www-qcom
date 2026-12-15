@@ -7,8 +7,8 @@ import Button from './Button.astro';
 import BrandEyebrow from './BrandEyebrow.astro';
 import Eyebrow from './Eyebrow.astro';
 import HeroTitle from './HeroTitle.astro';
-import HomePhoto from './HomePhoto.astro';
 import HomeSections from './HomeSections.astro';
+import IntegratedOffer from './IntegratedOffer.astro';
 import MotionControl from './MotionControl.astro';
 import MotionGrid from './MotionGrid.astro';
 import Network from './Network.astro';
@@ -24,7 +24,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
   <div>
     <section class="home-hero relative isolate" aria-labelledby="home-title">
       <MotionGrid />
-      <div class="grid items-center gap-8 py-12 md:gap-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
+      <div class="grid items-center gap-8 py-12 md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
         <div class="hero-copy min-w-0">
           <BrandEyebrow />
           <HeroTitle id="home-title" lines={t.heading} class="mt-4 text-4xl leading-[1.08] tracking-[-.02em] font-black sm:text-5xl xl:text-[3.5rem]" />
@@ -35,8 +35,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
           </div>
           <MotionControl lang={lang} />
         </div>
-        <figure class="mx-auto w-full max-w-xl overflow-hidden rounded-panel border border-qc-navy-800 bg-qc-navy-900">
-          <HomePhoto photo="racks" lang={lang} />
+        <figure class="mx-auto w-full max-w-xl overflow-hidden rounded-panel lg:mr-0 border border-qc-navy-800 bg-qc-navy-900">
           <Network />
           <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-qc-navy-800 px-5 py-4">
             <Eyebrow>{m.network}</Eyebrow><span class="text-sm text-qc-ink-300">{m.schematic}</span>
@@ -52,7 +51,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
       </ul>
     </div>
 
-    <section id="solutions" aria-label={t.solutions} class="py-16 md:py-24">
+    <section id="solutions" aria-label={t.solutions} class="py-16">
       <div data-reveal class="mb-8">
         <Eyebrow>{t.solutions}</Eyebrow>
         <h2 class="mt-2 text-[2rem] leading-tight font-extrabold md:text-[2.5rem]">{m.story}</h2>
@@ -62,7 +61,8 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
           <PillarCard index={index} lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />
         ))}
       </div>
-      <div class="home-story-layout mt-16 [overflow-wrap:anywhere]">
+      <IntegratedOffer {lang} />
+      <div class="home-story-layout mt-12 [overflow-wrap:anywhere]">
         <div class="min-w-0">
           {storyPillars.map((pillar, step) => <>
             {step > 0 && <div class="home-connector" data-draw data-live aria-hidden="true"><span></span></div>}
@@ -82,7 +82,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
       </div>
     </section>
 
-    <section aria-label={m.capabilities} class="home-marquee mb-16 border-y border-qc-navy-800 py-4 md:mb-24" data-live>
+    <section aria-label={m.capabilities} class="home-marquee mb-16 border-y border-qc-navy-800 py-4" data-live>
       <Eyebrow>{m.capabilities}</Eyebrow>
       <div class="home-marquee-row mt-2">
         <ul class="home-keywords flex flex-wrap gap-x-5 gap-y-2 text-sm text-qc-ink-300" role="list">

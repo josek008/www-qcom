@@ -30,6 +30,74 @@
   *, *::before, *::after { transition: none !important; }
 }
 
+/* Use one continuous, static ground layer. Keep grid and motif detail in the margins. */
+.site-shell { position: relative; isolation: isolate; }
+.site-depth {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.site-depth-grid::before, .site-depth-grid::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: max(12px, calc((100% - var(--container-site)) / 2 - 4px));
+  opacity: .09;
+  background-image:
+    linear-gradient(var(--color-qc-ink-300) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-qc-ink-300) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.site-depth-grid::before { inset-inline-start: 0; mask-image: linear-gradient(90deg, #000, transparent); }
+.site-depth-grid::after { inset-inline-end: 0; mask-image: linear-gradient(270deg, #000, transparent); }
+.site-depth-shapes::before, .site-depth-shapes::after {
+  content: '';
+  position: absolute;
+  width: min(44vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 25%;
+  clip-path: polygon(0 0, 100% 0, 100% 64%, 64% 100%, 0 100%);
+  opacity: .24;
+}
+.site-depth-shapes::before {
+  inset: 12% -16% auto auto;
+  background: var(--color-qc-navy-800);
+}
+.site-depth-shapes::after {
+  inset: 55% auto auto -15%;
+  background: var(--color-qc-navy-900);
+}
+.site-depth-route {
+  position: absolute;
+  inset-block: 32px;
+  inset-inline-end: max(7px, calc((100% - var(--container-site)) / 2 - 14px));
+  width: 1px;
+  color: var(--color-qc-green-400);
+  background: currentColor;
+  opacity: .2;
+}
+.site-depth-route::before, .site-depth-route::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.site-depth-route::before { top: 0; }
+.site-depth-route::after { bottom: 0; }
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  .catalog-context { position: sticky; top: 24px; align-self: start; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .home-story-layout > div:first-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .home-story-layout .home-connector { display: none; }
+}
+
 /* Content and decorative layers are static until the shared controller is ready. */
 :root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
 .hero-word { display: inline-block; max-width: 100%; }

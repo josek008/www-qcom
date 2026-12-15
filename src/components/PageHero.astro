@@ -23,11 +23,11 @@ const hasArt = pillar || network;
 ---
 <section data-page-hero aria-labelledby="page-title" class="relative isolate">
   <MotionGrid />
-  <div class:list={['grid items-center gap-8 py-16 md:py-24', hasArt && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12']}>
+  <div class:list={['grid items-center gap-8 py-16', !hasArt && 'lg:py-20', hasArt && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12']}>
     <div class="hero-copy min-w-0">
       <slot name="before" />
       <BrandEyebrow />
-      <HeroTitle id="page-title" lines={[title]} class="mt-4 max-w-[24ch] text-[clamp(1.5rem,8.25vw,2.5rem)] leading-tight font-extrabold md:text-[3.5rem]" />
+      <HeroTitle id="page-title" lines={[title]} class="mt-4 max-w-[24ch] text-[clamp(1.5rem,8.25vw,2.5rem)] leading-tight font-extrabold lg:text-[3.5rem]" />
       <p class="mt-6 max-w-[64ch] text-lg text-qc-ink-300">{description}</p>
       <slot />
       <MotionControl lang={lang} />

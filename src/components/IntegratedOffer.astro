@@ -1,0 +1,50 @@
+---
+import { copy, homeLinks, pillars, type Language } from '../i18n/home';
+import { integration } from '../i18n/integration';
+import Button from './Button.astro';
+import HomeRoute from './HomeRoute.astro';
+
+interface Props { lang: Language; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = integration[lang];
+const routes = [
+  'M74 66V100Q74 112 86 112H132L168 148',
+  'M210 66V148',
+  'M346 66V100Q346 112 334 112H288L252 148',
+];
+---
+<section id="integrated-offer" aria-labelledby="integrated-heading"
+  class:list={['rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 sm:p-8', !compact && 'mt-12 lg:p-12']}>
+  <div class:list={['grid items-center gap-6', compact ? 'md:grid-cols-[3fr_2fr]' : 'md:grid-cols-2 lg:gap-12']}>
+    <div>
+      <h2 id="integrated-heading" class:list={['font-extrabold leading-tight', compact ? 'text-2xl' : 'text-2xl sm:text-[2rem] xl:text-[2.5rem]']}>{t.title}</h2>
+      <p class="mt-4 max-w-[58ch] text-qc-ink-300">{t.intro}</p>
+    </div>
+    <div data-live data-draw class="rounded-card border border-qc-navy-800 bg-qc-navy-950">
+      <svg data-integration-diagram aria-hidden="true" width="420" height="232" viewBox="0 0 420 232"
+        class="mx-auto block h-auto w-full max-w-[420px] text-qc-green-400">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          {routes.map((d, i) => <HomeRoute id={`integration-route-${i}`} d={d} width={420} height={232}
+            pulse={!compact && i !== 1} duration={6} delay={i * 1100} />)}
+        </g>
+        {pillars.map((label, i) => <g transform={`translate(${74 + i * 136} 43)`}>
+          <rect x="-53" y="-23" width="106" height="46" rx="12" class="fill-qc-navy-900 stroke-qc-navy-800" />
+          <text text-anchor="middle" y="5" class="fill-qc-white-50 text-[19px] font-semibold">{label}</text>
+          <circle cy="23" r="3" fill="currentColor" />
+        </g>)}
+        <path d="M144 148H276Q292 148 292 164V180L260 212H144Q128 212 128 196V164Q128 148 144 148Z"
+          class="fill-qc-navy-900" stroke="currentColor" stroke-width="1.5" />
+        <text text-anchor="middle" x="208" y="186" class="fill-qc-white-50 text-[21px] font-semibold">{t.project}</text>
+      </svg>
+    </div>
+  </div>
+  {!compact && <>
+    <ul role="list" class="mt-8 grid gap-4 md:grid-cols-3">
+      {t.scenarios.map(([title, description]) => <li class="rounded-card border border-qc-navy-800 bg-qc-navy-950 p-5">
+        <h3 class="text-xl leading-tight">{title}</h3>
+        <p class="mt-3 text-qc-ink-300">{description}</p>
+      </li>)}
+    </ul>
+    <Button href={`${homeLinks[lang].contact}?interest=Partnership`} class="home-action mt-8">{copy[lang].contact}</Button>
+  </>}
+</section>

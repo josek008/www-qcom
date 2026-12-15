@@ -7,7 +7,7 @@ for (const lang of ['en', 'es']) {
   const base = es ? '/es/' : '/';
   test(`${lang} home continues after the pillars with localized offers and sales links`, () => {
     const html = readFileSync(`dist${base}index.html`, 'utf8');
-    const sections = html.split('</main>')[0].split('</article>').at(-1);
+    const sections = html.split('</main>')[0].split('id="fintech-detail"').at(-1);
     const slugs = es
       ? ['fintech', 'lifeline', 'soluciones', 'cotizaciones', 'capacidades', 'cumplimiento', 'industrias', 'contacto', 'cotizaciones']
       : ['fintech', 'lifeline', 'solutions', 'pricing', 'features', 'compliance', 'industries', 'contact', 'pricing'];

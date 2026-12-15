@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(`dist${path}index.html`, 'utf8');
 const main = html => html.split('<main')[1].split('</main>')[0];
 const hrefs = html => [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+const closingLinks = html => hrefs(html.slice(html.lastIndexOf('<section')));
 
 for (const [base, solutions, industries, features, contact, pricing, voice, finance, etc, network] of [
   ['/', 'solutions', 'industries', 'features', 'contact', 'pricing', 'Voice and connectivity', 'Financial services', 'Lifeline ETCs', 'Network operations'],
@@ -29,8 +30,9 @@ for (const [base, solutions, industries, features, contact, pricing, voice, fina
   test(`${base} Solutions leads with fintech, Lifeline, then voice across sections and closing links`, () => {
     const body = main(read(`${base}${solutions}/`));
     assert.match(body, /<h1\b[^>]*aria-label="(?:Fintech|Soluciones fintech)[^"]*"/);
-    assert.deepEqual(titles(body).slice(0, 3), ['Fintech', 'Lifeline', voice]);
-    assert.deepEqual(hrefs(body).filter(link => destination.includes(link)), destination);
+    const categories = body.slice(body.indexOf('</section>', body.indexOf('id="integrated-offer"')) + '</section>'.length);
+    assert.deepEqual(titles(categories).slice(0, 3), ['Fintech', 'Lifeline', voice]);
+    assert.deepEqual(closingLinks(body).filter(link => destination.includes(link)), destination);
   });
   test(`${base} industry groups and inquiry options follow business priorities`, () => {
     assert.deepEqual(titles(main(read(`${base}${industries}/`))).slice(0, 3), [finance, etc, network]);
@@ -41,7 +43,7 @@ for (const [base, solutions, industries, features, contact, pricing, voice, fina
     }
   });
   test(`${base} Features cross-links and blog articles follow business priorities`, () => {
-    assert.deepEqual(hrefs(main(read(`${base}${features}/`))).filter(link => destination.includes(link)), destination);
+    assert.deepEqual(closingLinks(main(read(`${base}${features}/`))).filter(link => destination.includes(link)), destination);
     assert.deepEqual(hrefs(main(read(`${base}blog/`))).filter(link => link.startsWith(`${base}blog/`)),
       ['fintech-communications', 'lifeline-growth', 'carrier-provisioning'].map(slug => `${base}blog/${slug}/`));
   });

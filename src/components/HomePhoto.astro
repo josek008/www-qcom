@@ -18,7 +18,7 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
 <div class:list={['photo', photo, { 'hero-photo': hero }]}>
   <Picture src={src} alt={copy[lang].motion.photos[photo]} formats={['avif', 'webp']} fallbackFormat="webp"
     width={widths.at(-1)} widths={widths} sizes={sizes} data-parallax="photo" loading="eager"
-    fetchpriority={!hero && photo !== 'racks' ? 'low' : undefined} decoding="async" />
+    fetchpriority={hero ? undefined : 'low'} decoding={hero ? 'sync' : 'async'} />
 </div>
 
 <style>
@@ -42,5 +42,5 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
   .phone, .city, .lifeline { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
   .hero-photo { height: clamp(96px, 11vw, 144px); margin-top: 0; border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
   .lifeline.hero-photo { height: clamp(160px, 19vw, 224px); }
-  .city :global(img) { object-position: 50% 68%; }
+  .city :global(img) { object-position: 50% 88%; filter: grayscale(1) brightness(.95); }
 </style>

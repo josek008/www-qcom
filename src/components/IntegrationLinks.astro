@@ -1,0 +1,15 @@
+---
+import { pillars, pillarLinks, type Language, type Pillar } from '../i18n/home';
+import { integration } from '../i18n/integration';
+
+interface Props { lang: Language; current: Pillar }
+const { lang, current } = Astro.props;
+const destinations = pillarLinks(lang);
+const { worksWith } = integration[lang];
+---
+<nav aria-label={worksWith} data-integration-links class="mt-6 flex flex-wrap items-center gap-2">
+  <span aria-hidden="true" class="mr-1 text-sm text-qc-ink-300">{worksWith}</span>
+  {pillars.filter(pillar => pillar !== current).map(pillar =>
+    <a href={destinations[pillar]} class="home-action inline-flex min-h-11 items-center rounded-lg border border-qc-navy-800 bg-qc-navy-900 px-3 text-sm font-semibold hover:text-qc-green-400">{pillar}</a>
+  )}
+</nav>
