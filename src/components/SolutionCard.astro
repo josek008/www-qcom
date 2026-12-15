@@ -12,7 +12,7 @@ interface Props {
 }
 const { title, description, status, Icon, href, lang, id } = Astro.props;
 ---
-<article id={id} data-status={status} class="flex flex-col rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-8">
+<article id={id} data-status={status} data-reveal class="depth-card flex min-w-0 flex-col rounded-card p-6 md:p-8">
   <Icon size={32} stroke-width={1.5} aria-hidden="true" class="mb-6 text-qc-ink-300" />
   <h2 class="text-[2rem] font-extrabold tracking-[-.02em] leading-[1.1]">{title}</h2>
   <p class="mt-4 mb-6 text-qc-ink-300">{description}</p>

@@ -1,6 +1,9 @@
 ---
 import { company } from '../i18n/company';
 import '../styles/global.css';
+import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import montserratBold from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
+import montserratBlack from '@fontsource/montserrat/files/montserrat-latin-900-normal.woff2?url';
 import { alternates, type Language } from '../i18n/home';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -9,6 +12,7 @@ const {lang, title, description} = Astro.props;
 const routes = alternates(lang, Astro.url.pathname);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
+const heroFont = /^\/(?:es\/)?$/.test(Astro.url.pathname) ? montserratBlack : montserratBold;
 const organization = {
   '@context': 'https://schema.org', '@type': 'Organization', ...company,
   url: absolute('/'), logo: absolute('/brand/vector-file.svg'),
@@ -19,6 +23,8 @@ const organization = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={heroFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={interRegular} crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -40,6 +46,163 @@ const organization = {
     <Header lang={lang} />
     <main id="main" tabindex="-1" class="wrap"><slot /></main>
     <Footer lang={lang} />
+<script is:inline type="module" data-site-motion>
+  const main = document.getElementById('main');
+  const control = main.querySelector('[data-motion-control]');
+  if (control && 'IntersectionObserver' in window) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = matchMedia('(min-width: 768px) and (pointer: fine)');
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+    const label = control.querySelector('[data-motion-label]');
+    const limits = { background: [.15, 60], photo: [.25, 60], diagram: [.22, 20] };
+    const layers = [...main.querySelectorAll('[data-parallax]')];
+    const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+    let paused = false;
+    let frame = 0;
+    const motion = () => !paused && !reduced.matches;
+    const onMediaChange = (query, handler) => {
+      if (query.addEventListener) query.addEventListener('change', handler);
+      else query.addListener(handler);
+    };
+
+    function paintParallax() {
+      frame = 0;
+      const moving = motion() && desktop.matches && !document.hidden;
+      const positions = layers.map(layer => {
+        if (!moving || layer.closest('[hidden]')) return 0;
+        const { top, height, bottom } = layer.parentElement.getBoundingClientRect();
+        if (bottom < -60 || top > innerHeight + 60) return 0;
+        const [speed, limit] = limits[layer.dataset.parallax];
+        return clamp((innerHeight / 2 - top - height / 2) * speed, limit);
+      });
+      layers.forEach((layer, i) => layer.style.setProperty('--parallax-y', `${positions[i]}px`));
+    }
+    function queueParallax() {
+      if (!frame) frame = requestAnimationFrame(paintParallax);
+    }
+    window.addEventListener('scroll', queueParallax, { passive: true });
+    window.addEventListener('resize', queueParallax);
+    onMediaChange(desktop, queueParallax);
+
+    const cards = [...main.querySelectorAll('.depth-card:not(.depth-table-row)')];
+    const resetCard = card => card.removeAttribute('data-tilting');
+    cards.forEach(card => {
+      let pointerFrame = 0;
+      card.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || !mouse.matches || !motion()) return;
+        const { clientX, clientY } = event;
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          if (!mouse.matches || !motion()) return;
+          const box = card.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (clientX - box.left) / box.width));
+          const y = Math.max(0, Math.min(1, (clientY - box.top) / box.height));
+          const dx = x * 2 - 1;
+          const dy = y * 2 - 1;
+          const angle = 3 / Math.max(1, Math.hypot(dx, dy));
+          card.style.setProperty('--depth-x', `${x * 100}%`);
+          card.style.setProperty('--depth-y', `${y * 100}%`);
+          card.style.setProperty('--depth-rx', `${-dy * angle}deg`);
+          card.style.setProperty('--depth-ry', `${dx * angle}deg`);
+          card.setAttribute('data-tilting', '');
+        });
+      });
+      for (const event of ['pointerleave', 'pointercancel']) card.addEventListener(event, () => {
+        cancelAnimationFrame(pointerFrame);
+        resetCard(card);
+      });
+    });
+    onMediaChange(mouse, () => cards.forEach(resetCard));
+
+    for (const content of main.querySelectorAll('[data-reveal-content]')) {
+      for (const child of content.children) {
+        if (child.matches('h2, h3, p, ul, ol')) child.setAttribute('data-reveal', '');
+      }
+    }
+    const reveals = main.querySelectorAll('[data-reveal]');
+    const entrances = new IntersectionObserver(entries => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < .18) continue;
+        const finish = () => target.setAttribute('data-reveal-done', '');
+        if (!motion() || document.hidden) finish();
+        else setTimeout(finish, 900);
+        target.setAttribute('data-revealed', '');
+        entrances.unobserve(target);
+      }
+    }, { threshold: .18 });
+    reveals.forEach(el => entrances.observe(el));
+
+    const visibility = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        target.toggleAttribute('data-in-view', isIntersecting);
+        if (isIntersecting && target.hasAttribute('data-draw') && !target.hasAttribute('data-drawn')) {
+          const finish = () => target.setAttribute('data-draw-done', '');
+          if (!motion() || document.hidden) finish();
+          else setTimeout(finish, 1100);
+          target.setAttribute('data-drawn', '');
+        }
+      }
+    });
+    main.querySelectorAll('[data-live]').forEach(el => visibility.observe(el));
+
+    const stories = [...main.querySelectorAll('[data-pillar-story]')];
+    const scenes = [...main.querySelectorAll('[data-stage-scene]')];
+    if (stories.length) {
+      let active = 0;
+      let stage;
+      const trackStage = () => {
+        stage?.disconnect();
+        const margin = Math.round(innerHeight * .45);
+        stage = new IntersectionObserver(entries => {
+          const current = entries.find(entry => entry.isIntersecting);
+          if (!current) return;
+          const step = stories.indexOf(current.target);
+          if (step === active) return;
+          scenes[active].hidden = true;
+          scenes[step].hidden = false;
+          active = step;
+          queueParallax();
+        }, { rootMargin: `-${margin}px 0px -${margin}px` });
+        stories.forEach(story => stage.observe(story));
+      };
+      trackStage();
+      window.addEventListener('resize', trackStage);
+    }
+
+    // Words on the same rendered line enter together, without hard-breaking translated titles.
+    const words = [...main.querySelectorAll('.hero-word')];
+    const tops = [...new Set(words.map(word => word.offsetTop))];
+    words.forEach(word => word.style.setProperty('--line', Math.min(tops.indexOf(word.offsetTop), 7)));
+
+    function update() {
+      main.toggleAttribute('data-motion-enabled', motion());
+      main.toggleAttribute('data-motion-paused', paused);
+      main.toggleAttribute('data-tab-hidden', document.hidden);
+      label.textContent = paused ? control.dataset.resume : control.dataset.pause;
+      if (!motion() || document.hidden) {
+        finishHero();
+        main.querySelectorAll('[data-revealed]').forEach(el => el.setAttribute('data-reveal-done', ''));
+        main.querySelectorAll('[data-drawn]').forEach(el => el.setAttribute('data-draw-done', ''));
+        cards.forEach(resetCard);
+      }
+      queueParallax();
+    }
+    const finishHero = () => main.setAttribute('data-hero-done', '');
+    control.addEventListener('click', () => {
+      paused = !paused;
+      update();
+    });
+    onMediaChange(reduced, update);
+    document.addEventListener('visibilitychange', update);
+
+    // Bound the hero reveal even if the browser never advances its animation timeline.
+    const heroBudget = 1400 - performance.now();
+    if (heroBudget > 0) setTimeout(finishHero, heroBudget);
+    else finishHero();
+    update();
+    document.documentElement.setAttribute('data-motion-ready', '');
+  }
+</script>
   </body>
 </html>
 <style is:global>

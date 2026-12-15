@@ -1,0 +1,43 @@
+---
+import type { Language } from '../i18n/home';
+import BrandEyebrow from './BrandEyebrow.astro';
+import HeroTitle from './HeroTitle.astro';
+import HomePhoto from './HomePhoto.astro';
+import MotionControl from './MotionControl.astro';
+import MotionGrid from './MotionGrid.astro';
+import Network from './Network.astro';
+import PillarDiagram from './PillarDiagram.astro';
+
+interface Props {
+  lang: Language;
+  title: string;
+  description: string;
+  page: string;
+}
+const { lang, title, description, page } = Astro.props;
+const pillar = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : null;
+const network = page === 'compliance' || page === 'industries' || page === 'solutions' || page === 'features' ? page : null;
+const photo = page === 'fintech' ? 'phone' : page === 'industries' ? 'city'
+  : page === 'solutions' || page === 'features' ? 'racks' : null;
+const hasArt = pillar || network;
+---
+<section data-page-hero aria-labelledby="page-title" class="relative isolate [overflow-wrap:anywhere]">
+  <MotionGrid />
+  <div class:list={['grid items-center gap-8 py-16 md:py-24', hasArt && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12']}>
+    <div class="hero-copy min-w-0">
+      <slot name="before" />
+      <BrandEyebrow />
+      <HeroTitle id="page-title" lines={[title]} class="mt-4 max-w-[24ch] text-[2.5rem] leading-tight font-extrabold md:text-[3.5rem]" />
+      <p class="mt-6 max-w-[64ch] text-lg text-qc-ink-300">{description}</p>
+      <slot />
+      <MotionControl lang={lang} />
+    </div>
+    {hasArt && (
+      <div class="mx-auto w-full min-w-0 max-w-xl overflow-hidden rounded-panel border border-qc-navy-800 bg-qc-navy-900">
+        {photo && <HomePhoto photo={photo} lang={lang} hero />}
+        {pillar && <PillarDiagram lang={lang} pillar={pillar} />}
+        {network && <Network variant={network} />}
+      </div>
+    )}
+  </div>
+</section>

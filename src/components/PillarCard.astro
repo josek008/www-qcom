@@ -5,14 +5,15 @@ import Button from './Button.astro';
 import Eyebrow from './Eyebrow.astro';
 interface Props {
   lang: Language;
+  index: number;
   pillar: Pillar;
   data: { title: string; description: string; status: 'available' | 'proposed' };
 }
-const { lang, pillar, data } = Astro.props;
+const { lang, index, pillar, data } = Astro.props;
 const Icon = { Telecom: Network, Fintech: CreditCard, Lifeline: MapPin }[pillar];
 ---
-<article id={pillar} data-status={data.status} data-pillar-card data-reveal
-  class="flex min-w-0 flex-col rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 [overflow-wrap:anywhere]">
+<article id={pillar} data-status={data.status} data-pillar-card data-reveal style={`--reveal-delay:${index * 70}ms`}
+  class="depth-card flex min-w-0 flex-col rounded-card p-6 [overflow-wrap:anywhere]">
   <Icon size={28} stroke-width={1.5} aria-hidden="true" class="mb-4 text-qc-green-400" />
   {data.status === 'proposed' && <Eyebrow>{copy[lang].proposed}</Eyebrow>}
   <h3 class="text-[2rem] font-extrabold tracking-[-.02em] leading-[1.1]">{data.title}</h3>

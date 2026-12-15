@@ -2,7 +2,7 @@
 import { company, cityLine } from '../i18n/company';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import BrandEyebrow from './BrandEyebrow.astro';
+import PageHero from './PageHero.astro';
 import LifelineTable from './LifelineTable.astro';
 import Button from './Button.astro';
 import ContactForm from './ContactForm.astro';
@@ -18,10 +18,10 @@ const t = copy[lang];
 const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : 'Telecom';
 ---
 <Base lang={lang} title={title + ' | Quantum Com'} description={description}>
-  <div class="py-16 md:py-24 [overflow-wrap:anywhere]">
-    <BrandEyebrow />
-    <h1 class="mt-4 max-w-[24ch] text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
-    <p class="max-w-[64ch] my-6 text-lg text-qc-ink-300">{description}</p>
+  <PageHero {lang} {title} {description} {page}>
+    {('groups' in data || 'rows' in data) && <div class="mt-6"><Button href={inquiryLink(lang, audience)}>{t.actions[audience]}</Button></div>}
+  </PageHero>
+  <div class="pb-16 md:pb-24 [overflow-wrap:anywhere]">
     {page === 'contact' && (
       <address class="not-italic mb-6">
         <strong>{company.name}</strong><br />
@@ -30,22 +30,20 @@ const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifelin
       </address>
     )}
     {!('groups' in data || 'rows' in data) ? (
-      <div class="max-w-2xl rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
+      <div data-reveal class="max-w-2xl rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
         <ContactForm lang={lang} page={data.page} />
       </div>
-    ) : (
-      <Button href={inquiryLink(lang, audience)}>{t.actions[audience]}</Button>
-    )}
+    ) : null}
     {data.page === 'lifeline' ? (
-      <div class="mt-16 md:mt-24" data-status={data.status}>
+      <div data-status={data.status}>
         <LifelineTable lang={lang} rows={data.rows} />
       </div>
     ) : 'groups' in data && data.groups.map(group => (
-      <section class="mt-16 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
-        <h2 class="text-2xl">{group.title}</h2>
+      <section class="mt-16 first:mt-0 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
+        <h2 class="text-2xl" data-reveal>{group.title}</h2>
         <div class="lg:col-span-2 grid gap-4">
-          {group.items.map(item => (
-            <article data-status={item.status} class="rounded-card bg-qc-navy-900 border border-qc-navy-800 p-6">
+          {group.items.map((item, index) => (
+            <article data-status={item.status} data-reveal style={`--reveal-delay:${index % 6 * 70}ms`} class="depth-card min-w-0 rounded-card p-6">
               <div class="flex flex-wrap justify-between items-center gap-3">
                 <h3 class="text-xl">{item.title}</h3>
                 {item.status === 'proposed' && <span class="text-sm border border-qc-ink-500 rounded-lg px-3 py-1">{t.proposed}</span>}
@@ -56,7 +54,7 @@ const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifelin
         </div>
       </section>
     ))}
-    <div class="mt-16 md:mt-24 max-w-[70ch] space-y-4 text-qc-ink-300 [&_a]:inline-block [&_a]:max-w-full [&_a]:underline [&_a]:text-qc-white-50">
+    <div data-reveal-content class="mt-16 md:mt-24 max-w-[70ch] space-y-4 text-qc-ink-300 [&_a]:inline-block [&_a]:max-w-full [&_a]:underline [&_a]:text-qc-white-50">
       <Content />
     </div>
   </div>

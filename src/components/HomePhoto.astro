@@ -6,16 +6,16 @@ import city from '../assets/photos/13025339.jpg';
 import { copy, type Language } from '../i18n/home';
 
 const photos = { racks, phone, city };
-interface Props { photo: keyof typeof photos; lang: Language }
-const { photo, lang } = Astro.props;
+interface Props { photo: keyof typeof photos; lang: Language; hero?: boolean }
+const { photo, lang, hero = false } = Astro.props;
 const src = photos[photo];
 const sizes = photo !== 'racks' ? '(min-width: 1024px) 500px, calc(100vw - 2rem)'
   : '(min-width: 1280px) 576px, (min-width: 1024px) 46vw, (min-width: 640px) 576px, calc(100vw - 2rem)';
 const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
 ---
-<div class:list={['photo', photo]}>
+<div class:list={['photo', photo, { 'hero-photo': hero }]}>
   <Picture src={src} alt={copy[lang].motion.photos[photo]} formats={['avif', 'webp']} fallbackFormat="webp"
-    width={widths.at(-1)} widths={widths} sizes={sizes} loading={photo === 'racks' ? 'eager' : 'lazy'} decoding="async" />
+    width={widths.at(-1)} widths={widths} sizes={sizes} data-parallax="photo" loading={hero || photo === 'racks' ? 'eager' : 'lazy'} decoding="async" />
 </div>
 
 <style>
@@ -25,6 +25,7 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
     background: var(--color-qc-navy-800);
     border-radius: var(--radius-sm);
   }
+  .photo :global(picture) { display: block; height: 100%; }
   .photo :global(img) {
     display: block;
     width: 100%;
@@ -36,5 +37,6 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
   .racks { height: clamp(96px, 11vw, 144px); border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
   .racks :global(img) { object-position: 50% 42%; }
   .phone, .city { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
+  .hero-photo { height: clamp(96px, 11vw, 144px); margin-top: 0; border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
   .city :global(img) { object-position: 50% 68%; }
 </style>

@@ -12,9 +12,10 @@ for (const lang of ['en', 'es']) {
     assert.ok(/<main id="main" tabindex="-1"/.test(html));
     const navs = html.match(/<nav\b[^>]*>/g);
     assert.ok(navs.length >= 2 && navs.every(nav => /aria-label="[^"]+"/.test(nav)));
-    const arrows = page('legal/').split('<main')[1].split('</main>')[0].match(/<svg\b[^>]*>/g);
+    const legal = page('legal/').split('<main')[1].split('</main>')[0];
+    const arrows = legal.match(/<a\b[^>]*href="[^"#]*\/legal\/[^"/]+\/"[^>]*>[^<]*<svg\b[^>]*>/g);
     assert.equal(arrows?.length, 2);
-    assert.ok(arrows.every(icon => icon.includes('aria-hidden="true"')));
+    assert.ok(legal.match(/<svg\b[^>]*>/g).every(icon => icon.includes('aria-hidden="true"')));
   });
   test(`${lang} full Lifeline proposal retains all products and metrics`, () => {
     const cells = html => [...html.matchAll(/<td\b[^>]*>.*?<\/strong>(.*?)<\/td>/gs)].map(match => match[1].trim());

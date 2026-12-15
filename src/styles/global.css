@@ -1,35 +1,100 @@
 @import "tailwindcss";
 @import "./brand-tokens.css";
-@import "@fontsource/montserrat/latin-700.css";
-@import "@fontsource/montserrat/latin-800.css";
-@import "@fontsource/montserrat/latin-900.css";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
+/* Do not swap metrics after first paint on a slow connection. */
+@font-face {
+  font-family: Montserrat; font-style: normal; font-weight: 700; font-display: optional;
+  src: url('@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Montserrat; font-style: normal; font-weight: 800; font-display: optional;
+  src: url('@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Montserrat; font-style: normal; font-weight: 900; font-display: optional;
+  src: url('@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter; font-style: normal; font-weight: 400; font-display: optional;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter; font-style: normal; font-weight: 500; font-display: optional;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Inter; font-style: normal; font-weight: 600; font-display: optional;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
 
-/* The Home is static by default; its observer only enables motion when supported. */
-.motion-home { --home-ease: cubic-bezier(.22, 1, .36, 1); }
+/* Content and decorative layers are static until the shared controller is ready. */
+:root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
+.hero-word { display: inline-block; max-width: 100%; }
+[data-hero-title] { position: relative; }
+.hero-copy { background-color: var(--color-qc-navy-950); }
+
+.depth-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--color-qc-navy-800);
+  /* 82% glass tint over a solid navy base gives text a known, opaque surface. */
+  background-color: var(--color-qc-navy-900);
+  background-color: color-mix(in srgb, var(--color-qc-navy-900) 82%, var(--color-qc-navy-950));
+  backdrop-filter: blur(8px);
+}
+.depth-card::after {
+  content: none;
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120px circle at var(--depth-x, 50%) var(--depth-y, 50%),
+    color-mix(in srgb, var(--color-qc-green-400) 20%, transparent), transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (min-width: 640px) {
+  .depth-table-row { position: static; border: 0; background: none; backdrop-filter: none; }
+  .depth-table-row::after { content: none; }
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  img[data-parallax] { position: relative; top: -60px; min-height: calc(100% + 120px); }
+  .diagram-motion { padding-block: 20px; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-motion-enabled] [data-parallax] { transform: translateY(var(--parallax-y, 0px)); }
+  }
+}
+
 .home-pause, .home-play-icon, .home-stage, .home-marquee-window { display: none; }
 .home-pause { cursor: pointer; }
 .home-lattice {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  /* The grid occupies the hero's bottom padding, never the text or art columns. */
+  inset: auto 0 12px;
+  height: 32px;
   isolation: isolate;
+  contain: paint;
   overflow: hidden;
   pointer-events: none;
   opacity: .12;
 }
+@media (min-width: 768px) {
+  .home-lattice { inset-block-end: 16px; height: 40px; }
+}
+.home-grid-layer { position: absolute; inset: -60px 0; }
 .home-grid {
   position: absolute;
   inset: -32px;
-  background-image: linear-gradient(to right, var(--color-qc-ink-300) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-qc-ink-300) 1px, transparent 1px);
-  background-size: 32px 32px;
+  width: calc(100% + 64px);
+  height: calc(100% + 64px);
+  color: var(--color-qc-ink-300);
 }
 .home-grid-pulse {
   position: absolute;
@@ -53,6 +118,7 @@
 }
 .home-connector::before { content: ''; opacity: .18; }
 .home-connector span { opacity: .64; }
+.home-marquee-row { position: relative; }
 .home-marquee-group { display: flex; align-items: center; gap: 24px; padding-inline-end: 24px; }
 .home-marquee-group span { display: flex; align-items: center; gap: 24px; white-space: nowrap; }
 .home-marquee-group span::after { content: ''; width: 4px; height: 4px; background: var(--color-qc-green-400); }
@@ -60,30 +126,30 @@
 @media (prefers-reduced-motion: no-preference) {
   .home-pause { display: inline-flex; visibility: hidden; }
   [data-motion-ready] .home-pause { visibility: visible; }
-  [data-motion-ready]:not([data-motion-enabled]) .home-pause-icon { display: none; }
-  [data-motion-ready]:not([data-motion-enabled]) .home-play-icon { display: block; }
-  [data-motion-enabled] :is(.home-action, [data-pillar-card]) { transition: transform 180ms var(--home-ease); }
-  [data-motion-enabled] :is(.home-action:focus-visible, [data-pillar-card]:focus-within) { transform: translateY(-3px); }
-  @media (hover: hover) {
-    [data-motion-enabled] :is(.home-action:hover, [data-pillar-card]:hover) { transform: translateY(-3px); }
+  [data-motion-ready] main:not([data-motion-enabled]) .home-pause-icon { display: none; }
+  [data-motion-ready] main:not([data-motion-enabled]) .home-play-icon { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    [data-motion-enabled] :is(.home-action, .depth-card:not(.depth-table-row)) { transition: transform 180ms ease; }
+    [data-motion-enabled] :is(.home-action:hover, .home-action:focus-visible, .depth-card:not(.depth-table-row):focus-within) {
+      transform: translateY(-3px);
+    }
+    [data-motion-enabled] .depth-card[data-tilting] {
+      transform: perspective(800px) translateY(-3px) rotateX(var(--depth-rx)) rotateY(var(--depth-ry));
+    }
+    [data-motion-enabled] .depth-card[data-tilting]::after { content: ''; }
   }
-  [data-motion-enabled]:not([data-hero-done]) .home-title-line {
-    animation: home-entrance 500ms var(--home-ease) calc(var(--line) * 120ms) both;
+  html[data-motion-ready] [data-motion-enabled]:not([data-hero-done]) .hero-word {
+    animation: home-entrance 500ms var(--motion-ease) calc(var(--line, 0) * 120ms) both;
   }
-  [data-motion-enabled] [data-reveal]:not([data-revealed]):not(:focus-within) {
-    opacity: 0;
-    transform: translateY(20px);
+  /* Unobserved content stays visible. Animate only after an intersection is delivered. */
+  html[data-motion-ready] [data-motion-enabled] [data-revealed]:not([data-reveal-done]):not(:focus-within) {
+    animation: home-entrance 500ms var(--motion-ease) var(--reveal-delay, 0ms) backwards;
   }
-  [data-motion-enabled] [data-revealed]:not([data-reveal-done]):not(:focus-within) {
-    animation: home-entrance 500ms var(--home-ease) var(--reveal-delay, 0ms) backwards;
+  html[data-motion-ready] [data-motion-enabled] [data-drawn]:not([data-draw-done]) .home-route-reveal {
+    animation: home-draw-route 1000ms var(--motion-ease) both;
   }
-  [data-motion-enabled] [data-draw]:not([data-drawn]) .home-route-reveal { transform: scaleX(0); }
-  [data-motion-enabled] .home-connector:not([data-drawn]) span { transform: scaleY(0); }
-  [data-motion-enabled] [data-drawn]:not([data-draw-done]) .home-route-reveal {
-    animation: home-draw-route 1000ms var(--home-ease) both;
-  }
-  [data-motion-enabled] .home-connector[data-drawn]:not([data-draw-done]) span {
-    animation: home-draw-connector 1000ms var(--home-ease) both;
+  html[data-motion-ready] [data-motion-enabled] .home-connector[data-drawn]:not([data-draw-done]) span {
+    animation: home-draw-connector 1000ms var(--motion-ease) both;
   }
   [data-motion-ready] .home-grid { animation: home-grid-drift 50s linear infinite; }
   [data-motion-ready] .home-grid-pulse {
@@ -92,7 +158,13 @@
   [data-motion-ready] [data-drawn] .home-route-pulse {
     animation: home-route-pulse var(--pulse-duration) linear var(--pulse-delay) infinite;
   }
-  [data-motion-ready] .home-marquee-window { display: block; }
+  [data-motion-ready] .home-marquee-window {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
   [data-motion-ready] .home-marquee-track {
     display: flex;
     width: max-content;
@@ -100,18 +172,10 @@
     font-size: .875rem;
     color: var(--color-qc-ink-300);
   }
-  [data-motion-ready] .home-keywords {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .motion-home [data-live]:not([data-in-view]) :is(.home-loop, .home-route-reveal),
-  .motion-home .home-connector:not([data-in-view]) span,
-  .motion-home[data-motion-paused] .home-loop,
-  .motion-home[data-tab-hidden] :is(.home-loop, .home-route-reveal, .home-connector span, .home-title-line, [data-revealed]) {
+  [data-motion-ready] .home-keywords { opacity: 0; }
+  [data-live]:not([data-in-view]) .home-loop,
+  [data-motion-paused] .home-loop,
+  [data-tab-hidden] .home-loop {
     animation-play-state: paused;
   }
   @media (min-width: 1024px) and (min-height: 560px) {
@@ -143,7 +207,8 @@
 @keyframes home-marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-home :is(.home-loop, .home-route-reveal, .home-connector span, .home-title-line, [data-reveal]) {
+  [data-parallax], .depth-card { transform: none !important; }
+  :is(.home-loop, .home-route-reveal, .home-connector span, .hero-word, [data-reveal]) {
     animation: none !important;
   }
 }

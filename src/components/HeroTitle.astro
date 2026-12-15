@@ -1,0 +1,11 @@
+---
+interface Props { id: string; lines: readonly string[]; class: string }
+const { id, lines, class: className } = Astro.props;
+---
+<h1 {id} data-hero-title aria-label={lines.join(' ')} class={className}>
+  {lines.map((line, lineIndex) => (
+    <span class="block">{line.split(' ').map((word, wordIndex, words) => (
+      <><span class="hero-word">{word}</span>{wordIndex < words.length - 1 ? ' ' : ''}</>
+    ))}{lineIndex < lines.length - 1 ? ' ' : ''}</span>
+  ))}
+</h1>

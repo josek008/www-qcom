@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
-import BrandEyebrow from './BrandEyebrow.astro';
+import PageHero from './PageHero.astro';
 import { homeLinks, type Language } from '../i18n/home';
 
 type Entry = CollectionEntry<'blog'>;
@@ -30,21 +30,24 @@ const body = 'document' in data ? await render(data.document)
 const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy' ? 'legal' : null;
 ---
 <Base lang={lang} title={`${title} | Quantum Com`} description={description}>
-  <div class="mx-auto my-16 md:my-24 max-w-[75ch] [overflow-wrap:anywhere]">
-    {parent && <a class="nav-item mb-4 text-qc-ink-300" href={links[parent]}><ArrowLeft aria-hidden="true" size={18} stroke-width={1.5} class="mr-1" />{parent === 'blog' ? 'Blog' : 'Legal'}</a>}
-    <BrandEyebrow />
-    <h1 class="mt-4 text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
-    <p class="mt-6 text-lg text-qc-ink-300">{description}</p>
-    {data.page === 'legal' && <ul class="mt-8 divide-y divide-qc-navy-800 border-y border-qc-navy-800">
+  <div class="mx-auto max-w-[75ch] [overflow-wrap:anywhere]">
+    <PageHero {lang} {title} {description} {page}>
+      <Fragment slot="before">
+        {parent && <a class="nav-item mb-4 text-qc-ink-300" href={links[parent]}><ArrowLeft aria-hidden="true" size={18} stroke-width={1.5} class="mr-1" />{parent === 'blog' ? 'Blog' : 'Legal'}</a>}
+      </Fragment>
+    </PageHero>
+  </div>
+  <div class="mx-auto max-w-[75ch] pb-16 md:pb-24 [overflow-wrap:anywhere]">
+    {data.page === 'legal' && <ul data-reveal class="divide-y divide-qc-navy-800 border-y border-qc-navy-800">
       {(['privacy','terms'] as const).map(key => <li><a class="nav-item py-4 font-semibold" href={links[key]}>{data.documents[key].data.title} <ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="ml-1" /></a></li>)}
     </ul>}
-    {data.page === 'blog' && data.posts.map(post => (
-      <article class="mt-8 border-t border-qc-navy-800 pt-6">
+    {data.page === 'blog' && data.posts.map((post, index) => (
+      <article data-reveal style={`--reveal-delay:${index % 6 * 70}ms`} class="depth-card mb-4 rounded-card p-6">
         <h2 class="text-2xl"><a class="nav-item" href={post.href}>{post.title}</a></h2>
         <p class="mt-2 text-qc-ink-300">{post.description}</p>
       </article>
     ))}
-    {body && <div class="surface-light rounded-card mt-8 p-6 sm:p-8 leading-relaxed space-y-4 [&_a]:underline [&_a]:text-qc-green-700 [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_pre]:overflow-auto">
+    {body && <div data-reveal-content class="surface-light rounded-card p-6 sm:p-8 leading-relaxed space-y-4 [&_a]:underline [&_a]:text-qc-green-700 [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_pre]:overflow-auto">
       <body.Content />
     </div>}
   </div>

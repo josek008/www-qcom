@@ -1,0 +1,13 @@
+---
+import { Pause, Play } from '@lucide/astro';
+import { copy, type Language } from '../i18n/home';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const { pause, resume } = copy[lang].motion;
+---
+<button type="button" data-motion-control data-pause={pause} data-resume={resume}
+  class="home-pause home-action mt-3 min-h-11 items-center gap-2 rounded-btn px-2 text-sm text-qc-ink-300 hover:text-qc-white-50">
+  <Pause class="home-pause-icon" aria-hidden="true" size={16} stroke-width={1.5} />
+  <Play class="home-play-icon" aria-hidden="true" size={16} stroke-width={1.5} />
+  <span data-motion-label>{pause}</span>
+</button>

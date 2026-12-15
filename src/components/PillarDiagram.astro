@@ -14,17 +14,19 @@ const scenes = {
 const { y, path, icons } = scenes[pillar];
 ---
 <figure class="diagram" data-live data-draw>
-  <svg data-pillar-diagram viewBox="0 0 360 136" class="block w-full text-qc-green-400" aria-hidden="true">
-    <path d="M16 36H344M16 72H344M16 108H344M56 12V124M118 12V124M180 12V124M242 12V124M304 12V124"
-      fill="none" class="stroke-qc-ink-300" stroke-opacity=".18" />
-    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-      <HomeRoute id={`home-${pillar}-${stage ? 'stage' : 'inline'}`} d={path} width={360} height={136} />
-    </g>
-    {icons.map((Icon, i) => <g transform={`translate(${56 + i * 124} ${y[i]})`}>
-      <rect x="-19" y="-19" width="38" height="38" rx="10" class="fill-qc-navy-950 stroke-current" />
-      <g transform="translate(-11 -11)"><Icon size={22} stroke-width={1.5} /></g>
-    </g>)}
-  </svg>
+  <div class="diagram-motion">
+    <svg data-parallax="diagram" data-pillar-diagram width="360" height="136" viewBox="0 0 360 136" class="block h-auto w-full text-qc-green-400" aria-hidden="true">
+      <path d="M16 36H344M16 72H344M16 108H344M56 12V124M118 12V124M180 12V124M242 12V124M304 12V124"
+        fill="none" class="stroke-qc-ink-300" stroke-opacity=".18" />
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <HomeRoute id={`home-${pillar}-${stage ? 'stage' : 'inline'}`} d={path} width={360} height={136} />
+      </g>
+      {icons.map((Icon, i) => <g transform={`translate(${56 + i * 124} ${y[i]})`}>
+        <rect x="-19" y="-19" width="38" height="38" rx="10" class="fill-qc-navy-950 stroke-current" />
+        <g transform="translate(-11 -11)"><Icon size={22} stroke-width={1.5} /></g>
+      </g>)}
+    </svg>
+  </div>
   <figcaption class="border-t border-qc-navy-800 p-4 text-sm text-qc-ink-300">
     <span class="block">{t.schematic}{stage && ` · ${pillar}`}</span>
     <strong class="mt-1 block text-base text-qc-white-50">{title}</strong>
