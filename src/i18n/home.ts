@@ -1,5 +1,7 @@
 export const pillars = ['Telecom', 'Fintech', 'Lifeline'] as const;
 export type Pillar = typeof pillars[number];
+export const storyPillars = ['Fintech', 'Lifeline'] as const satisfies readonly Pillar[];
+export type StoryPillar = typeof storyPillars[number];
 export type Language = 'en' | 'es';
 export const routes = { en: '/', es: '/es/' };
 export const homeLinks = {
@@ -39,12 +41,15 @@ export const copy = {
     heading: ['Smart telecom', 'meets financial', 'infrastructure.'],
     motion: {
       pause: 'Pause motion', resume: 'Resume motion',
-      story: 'Telecom, fintech and Lifeline',
+      story: 'Fintech, Lifeline and telecom',
+      chapters: {
+        Fintech: ['Verify phone access at sign-up', 'Use SMS or Flash Call to confirm that customers can access the phone number they enter during sign-up.'],
+        Lifeline: ['Support households from launch to retention', 'Coordinate local outreach, activation follow-up and first-line support around the ETC’s enrollment process.'],
+      },
       schematic: 'Illustrative schematic', network: 'Network routes',
       markets: 'Markets served', countries: ['United States', 'Spain', 'Mexico', 'Colombia'],
-      capabilities: 'Capabilities', keywords: ['Wholesale VoIP', 'CLEC interconnection', 'MVNO provisioning', 'SIP trunking', 'Phone verification', 'Flash Call', 'STIR/SHAKEN', 'OSS/BSS integration', 'Traffic analytics'],
+      capabilities: 'Capabilities', keywords: ['Carrier Voice Services', 'CLEC interconnection', 'MVNO provisioning', 'SIP trunking', 'Phone verification', 'Flash Call', 'STIR/SHAKEN', 'OSS/BSS integration', 'Traffic analytics'],
       diagrams: {
-        Telecom: ['Call routing', 'Carrier', 'SIP routing', 'Destination'],
         Fintech: ['Phone verification', 'Sign-up', 'SMS / Flash Call', 'Phone check'],
         Lifeline: ['ETC customer journey', 'Market launch', 'Activation', 'Retention'],
       },
@@ -62,12 +67,15 @@ export const copy = {
     heading: ['Telecom inteligente', 'e infraestructura', 'financiera.'],
     motion: {
       pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
-      story: 'Telecom, fintech y Lifeline',
+      story: 'Fintech, Lifeline y telecomunicaciones',
+      chapters: {
+        Fintech: ['Verifica el acceso al teléfono durante el registro', 'Usa SMS o Flash Call para comprobar que los clientes tienen acceso al número que indican al registrarse.'],
+        Lifeline: ['Acompaña a las familias desde el lanzamiento', 'Coordina la difusión local, el seguimiento de la activación y la atención inicial según el proceso de inscripción del ETC.'],
+      },
       schematic: 'Esquema ilustrativo', network: 'Rutas de red',
       markets: 'Mercados atendidos', countries: ['Estados Unidos', 'España', 'México', 'Colombia'],
-      capabilities: 'Capacidades', keywords: ['VoIP mayorista', 'Interconexión CLEC', 'Aprovisionamiento para MVNO', 'Troncales SIP', 'Verificación telefónica', 'Flash Call', 'STIR/SHAKEN', 'Integración OSS/BSS', 'Análisis de tráfico'],
+      capabilities: 'Capacidades', keywords: ['Servicios de voz para operadores', 'Interconexión CLEC', 'Aprovisionamiento para MVNO', 'Troncales SIP', 'Verificación telefónica', 'Flash Call', 'STIR/SHAKEN', 'Integración OSS/BSS', 'Análisis de tráfico'],
       diagrams: {
-        Telecom: ['Enrutamiento de llamadas', 'Operador', 'Enrutamiento SIP', 'Destino'],
         Fintech: ['Verificación telefónica', 'Registro', 'SMS / Flash Call', 'Comprobación del número'],
         Lifeline: ['Recorrido del cliente del ETC', 'Lanzamiento local', 'Activación', 'Retención'],
       },

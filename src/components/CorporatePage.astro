@@ -2,6 +2,7 @@
 import { company, cityLine } from '../i18n/company';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import BrandEyebrow from './BrandEyebrow.astro';
 import LifelineTable from './LifelineTable.astro';
 import Button from './Button.astro';
 import ContactForm from './ContactForm.astro';
@@ -18,7 +19,8 @@ const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifelin
 ---
 <Base lang={lang} title={title + ' | Quantum Com'} description={description}>
   <div class="py-16 md:py-24 [overflow-wrap:anywhere]">
-    <h1 class="max-w-[24ch] text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
+    <BrandEyebrow />
+    <h1 class="mt-4 max-w-[24ch] text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
     <p class="max-w-[64ch] my-6 text-lg text-qc-ink-300">{description}</p>
     {page === 'contact' && (
       <address class="not-italic mb-6">

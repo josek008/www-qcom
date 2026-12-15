@@ -2,8 +2,9 @@
 import { getCollection } from 'astro:content';
 import { ArrowRight, ArrowDown, Pause, Play } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
-import { copy, homeLinks, pillars, type Language } from '../i18n/home';
+import { copy, homeLinks, pillars, storyPillars, type Language } from '../i18n/home';
 import Button from './Button.astro';
+import BrandEyebrow from './BrandEyebrow.astro';
 import Eyebrow from './Eyebrow.astro';
 import HomePhoto from './HomePhoto.astro';
 import HomeSections from './HomeSections.astro';
@@ -25,7 +26,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
       </div>
       <div class="grid items-center gap-8 py-12 md:gap-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
         <div class="min-w-0">
-          <Eyebrow>Quantum Com</Eyebrow>
+          <BrandEyebrow />
           <h1 id="home-title" aria-label={t.heading.join(' ')} class="mt-4 text-4xl leading-[1.08] tracking-[-.02em] font-black sm:text-5xl xl:text-[3.5rem] [overflow-wrap:anywhere]">
             {t.heading.map((line, i) => <span class="home-title-line block" style={`--line:${i}`}>{line}{i < t.heading.length - 1 ? ' ' : ''}</span>)}
           </h1>
@@ -63,15 +64,25 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
         <Eyebrow>{t.solutions}</Eyebrow>
         <h2 class="mt-2 text-[2rem] leading-tight font-extrabold md:text-[2.5rem]">{m.story}</h2>
       </div>
-      <div class="home-story-layout">
+      <div class="grid auto-rows-fr gap-6 md:grid-cols-3">
+        {pillars.map(pillar => (
+          <PillarCard lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />
+        ))}
+      </div>
+      <div class="home-story-layout mt-16 [overflow-wrap:anywhere]">
         <div class="min-w-0">
-          {pillars.map((pillar, step) => <>
+          {storyPillars.map((pillar, step) => <>
             {step > 0 && <div class="home-connector" data-draw data-live aria-hidden="true"><span></span></div>}
-            <PillarCard lang={lang} pillar={pillar} step={step} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />
+            <section data-pillar-story={pillar} data-reveal class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-8">
+              <Eyebrow>{pillar}</Eyebrow>
+              <h3 class="mt-3 text-[2rem] font-extrabold leading-tight">{m.chapters[pillar][0]}</h3>
+              <p class="mt-4 text-qc-ink-300">{m.chapters[pillar][1]}</p>
+              <div class="home-inline-diagram mt-6"><PillarDiagram lang={lang} pillar={pillar} /></div>
+            </section>
           </>)}
         </div>
         <div class="home-stage min-w-0" aria-hidden="true">
-          {pillars.map((pillar, step) => <div data-stage-scene={step} hidden={step !== 0}>
+          {storyPillars.map((pillar, step) => <div data-stage-scene={step} hidden={step !== 0}>
             <PillarDiagram lang={lang} pillar={pillar} stage />
           </div>)}
         </div>

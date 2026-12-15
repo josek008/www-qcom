@@ -1,3 +1,4 @@
+export const displayBrand = 'Quantum Com™';
 export const phoneLabel = '+1 786 395 3628';
 
 const address = {

@@ -14,10 +14,10 @@ groups:
         description: Configura mensajería y Flash Call OTP para verificar el acceso al teléfono durante el registro y las transacciones.
   - title: Voz y conectividad
     items:
-      - title: VoIP mayorista
+      - title: Servicios de voz para operadores
         status: available
         description: Amplía la cobertura de llamadas salientes mediante la terminación de voz con otros operadores.
-      - title: VoIP minorista
+      - title: Voz para empresas
         status: available
         description: Conecta equipos de distintas sedes mediante servicios empresariales de voz sobre IP.
       - title: Troncales SIP

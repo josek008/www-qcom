@@ -2,13 +2,13 @@
 solutions:
   title: Voice and provisioning for carriers
   status: available
-  description: We handle DID setup, assignment and porting for CLECs, configure SIP trunks and routing, and activate interconnected services.
+  description: Connect carrier networks and get voice and mobile services up and running.
   link: Explore telecom solutions
   items:
-    - title: Wholesale VoIP
+    - title: Carrier Voice Services
       description: Connect to other carriers to complete outbound calls beyond your own network.
-    - title: MVNO provisioning
-      description: Connect your OSS/BSS to automate mobile line activation via API. Our operations team helps resolve incidents after launch.
+    - title: CLEC & MVNO provisioning
+      description: Provision CLEC services and connect your OSS/BSS to automate mobile line activation via API.
 fintech:
   title: Fintech integration and provisioning
   status: available

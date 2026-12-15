@@ -1,5 +1,5 @@
 ---
-import { company, cityLine, phoneLabel } from '../i18n/company';
+import { company, cityLine, displayBrand, phoneLabel } from '../i18n/company';
 import { copy, homeLinks, routes, pillars, type Language } from '../i18n/home';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
@@ -11,6 +11,10 @@ const t = copy[lang];
 const links = homeLinks[lang];
 const onHome = Astro.url.pathname === routes[lang];
 const destinations = [links.solutions, links.fintech, links.lifeline];
+const year = new Date().getFullYear();
+const rights = lang === 'es'
+  ? `Todos los derechos reservados. ${displayBrand} es una marca de ${company.name}.`
+  : `All rights reserved. ${displayBrand} is a trademark of ${company.name}.`;
 ---
 <footer class="border-y border-qc-navy-800 text-sm text-qc-ink-300">
   <nav class="wrap" aria-label={lang === 'es' ? 'Pie de página' : 'Footer'}>
@@ -37,8 +41,8 @@ const destinations = [links.solutions, links.fintech, links.lifeline];
         <LanguageSelector lang={lang} />
       </div>
     </div>
-    <div class="flex flex-wrap items-center justify-between border-t border-qc-navy-800 py-5">
-      {company.name}
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-qc-navy-800 py-5">
+      <p>© {year} {company.name}. {rights}</p>
       <div class="flex flex-wrap gap-6">
         <a class="nav-item" href={links.legal}>Legal</a>
         {[links.privacy,links.terms].map((href,i) => <a class="nav-item" href={href}>{t.legal[i]}</a>)}

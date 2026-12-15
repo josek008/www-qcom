@@ -9,11 +9,11 @@ const paths = {
 for (const lang of ['en','es']) {
   const es = lang === 'es';
   const phrases = es ? [
-    ['VoIP mayorista','VoIP minorista','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Enrutamiento','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','no determina la elegibilidad','Planificar el lanzamiento de Lifeline'],
+    ['Servicios de voz para operadores','Voz para empresas','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Enrutamiento','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','no determina la elegibilidad','Planificar el lanzamiento de Lifeline'],
     ['Enrutamiento','Aprovisionamiento','Análisis','Infraestructura'],
     ['Aprovisionamiento','pagos','finanzas integradas','API','Flash Call','Conectividad'],
   ] : [
-    ['Wholesale VoIP','Retail VoIP','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Intelligent routing','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','does not determine eligibility','Discuss Your Lifeline Market Launch'],
+    ['Carrier Voice Services','Business Voice','SIP','BYOC','MVNO','DID','A2P','P2P','Flash Call','PBX','WebRTC','Intelligent routing','OSS/BSS','CLEC','STIR/SHAKEN','Fintech','does not determine eligibility','Discuss Your Lifeline Market Launch'],
     ['Routing','Provisioning','Analytics','Infrastructure'],
     ['Provisioning','payments','embedded finance','API','Flash Call','Connectivity'],
   ];
@@ -65,7 +65,9 @@ for (const [lang, routes] of Object.entries(paths)) {
   test(`${lang} provisioning covers network activation and operations`, () => {
     for (const path of [home, routes[0], routes[1], routes[4]]) {
       const copy = main(path);
-      for (const term of ['CLEC','MVNO','DID','SIP','OSS/BSS','API', ...(es ? ['portabilidad','incidencias'] : ['porting','incident'])]) {
+      const terms = path === home ? ['CLEC','MVNO','SIP','OSS/BSS','API']
+        : ['CLEC','MVNO','DID','SIP','OSS/BSS','API', ...(es ? ['portabilidad','incidencias'] : ['porting','incident'])];
+      for (const term of terms) {
         assert.ok(copy.includes(term), path + term);
       }
     }

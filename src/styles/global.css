@@ -62,10 +62,10 @@
   [data-motion-ready] .home-pause { visibility: visible; }
   [data-motion-ready]:not([data-motion-enabled]) .home-pause-icon { display: none; }
   [data-motion-ready]:not([data-motion-enabled]) .home-play-icon { display: block; }
-  [data-motion-enabled] :is(.home-action, [data-pillar-story]) { transition: transform 180ms var(--home-ease); }
-  [data-motion-enabled] :is(.home-action:focus-visible, [data-pillar-story]:focus-within) { transform: translateY(-3px); }
+  [data-motion-enabled] :is(.home-action, [data-pillar-card]) { transition: transform 180ms var(--home-ease); }
+  [data-motion-enabled] :is(.home-action:focus-visible, [data-pillar-card]:focus-within) { transform: translateY(-3px); }
   @media (hover: hover) {
-    [data-motion-enabled] :is(.home-action:hover, [data-pillar-story]:hover) { transform: translateY(-3px); }
+    [data-motion-enabled] :is(.home-action:hover, [data-pillar-card]:hover) { transform: translateY(-3px); }
   }
   [data-motion-enabled]:not([data-hero-done]) .home-title-line {
     animation: home-entrance 500ms var(--home-ease) calc(var(--line) * 120ms) both;

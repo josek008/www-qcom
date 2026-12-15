@@ -14,10 +14,10 @@ groups:
         description: Set up messaging and Flash Call OTP to verify phone access during onboarding and transactions.
   - title: Voice and connectivity
     items:
-      - title: Wholesale VoIP
+      - title: Carrier Voice Services
         status: available
         description: Extend outbound coverage by terminating calls through interconnected carriers.
-      - title: Retail VoIP
+      - title: Business Voice
         status: available
         description: Connect business teams across locations with IP voice services.
       - title: SIP trunking

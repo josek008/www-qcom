@@ -2,28 +2,22 @@
 import { ArrowRight, Network, CreditCard, MapPin } from '@lucide/astro';
 import { copy, inquiryLink, type Language, type Pillar } from '../i18n/home';
 import Button from './Button.astro';
-import PillarDiagram from './PillarDiagram.astro';
 import Eyebrow from './Eyebrow.astro';
 interface Props {
   lang: Language;
   pillar: Pillar;
-  step: number;
   data: { title: string; description: string; status: 'available' | 'proposed' };
 }
-const { lang, pillar, step, data } = Astro.props;
+const { lang, pillar, data } = Astro.props;
 const Icon = { Telecom: Network, Fintech: CreditCard, Lifeline: MapPin }[pillar];
 ---
-<article id={pillar} data-status={data.status} data-pillar-story={step} data-reveal
-  class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-8">
-  <div class="mb-5 flex items-center gap-4">
-    <Icon size={28} stroke-width={1.5} aria-hidden="true" class="text-qc-green-400" />
-    <span aria-hidden="true" class="text-sm text-qc-ink-300">0{step + 1} / 03</span>
-  </div>
+<article id={pillar} data-status={data.status} data-pillar-card data-reveal
+  class="flex min-w-0 flex-col rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 [overflow-wrap:anywhere]">
+  <Icon size={28} stroke-width={1.5} aria-hidden="true" class="mb-4 text-qc-green-400" />
   {data.status === 'proposed' && <Eyebrow>{copy[lang].proposed}</Eyebrow>}
   <h3 class="text-[2rem] font-extrabold tracking-[-.02em] leading-[1.1]">{data.title}</h3>
   <p class="mt-4 mb-6 max-w-[56ch] text-qc-ink-300">{data.description}</p>
-  <div class="home-inline-diagram mb-4"><PillarDiagram lang={lang} pillar={pillar} /></div>
-  <Button variant="ghost" href={inquiryLink(lang, pillar)} class="home-action justify-between text-left">
+  <Button variant="ghost" href={inquiryLink(lang, pillar)} class="home-action mt-auto justify-between text-left">
     {copy[lang].actions[pillar]}
     <ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
   </Button>

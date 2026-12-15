@@ -9,8 +9,7 @@ const photos = { racks, phone, city };
 interface Props { photo: keyof typeof photos; lang: Language }
 const { photo, lang } = Astro.props;
 const src = photos[photo];
-const sizes = photo === 'city' ? '(min-width: 1024px) 384px, calc(100vw - 2rem)'
-  : photo === 'phone' ? '(min-width: 1024px) 500px, calc(100vw - 2rem)'
+const sizes = photo !== 'racks' ? '(min-width: 1024px) 500px, calc(100vw - 2rem)'
   : '(min-width: 1280px) 576px, (min-width: 1024px) 46vw, (min-width: 640px) 576px, calc(100vw - 2rem)';
 const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
 ---
@@ -36,7 +35,6 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
   }
   .racks { height: clamp(96px, 11vw, 144px); border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
   .racks :global(img) { object-position: 50% 42%; }
-  .phone { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
-  .city { height: 144px; margin-bottom: 24px; }
+  .phone, .city { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
   .city :global(img) { object-position: 50% 68%; }
 </style>

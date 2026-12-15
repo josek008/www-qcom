@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
+import BrandEyebrow from './BrandEyebrow.astro';
 import { homeLinks, type Language } from '../i18n/home';
 
 type Entry = CollectionEntry<'blog'>;
@@ -31,7 +32,8 @@ const parent = page === 'post' ? 'blog' : page === 'terms' || page === 'privacy'
 <Base lang={lang} title={`${title} | Quantum Com`} description={description}>
   <div class="mx-auto my-16 md:my-24 max-w-[75ch] [overflow-wrap:anywhere]">
     {parent && <a class="nav-item mb-4 text-qc-ink-300" href={links[parent]}><ArrowLeft aria-hidden="true" size={18} stroke-width={1.5} class="mr-1" />{parent === 'blog' ? 'Blog' : 'Legal'}</a>}
-    <h1 class="text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
+    <BrandEyebrow />
+    <h1 class="mt-4 text-[2.5rem] md:text-[3.5rem] leading-tight font-extrabold">{title}</h1>
     <p class="mt-6 text-lg text-qc-ink-300">{description}</p>
     {data.page === 'legal' && <ul class="mt-8 divide-y divide-qc-navy-800 border-y border-qc-navy-800">
       {(['privacy','terms'] as const).map(key => <li><a class="nav-item py-4 font-semibold" href={links[key]}>{data.documents[key].data.title} <ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="ml-1" /></a></li>)}

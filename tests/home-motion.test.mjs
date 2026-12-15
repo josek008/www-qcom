@@ -32,17 +32,23 @@ for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixt
     assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[^{}]*\{[^]*?animation:\s*none/);
   });
 
-  test(`${path} solution stories keep the original CTAs and routes`, () => {
-    const html = read();
-    const stories = [...html.matchAll(/<article\b(?=[^>]*\bdata-pillar-story)[^>]*>.*?<\/article>/gs)].map(([story]) => story);
-    assert.equal(stories.length, 3);
+  test(`${path} three pillar cards keep the original CTAs and routes`, () => {
+    const cards = [...read().matchAll(/<article\b[^>]*>.*?<\/article>/gs)].map(([card]) => card);
+    assert.equal(cards.length, 3);
     for (const [i, id] of ['Telecom', 'Fintech', 'Lifeline'].entries()) {
-      const story = stories[i];
-      assert.ok(story.includes(`id="${id}"`));
-      assert.match(story, /<svg\b[^>]*data-pillar-diagram/);
-      const actions = [...story.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+).*?<\/a>/gs)];
+      const card = cards[i];
+      assert.ok(card.includes(`id="${id}"`));
+      const actions = [...card.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+).*?<\/a>/gs)];
       assert.deepEqual(actions.map(([, href, label]) => [href, label.trim()]), [[links[i], ctas[i]]]);
     }
+  });
+
+  test(`${path} only Fintech and Lifeline get sticky chapters and diagrams, in that order`, () => {
+    const html = read();
+    const stories = [...html.matchAll(/<section\b[^>]*\bdata-pillar-story="([^"]+)"[^>]*>.*?<\/section>/gs)];
+    assert.deepEqual(stories.map(([, pillar]) => pillar), ['Fintech', 'Lifeline']);
+    for (const [story] of stories) assert.match(story, /<svg\b[^>]*data-pillar-diagram/);
+    assert.equal((html.match(/data-stage-scene="\d+"/g) ?? []).length, 2);
   });
 
   test(`${path} uses only local responsive photos with localized alt and fixed dimensions`, () => {

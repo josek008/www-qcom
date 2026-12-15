@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
-import { ArrowRight, PhoneIncoming, Network, MessageSquare, Workflow } from '@lucide/astro';
-import { copy, homeLinks, type Language } from '../i18n/home';
+import { ArrowRight, MessageSquare, Workflow } from '@lucide/astro';
+import { copy, homeLinks, inquiryLink, type Language } from '../i18n/home';
 import Button from './Button.astro';
 import Eyebrow from './Eyebrow.astro';
 import HomePhoto from './HomePhoto.astro';
@@ -13,8 +13,9 @@ if (!entry) throw new Error(`Missing home content: ${lang}`);
 const home = entry.data;
 const links = homeLinks[lang];
 const t = copy[lang];
-const offers = ['solutions', 'fintech', 'lifeline'] as const;
-const icons = { solutions: [Network, PhoneIncoming], fintech: [MessageSquare, Workflow] };
+const offers = ['fintech', 'lifeline'] as const;
+const fintechIcons = [MessageSquare, Workflow];
+const telecom = home.solutions;
 const details = ['features', 'compliance', 'industries'] as const;
 const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
 ---
@@ -22,7 +23,7 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
   {offers.map(key => {
     const offer = home[key];
     return (
-      <section class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-12" data-reveal>
+      <section id={`${key}-detail`} class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-12" data-reveal>
         <div class="lg:col-span-5">
           {offer.status === 'proposed' && <Eyebrow>{t.proposed}</Eyebrow>}
           <h2 class:list={[heading, 'mt-3']}>{offer.title}</h2>
@@ -30,11 +31,11 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
           <Button variant="ghost" href={links[key]} class="home-action">
             {offer.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
           </Button>
-          {key === 'fintech' && <HomePhoto photo="phone" lang={lang} />}
+          <HomePhoto photo={key === 'fintech' ? 'phone' : 'city'} lang={lang} />
         </div>
         <ol class="divide-y divide-qc-navy-800 lg:col-span-6 lg:col-start-7">
           {offer.items.map((item, index) => {
-            const Icon = key === 'lifeline' ? null : icons[key][index];
+            const Icon = key === 'fintech' ? fintechIcons[index] : null;
             return (
               <li class="flex gap-4 py-6 first:pt-0 last:pb-0">
                 {Icon ? <Icon aria-hidden="true" size={28} stroke-width={1.5} class="shrink-0 text-qc-ink-300" />
@@ -50,12 +51,22 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
       </section>
     );
   })}
+  <section id="telecom-summary" class="border-t border-qc-navy-800 pt-8" data-reveal>
+    <h2 class={heading}>{telecom.title}</h2>
+    <p class="mt-4 max-w-[65ch] text-qc-ink-300">{telecom.description}</p>
+    <p class="mt-2 font-semibold">{telecom.items.map(item => item.title).join(', ')}</p>
+    <div class="mt-6 flex flex-wrap gap-4 max-sm:[&>*]:w-full">
+      <Button variant="ghost" href={links.solutions} class="home-action">
+        {telecom.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
+      </Button>
+      <Button variant="secondary" href={inquiryLink(lang, 'Telecom')} class="home-action">{t.actions.Telecom}</Button>
+    </div>
+  </section>
   <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
     {details.map((key, index) => {
       const detail = home[key];
       return (
         <section class="flex flex-col border-t border-qc-navy-800 pt-6" data-reveal style={`--reveal-delay:${index * 70}ms`}>
-          {key === 'industries' && <HomePhoto photo="city" lang={lang} />}
           <h2 class="text-2xl">{detail.title}</h2>
           <p class="my-4 max-w-[65ch] text-qc-ink-300">
             {'status' in detail && detail.status === 'proposed' && <strong class="font-semibold">{t.proposed}: </strong>}

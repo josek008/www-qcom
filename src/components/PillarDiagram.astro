@@ -1,14 +1,13 @@
 ---
-import { Check, MapPin, MessageSquare, Network, Phone, Users } from '@lucide/astro';
-import { copy, type Language, type Pillar } from '../i18n/home';
+import { Check, MapPin, MessageSquare, Phone, Users } from '@lucide/astro';
+import { copy, type Language, type StoryPillar } from '../i18n/home';
 import HomeRoute from './HomeRoute.astro';
 
-interface Props { lang: Language; pillar: Pillar; stage?: boolean }
+interface Props { lang: Language; pillar: StoryPillar; stage?: boolean }
 const { lang, pillar, stage = false } = Astro.props;
 const t = copy[lang].motion;
 const [title, ...labels] = t.diagrams[pillar];
 const scenes = {
-  Telecom: { y: [72, 72, 72], path: 'M56 72H100Q112 72 112 58V48L130 30H164Q180 30 180 48V72H304', icons: [Phone, Network, Phone] },
   Fintech: { y: [92, 44, 92], path: 'M56 92H108L156 44H206L254 92H304', icons: [Users, MessageSquare, Check] },
   Lifeline: { y: [44, 70, 96], path: 'M56 44H118L144 70H210L236 96H304', icons: [MapPin, Users, Phone] },
 };

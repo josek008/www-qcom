@@ -8,7 +8,7 @@ groups:
     items:
       - title: Operadores
         status: available
-        description: Amplía los destinos de llamadas salientes mediante terminación de voz mayorista.
+        description: Amplía los destinos de llamadas salientes mediante terminación de voz para operadores.
       - title: Proveedores de servicios
         status: available
         description: Conserva tu operador al integrar voz en una plataforma de terceros con BYOC.

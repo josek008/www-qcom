@@ -8,7 +8,7 @@ groups:
     items:
       - title: Carriers
         status: available
-        description: Extend outbound calling to new destinations through wholesale voice termination.
+        description: Extend outbound calling to new destinations through carrier voice termination.
       - title: Service providers
         status: available
         description: Keep your carrier relationships when adding voice to a third-party platform with BYOC.

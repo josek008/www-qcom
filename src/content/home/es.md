@@ -2,13 +2,13 @@
 solutions:
   title: Voz y aprovisionamiento para operadores
   status: available
-  description: Gestionamos el alta, la asignación y la portabilidad de números DID para CLEC. Configuramos troncales SIP y enrutamiento, interconectamos redes y activamos servicios.
+  description: Interconecta redes de operadores y pon en marcha servicios de voz y telefonía móvil.
   link: Ver soluciones de telecomunicaciones
   items:
-    - title: VoIP mayorista
+    - title: Servicios de voz para operadores
       description: Conecta tu red con otros operadores para completar llamadas salientes fuera de tu cobertura.
-    - title: Aprovisionamiento para MVNO
-      description: Conecta tus sistemas OSS/BSS para automatizar la activación de líneas móviles por API. Nuestro equipo de soporte operativo ayuda a resolver incidencias tras el lanzamiento.
+    - title: aprovisionamiento para CLEC y MVNO
+      description: Aprovisiona servicios para CLEC y conecta tus sistemas OSS/BSS para automatizar la activación de líneas móviles por API.
 fintech:
   title: Integración y aprovisionamiento fintech
   status: available
