@@ -1,5 +1,6 @@
 ---
 import { CodeXml, Landmark, ShieldCheck, User, Users } from '@lucide/astro';
+import HomeRoute from './HomeRoute.astro';
 
 const nodes = [[4,7],[6,5],[6,2],[9,4],[11,7],[17,7],[9,10]];
 const endpoints = [
@@ -17,7 +18,7 @@ const routes = [
 ];
 const lanes = [96,112,128,144,160];
 ---
-<svg class="w-full max-lg:max-w-[560px] mx-auto text-qc-green-400" viewBox="0 0 576 448" aria-hidden="true">
+<svg class="mx-auto block w-full text-qc-green-400" viewBox="0 0 576 448" aria-hidden="true" data-draw data-live>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" class="stroke-qc-navy-800 fill-none" />
@@ -30,10 +31,7 @@ const lanes = [96,112,128,144,160];
     <path d="M288 0V448M0 320H576M192 0V448M0 224H576M416 448V352L512 256H576" />
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round">
-    {routes.map((d, i) => <g>
-      <path d={d} stroke-opacity=".65" />
-      <path class="pulse" d={d} pathLength="100" style={`animation-delay: ${i * .4}s`} />
-    </g>)}
+    {routes.map((d, i) => <HomeRoute id={`home-network-route-${i}`} d={d} width={576} height={448} delay={i * 360} />)}
   </g>
   {endpoints.map(({ x, y, Icon }) => <g transform={`translate(${32*x} ${32*y})`}>
     <rect x="-24" y="-24" width="48" height="48" rx="12" class="fill-qc-navy-900 stroke-current" stroke-width="1.5" />
@@ -51,22 +49,3 @@ const lanes = [96,112,128,144,160];
     <path d="M-11 0H11M0-11V11" class="stroke-qc-navy-950" stroke-width="4" />
   </g>
 </svg>
-
-<style>
-  .pulse {
-    opacity: 0;
-    stroke-dasharray: 6 106;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .pulse {
-      animation: route-pulse 3.6s linear;
-    }
-  }
-
-  @keyframes route-pulse {
-    from { stroke-dashoffset: 6; }
-    10%, 90% { opacity: 1; }
-    to { stroke-dashoffset: -100; }
-  }
-</style>

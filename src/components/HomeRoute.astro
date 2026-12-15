@@ -1,0 +1,11 @@
+---
+interface Props { id: string; d: string; width: number; height: number; delay?: number; duration?: number }
+const { id, d, width, height, delay = 0, duration = 4.6 } = Astro.props;
+---
+<defs>
+  <clipPath id={id}><rect class="home-route-reveal" x="0" y="0" width={width} height={height} /></clipPath>
+</defs>
+<path d={d} stroke-opacity=".24" />
+<path d={d} stroke-opacity=".72" clip-path={`url(#${id})`} />
+<circle r="3" fill="currentColor" stroke="none" class="home-route-pulse home-loop"
+  style={`offset-path:path('${d}');--pulse-delay:${1000 + delay}ms;--pulse-duration:${duration}s`} />

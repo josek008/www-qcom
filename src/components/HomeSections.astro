@@ -4,6 +4,7 @@ import { ArrowRight, PhoneIncoming, Network, MessageSquare, Workflow } from '@lu
 import { copy, homeLinks, type Language } from '../i18n/home';
 import Button from './Button.astro';
 import Eyebrow from './Eyebrow.astro';
+import HomePhoto from './HomePhoto.astro';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
@@ -21,14 +22,15 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
   {offers.map(key => {
     const offer = home[key];
     return (
-      <section class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-12">
+      <section class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-12" data-reveal>
         <div class="lg:col-span-5">
           {offer.status === 'proposed' && <Eyebrow>{t.proposed}</Eyebrow>}
           <h2 class:list={[heading, 'mt-3']}>{offer.title}</h2>
           <p class="my-4 max-w-[65ch] text-qc-ink-300">{offer.description}</p>
-          <Button variant="ghost" href={links[key]}>
+          <Button variant="ghost" href={links[key]} class="home-action">
             {offer.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
           </Button>
+          {key === 'fintech' && <HomePhoto photo="phone" lang={lang} />}
         </div>
         <ol class="divide-y divide-qc-navy-800 lg:col-span-6 lg:col-start-7">
           {offer.items.map((item, index) => {
@@ -49,28 +51,29 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
     );
   })}
   <div class="grid gap-8 lg:grid-cols-3 lg:gap-6">
-    {details.map(key => {
+    {details.map((key, index) => {
       const detail = home[key];
       return (
-        <section class="flex flex-col border-t border-qc-navy-800 pt-6">
+        <section class="flex flex-col border-t border-qc-navy-800 pt-6" data-reveal style={`--reveal-delay:${index * 70}ms`}>
+          {key === 'industries' && <HomePhoto photo="city" lang={lang} />}
           <h2 class="text-2xl">{detail.title}</h2>
           <p class="my-4 max-w-[65ch] text-qc-ink-300">
             {'status' in detail && detail.status === 'proposed' && <strong class="font-semibold">{t.proposed}: </strong>}
             {detail.description}
           </p>
-          <Button href={links[key]} variant="ghost" class="mt-auto">
+          <Button href={links[key]} variant="ghost" class="home-action mt-auto">
             {detail.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
           </Button>
         </section>
       );
     })}
   </div>
-  <section class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-12">
+  <section class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-12" data-reveal>
     <h2 class={heading}>{home.closing.title}</h2>
     <p class="mt-4 mb-6 max-w-[65ch] text-qc-ink-300">{home.closing.description}</p>
     <div class="flex flex-wrap gap-4 max-sm:[&>*]:w-full">
-      <Button href={links.contact}>{t.contact}</Button>
-      <Button href={links.pricing} variant="secondary">{t.actions.Telecom}</Button>
+      <Button href={links.contact} class="home-action">{t.contact}</Button>
+      <Button href={links.pricing} variant="secondary" class="home-action">{t.actions.Telecom}</Button>
     </div>
   </section>
 </div>

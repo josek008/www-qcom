@@ -36,7 +36,20 @@ export function alternates(lang: Language, pathname: string) {
 export const copy = {
   en: {
     title: 'Telecom and fintech infrastructure | Quantum Com',
-    heading: 'Smart telecom meets financial infrastructure.',
+    heading: ['Smart telecom', 'meets financial', 'infrastructure.'],
+    motion: {
+      pause: 'Pause motion', resume: 'Resume motion',
+      story: 'Telecom, fintech and Lifeline',
+      schematic: 'Illustrative schematic', network: 'Network routes',
+      markets: 'Markets served', countries: ['United States', 'Spain', 'Mexico', 'Colombia'],
+      capabilities: 'Capabilities', keywords: ['Wholesale VoIP', 'CLEC interconnection', 'MVNO provisioning', 'SIP trunking', 'Phone verification', 'Flash Call', 'STIR/SHAKEN', 'OSS/BSS integration', 'Traffic analytics'],
+      diagrams: {
+        Telecom: ['Call routing', 'Carrier', 'SIP routing', 'Destination'],
+        Fintech: ['Phone verification', 'Sign-up', 'SMS / Flash Call', 'Phone check'],
+        Lifeline: ['ETC customer journey', 'Market launch', 'Activation', 'Retention'],
+      },
+      photos: { racks: 'Server racks in a data center.', phone: 'Hands using a smartphone in low light.', city: 'Aerial view of city streets lit up at night.' },
+    },
     intro: 'Integrate fintech services through third parties and provision voice and mobile services for CLECs and MVNOs.',
     features: 'Features', solutions: 'Solutions', explore: 'Explore Solutions', contact: 'Contact Sales',
     resources: 'Resources', sales: 'Sales', menu: 'Menu',
@@ -46,7 +59,20 @@ export const copy = {
   },
   es: {
     title: 'Infraestructura de telecomunicaciones y fintech | Quantum Com',
-    heading: 'Telecom inteligente e infraestructura financiera.',
+    heading: ['Telecom inteligente', 'e infraestructura', 'financiera.'],
+    motion: {
+      pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
+      story: 'Telecom, fintech y Lifeline',
+      schematic: 'Esquema ilustrativo', network: 'Rutas de red',
+      markets: 'Mercados atendidos', countries: ['Estados Unidos', 'España', 'México', 'Colombia'],
+      capabilities: 'Capacidades', keywords: ['VoIP mayorista', 'Interconexión CLEC', 'Aprovisionamiento para MVNO', 'Troncales SIP', 'Verificación telefónica', 'Flash Call', 'STIR/SHAKEN', 'Integración OSS/BSS', 'Análisis de tráfico'],
+      diagrams: {
+        Telecom: ['Enrutamiento de llamadas', 'Operador', 'Enrutamiento SIP', 'Destino'],
+        Fintech: ['Verificación telefónica', 'Registro', 'SMS / Flash Call', 'Comprobación del número'],
+        Lifeline: ['Recorrido del cliente del ETC', 'Lanzamiento local', 'Activación', 'Retención'],
+      },
+      photos: { racks: 'Racks de servidores en un centro de datos.', phone: 'Manos usando un teléfono móvil con poca luz.', city: 'Vista aérea de calles iluminadas de noche.' },
+    },
     intro: 'Integra servicios fintech mediante terceros y activa servicios de voz y móviles para CLEC y MVNO.',
     features: 'Capacidades', solutions: 'Soluciones', explore: 'Ver soluciones', contact: 'Contactar a ventas',
     resources: 'Recursos', sales: 'Ventas', menu: 'Menú',

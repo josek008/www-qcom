@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const fixtures = {
+  '/': {
+    pause: 'Pause motion', resume: 'Resume motion',
+    ctas: ['Request a Quote', 'Discuss an Integration', 'Discuss Your Lifeline Market Launch'],
+    links: ['/pricing/', '/contact/?interest=Fintech', '/contact/?interest=Lifeline'],
+    photos: ['Server racks in a data center.', 'Hands using a smartphone in low light.', 'Aerial view of city streets lit up at night.'],
+  },
+  '/es/': {
+    pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
+    ctas: ['Solicitar cotización', 'Hablar de una integración', 'Planificar el lanzamiento de Lifeline'],
+    links: ['/es/cotizaciones/', '/es/contacto/?interest=Fintech', '/es/contacto/?interest=Lifeline'],
+    photos: ['Racks de servidores en un centro de datos.', 'Manos usando un teléfono móvil con poca luz.', 'Vista aérea de calles iluminadas de noche.'],
+  },
+};
+
+for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixtures)) {
+  const read = () => readFileSync(`dist${path}index.html`, 'utf8');
+
+  test(`${path} offers a localized motion control and a static reduced-motion mode`, () => {
+    const html = read();
+    const control = html.match(/<button\b[^>]*data-motion-control[^>]*>.*?<\/button>/s)?.[0];
+    assert.ok(control, 'Missing pause button');
+    assert.ok(control.includes('type="button"'));
+    assert.ok(control.includes(pause));
+    assert.ok(control.includes(`data-resume="${resume}"`));
+    const css = html + [...html.matchAll(/href="(\/_astro\/[^" ]+\.css)"/g)]
+      .map(([, href]) => readFileSync(`dist${href}`, 'utf8')).join('');
+    assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[^{}]*\{[^]*?animation:\s*none/);
+  });
+
+  test(`${path} solution stories keep the original CTAs and routes`, () => {
+    const html = read();
+    const stories = [...html.matchAll(/<article\b(?=[^>]*\bdata-pillar-story)[^>]*>.*?<\/article>/gs)].map(([story]) => story);
+    assert.equal(stories.length, 3);
+    for (const [i, id] of ['Telecom', 'Fintech', 'Lifeline'].entries()) {
+      const story = stories[i];
+      assert.ok(story.includes(`id="${id}"`));
+      assert.match(story, /<svg\b[^>]*data-pillar-diagram/);
+      const actions = [...story.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+).*?<\/a>/gs)];
+      assert.deepEqual(actions.map(([, href, label]) => [href, label.trim()]), [[links[i], ctas[i]]]);
+    }
+  });
+
+  test(`${path} uses only local responsive photos with localized alt and fixed dimensions`, () => {
+    const html = read();
+    const pictures = [...html.matchAll(/<picture\b[^>]*>.*?<\/picture>/gs)].map(([picture]) => picture);
+    assert.equal(pictures.length, photos.length);
+    for (const [index, picture] of pictures.entries()) {
+      assert.ok(picture.includes(`alt="${photos[index]}"`));
+      assert.match(picture, /type="image\/avif"/);
+      assert.match(picture, /type="image\/webp"/);
+      assert.match(picture, /srcset="[^"]+ \d+w,\s*[^"]+ \d+w/);
+      const image = picture.match(/<img\b[^>]*>/)?.[0];
+      assert.ok(image);
+      assert.match(image, /\bwidth="\d+"/);
+      assert.match(image, /\bheight="\d+"/);
+      assert.ok(image.includes(`loading="${index === 0 ? 'eager' : 'lazy'}"`));
+    }
+    for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
+      for (const [, value] of tag.matchAll(/\b(?:src|srcset)="([^"]+)"/g)) {
+        assert.ok(value.split(',').every(url => /^\/(?!\/)/.test(url.trim())), value);
+      }
+    }
+  });
+}

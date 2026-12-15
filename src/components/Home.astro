@@ -1,32 +1,181 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight, ArrowDown } from '@lucide/astro';
+import { ArrowRight, ArrowDown, Pause, Play } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import { copy, homeLinks, pillars, type Language } from '../i18n/home';
-import Section from './Section.astro';
 import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import HomePhoto from './HomePhoto.astro';
 import HomeSections from './HomeSections.astro';
 import Network from './Network.astro';
 import PillarCard from './PillarCard.astro';
+import PillarDiagram from './PillarDiagram.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = copy[lang];
+const m = t.motion;
 const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn');
 ---
 <Base lang={lang} title={t.title} description={t.intro}>
-  <div class="grid items-center gap-4 py-16 md:gap-6 lg:grid-cols-2 lg:py-24">
-    <div>
-      <h1 class="text-[2.5rem] md:max-lg:text-[3.5rem] xl:text-[3.5rem] leading-[1.1] tracking-[-.02em] font-extrabold xl:font-black [overflow-wrap:anywhere]">{t.heading}</h1>
-      <p class="mt-6 mb-8 max-w-[56ch] sm:text-lg text-qc-ink-300">{t.intro}</p>
-      <div class="flex flex-wrap gap-4 [&>*]:text-base [&>*]:min-h-13 max-sm:[&>*]:w-full">
-        <Button href={homeLinks[lang].contact}>{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>
-        <Button href="#solutions" variant="secondary">{t.explore}<ArrowDown aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+  <div data-motion-home class="motion-home">
+    <section class="home-hero relative isolate" aria-labelledby="home-title">
+      <div class="home-lattice" data-live aria-hidden="true">
+        <div class="home-grid home-loop"></div>
+        {[0, 1, 2, 3].map(i => <span class="home-grid-pulse home-loop" style={`--pulse:${i}`}></span>)}
       </div>
+      <div class="grid items-center gap-8 py-12 md:gap-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
+        <div class="min-w-0">
+          <Eyebrow>Quantum Com</Eyebrow>
+          <h1 id="home-title" aria-label={t.heading.join(' ')} class="mt-4 text-4xl leading-[1.08] tracking-[-.02em] font-black sm:text-5xl xl:text-[3.5rem] [overflow-wrap:anywhere]">
+            {t.heading.map((line, i) => <span class="home-title-line block" style={`--line:${i}`}>{line}{i < t.heading.length - 1 ? ' ' : ''}</span>)}
+          </h1>
+          <p class="mt-6 mb-8 max-w-[56ch] sm:text-lg text-qc-ink-300">{t.intro}</p>
+          <div data-hero-actions class="flex flex-wrap gap-4 [&>*]:text-base [&>*]:min-h-13 max-sm:[&>*]:w-full">
+            <Button href={homeLinks[lang].contact} class="home-action">{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+            <Button href="#solutions" variant="secondary" class="home-action">{t.explore}<ArrowDown aria-hidden="true" size={20} stroke-width={1.5} /></Button>
+          </div>
+          <button type="button" data-motion-control data-pause={m.pause} data-resume={m.resume}
+            class="home-pause home-action mt-3 min-h-11 items-center gap-2 rounded-btn px-2 text-sm text-qc-ink-300 hover:text-qc-white-50">
+            <Pause class="home-pause-icon" aria-hidden="true" size={16} stroke-width={1.5} />
+            <Play class="home-play-icon" aria-hidden="true" size={16} stroke-width={1.5} />
+            <span data-motion-label>{m.pause}</span>
+          </button>
+        </div>
+        <figure class="mx-auto w-full max-w-xl overflow-hidden rounded-panel border border-qc-navy-800 bg-qc-navy-900">
+          <HomePhoto photo="racks" lang={lang} />
+          <Network />
+          <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-qc-navy-800 px-5 py-4">
+            <Eyebrow>{m.network}</Eyebrow><span class="text-sm text-qc-ink-300">{m.schematic}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-y border-qc-navy-800 py-4">
+      <Eyebrow>{m.markets}</Eyebrow>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-qc-ink-300" role="list">
+        {m.countries.map(country => <li>{country}</li>)}
+      </ul>
     </div>
-    <Network />
+
+    <section id="solutions" aria-label={t.solutions} class="py-16 md:py-24">
+      <div data-reveal class="mb-8">
+        <Eyebrow>{t.solutions}</Eyebrow>
+        <h2 class="mt-2 text-[2rem] leading-tight font-extrabold md:text-[2.5rem]">{m.story}</h2>
+      </div>
+      <div class="home-story-layout">
+        <div class="min-w-0">
+          {pillars.map((pillar, step) => <>
+            {step > 0 && <div class="home-connector" data-draw data-live aria-hidden="true"><span></span></div>}
+            <PillarCard lang={lang} pillar={pillar} step={step} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />
+          </>)}
+        </div>
+        <div class="home-stage min-w-0" aria-hidden="true">
+          {pillars.map((pillar, step) => <div data-stage-scene={step} hidden={step !== 0}>
+            <PillarDiagram lang={lang} pillar={pillar} stage />
+          </div>)}
+        </div>
+      </div>
+    </section>
+
+    <section aria-label={m.capabilities} class="home-marquee mb-16 border-y border-qc-navy-800 py-4 md:mb-24" data-live>
+      <Eyebrow>{m.capabilities}</Eyebrow>
+      <ul class="home-keywords mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-qc-ink-300" role="list">
+        {m.keywords.map(keyword => <li>{keyword}</li>)}
+      </ul>
+      <div class="home-marquee-window mt-2 overflow-hidden" aria-hidden="true">
+        <div class="home-marquee-track home-loop">
+          {[0, 1].map(() => <div class="home-marquee-group">
+            {m.keywords.map(keyword => <span>{keyword}</span>)}
+          </div>)}
+        </div>
+      </div>
+    </section>
+    <HomeSections lang={lang} />
   </div>
-  <Section id="solutions" label={t.solutions}>
-    {pillars.map(pillar => <PillarCard lang={lang} pillar={pillar} data={entries.find(entry => entry.id === pillar.toLowerCase())!.data} />)}
-  </Section>
-  <HomeSections lang={lang} />
 </Base>
+
+<script>
+  const home = document.querySelector<HTMLElement>('[data-motion-home]');
+  const button = home?.querySelector<HTMLButtonElement>('[data-motion-control]');
+  const label = button?.querySelector('[data-motion-label]');
+  if (home && button && label && 'IntersectionObserver' in window) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const stories = [...home.querySelectorAll<HTMLElement>('[data-pillar-story]')];
+    const scenes = [...home.querySelectorAll<HTMLElement>('[data-stage-scene]')];
+    let paused = false;
+    let active = 0;
+    const animate = () => !paused && !preference.matches;
+    const update = () => {
+      home.toggleAttribute('data-motion-enabled', animate());
+      home.toggleAttribute('data-motion-paused', paused);
+      home.toggleAttribute('data-tab-hidden', document.hidden);
+      label.textContent = (paused ? button.dataset.resume : button.dataset.pause) ?? '';
+      if (!animate()) {
+        // Pausing finishes current entrances, rather than freezing text midway.
+        home.querySelectorAll('[data-revealed]').forEach(el => el.setAttribute('data-reveal-done', ''));
+        home.querySelectorAll('[data-drawn]').forEach(el => el.setAttribute('data-draw-done', ''));
+      }
+    };
+
+    const entrance = new IntersectionObserver(entries => {
+      if (document.hidden) return;
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .18) continue;
+        entry.target.toggleAttribute('data-revealed', true);
+        if (!animate()) entry.target.setAttribute('data-reveal-done', '');
+        entrance.unobserve(entry.target);
+      }
+    }, { threshold: .18 });
+    const reveals = home.querySelectorAll('[data-reveal]');
+    reveals.forEach(el => entrance.observe(el));
+
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        el.toggleAttribute('data-in-view', entry.isIntersecting);
+        if (entry.isIntersecting && el.hasAttribute('data-draw')) {
+          el.setAttribute('data-drawn', '');
+          if (!animate()) el.setAttribute('data-draw-done', '');
+        }
+      }
+    });
+    home.querySelectorAll('[data-live]').forEach(el => visibility.observe(el));
+
+    let stage: IntersectionObserver | undefined;
+    const trackStage = () => {
+      stage?.disconnect();
+      const margin = Math.round(innerHeight * .45);
+      stage = new IntersectionObserver(entries => {
+        const current = entries.find(entry => entry.isIntersecting);
+        if (!current) return;
+        const step = stories.indexOf(current.target as HTMLElement);
+        if (step === active) return;
+        scenes[active].hidden = true;
+        scenes[step].hidden = false;
+        active = step;
+      }, { rootMargin: `-${margin}px 0px -${margin}px` });
+      stories.forEach(story => stage?.observe(story));
+    };
+    trackStage();
+    window.addEventListener('resize', trackStage);
+
+    home.toggleAttribute('data-motion-ready', true);
+    update();
+    button.addEventListener('click', () => {
+      paused = !paused;
+      home.setAttribute('data-hero-done', '');
+      update();
+    });
+    preference.addEventListener('change', () => {
+      home.setAttribute('data-hero-done', '');
+      update();
+    });
+    document.addEventListener('visibilitychange', () => {
+      update();
+      if (!document.hidden) reveals.forEach(el => {
+        if (!el.hasAttribute('data-revealed')) { entrance.unobserve(el); entrance.observe(el); }
+      });
+    });
+  }
+</script>
