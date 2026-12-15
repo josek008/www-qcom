@@ -118,12 +118,14 @@ El manual solo fija **Montserrat Black** para el wordmark. Para web:
 - **Entradas al hacer scroll:** desplazamiento de 16–24 px y aparición en 400–600 ms con `cubic-bezier(0.22,1,0.36,1)`. Escalonar de 60–80 ms, con un máximo de 6 elementos por grupo. Activar cuando el elemento alcance un 15–20 % de visibilidad y reproducir una sola vez.
 - **Hero:** animar el titular línea por línea, 500 ms por línea y 120 ms entre líneas. El titular debe ser legible y los CTA utilizables en menos de 1,5 s.
 - **Diagrama:** dibujar las rutas en 800–1200 ms y continuar con pulsos en bucle. Los ciclos del diagrama duran 4–8 s. No mostrar más de 2–3 animaciones destacadas a la vez.
-- **Fondo:** desplazar la retícula en ciclos de 40–60 s. Usar pulsos de 3–6 s, con un máximo de 3–4 simultáneos y una opacidad del fondo de 8–15 %. Limitar el parallax al fondo, con un máximo del 10–20 %.
+- **Fondo:** desplazar la retícula en ciclos de 40–60 s. Usar pulsos de 3–6 s, con un máximo de 3–4 simultáneos y una opacidad del fondo de 8–15 %.
+- **Parallax:** aplicar solo a capas de fondo (10–20 % de la velocidad de scroll), fotografías y diagramas (hasta el 30 %), con una traslación máxima de 60 px. Vincularlo al scroll con `requestAnimationFrame` y animar únicamente `transform`. Nunca mover con parallax textos, titulares, botones, formularios ni tarjetas. Desactivarlo con `prefers-reduced-motion`, por debajo de 768 px y en dispositivos con puntero grueso si afecta al rendimiento.
 - **Hover y foco:** transiciones de 150–200 ms; elevar las tarjetas 2–4 px y limitar la escala de los iconos a 1,05.
+- **Tarjetas con profundidad:** usar un realce radial sutil que siga al cursor, limitado al borde, en verde con una opacidad máxima del 20 %; nunca rellenar la tarjeta con resplandor. Limitar la inclinación a 3° y aplicarla solo con puntero fino, con transiciones `ease` de 150–200 ms. La capa de vidrio usa `--qc-navy-900` al 70–85 % de opacidad, `backdrop-filter: blur()` de hasta 12 px y un borde de 1 px, sin perder el contraste WCAG AA. Mantener las tarjetas estáticas con `prefers-reduced-motion` y en dispositivos táctiles.
 - **Rendimiento:** animar solo `transform` y `opacity`, incluso al revelar rutas. Pausar los bucles cuando salgan de pantalla o la pestaña esté oculta. Mantener Lighthouse ≥ 95 (véase §10) sin librerías de animación pesadas.
 - **Accesibilidad:** ofrecer un control visible para pausar el movimiento ambiental. Con `prefers-reduced-motion`, mostrar el estado final estático sin ocultar contenido. No superar 3 destellos por segundo.
 - **Permitido:** narrativa al hacer scroll con elementos fijos en su tramo (`position: sticky`) y una franja deslizante de capacidades que pueda pausarse y se muestre estática con movimiento reducido.
-- **Prohibido:** cursores personalizados, carruseles automáticos, parallax agresivo en texto o tarjetas, resplandor difuso por todas partes y animaciones que se repitan cada vez que se vuelve a pasar por una sección.
+- **Prohibido:** cursores personalizados, carruseles automáticos, parallax en textos (incluidos titulares), botones, formularios o tarjetas, resplandor difuso por todas partes y animaciones que se repitan cada vez que se vuelve a pasar por una sección.
 
 ## 9. Contenido e idioma
 
