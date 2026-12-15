@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { Language } from '../i18n/home';
+import somos from '../assets/logos/somos-logo.svg?no-inline&url';
+import itg from '../assets/logos/itg-logo.png';
+import att from '../assets/logos/att-logo.svg?no-inline&url';
+import meta from '../assets/logos/meta-logo.svg?no-inline&url';
+import visa from '../assets/logos/visa-logo.svg?no-inline&url';
+import usac from '../assets/logos/usac-logo.png';
+import Eyebrow from './Eyebrow.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const logos = [
+  { alt: 'Somos', src: somos, width: 130, height: 49 },
+  { alt: 'ITG', src: itg, width: 300, height: 83 },
+  { alt: 'AT&T', src: att, width: 1000, height: 411 },
+  { alt: 'Meta', src: meta, width: 948, height: 191 },
+  { alt: 'Visa', src: visa, width: 1000, height: 325 },
+  { alt: 'USAC', src: usac, width: 419, height: 151 },
+];
+---
+
+<section id="ecosystem" aria-labelledby="ecosystem-heading" class="mt-12 border-y border-qc-navy-800 py-6 sm:py-8">
+  <h2 id="ecosystem-heading" class="text-center"><Eyebrow>{lang === 'es' ? 'Ecosistema' : 'Ecosystem'}</Eyebrow></h2>
+  <ul class="marks" role="list">
+    {logos.map(({ alt, src, width, height }, index) => (
+      <li data-reveal style={`--reveal-delay:${index * 70}ms`} class:list={{ 'wide-mark': alt === 'Meta' || alt === 'Visa', 'paper-mark': alt === 'USAC' }}>
+        {typeof src === 'string' ? <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+          : <Image {src} {alt} {width} {height} format="webp" loading="lazy" decoding="async" />}
+      </li>
+    ))}
+    <li data-reveal style="--reveal-delay:350ms"><span class="fcc">FCC</span></li>
+  </ul>
+</section>
+<svg aria-hidden="true" width="0" height="0" class="absolute">
+  <filter id="ecosystem-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 .96  0 0 0 0 .96  0 0 0 0 .96  -2 0 0 0 2" />
+    <feComposite in2="SourceGraphic" operator="in" />
+  </filter>
+</svg>
+
+<style>
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .marks li {
+    display: grid;
+    height: 3rem;
+    min-width: 0;
+    place-items: center;
+  }
+
+  .marks li:last-child { grid-column: 1 / -1; }
+
+  .marks img, .fcc { opacity: .78; }
+  .marks img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 1.5rem;
+    filter: brightness(0) invert(96%);
+  }
+
+  .wide-mark img { max-height: 1.25rem; }
+
+  /* Convert the USAC PNG's white paper to transparency and its blues to light ink. */
+  .paper-mark img { filter: url(#ecosystem-ink); max-height: 1.875rem; }
+
+  .fcc {
+    color: var(--color-qc-white-50);
+    font: 800 1.625rem / 1 var(--font-display);
+    letter-spacing: .02em;
+  }
+
+  @media (min-width: 360px) {
+    .marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .marks {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .marks li { height: 3.5rem; }
+    .marks li:last-child { grid-column: auto; }
+    .marks img { max-height: 2rem; }
+    .wide-mark img { max-height: 1.625rem; }
+    .paper-mark img { max-height: 2.375rem; }
+    .fcc { font-size: 2rem; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .marks li:hover :is(img, .fcc) { opacity: 1; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global([data-motion-enabled]) .marks :is(img, .fcc) { transition: opacity 180ms ease; }
+  }
+</style>

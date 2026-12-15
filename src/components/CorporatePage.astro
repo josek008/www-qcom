@@ -9,6 +9,7 @@ import Button from './Button.astro';
 import ContactForm from './ContactForm.astro';
 import IntegratedOffer from './IntegratedOffer.astro';
 import IntegrationLinks from './IntegrationLinks.astro';
+import LogoStrip from './LogoStrip.astro';
 import { groupIntros } from '../i18n/group-intros';
 import { copy, inquiryLink } from '../i18n/home';
 
@@ -81,6 +82,7 @@ const intros = page in localizedIntros ? localizedIntros[page as keyof typeof lo
         </div>
       </section>
     ))}
+    {page === 'compliance' && <LogoStrip {lang} />}
     {!form && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300">
       <div class="max-w-[70ch] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold [&_a]:text-qc-white-50 [&_a]:underline"><Content /></div>
     </div>}

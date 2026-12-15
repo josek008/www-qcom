@@ -9,6 +9,7 @@ import Eyebrow from './Eyebrow.astro';
 import HeroTitle from './HeroTitle.astro';
 import HomeSections from './HomeSections.astro';
 import IntegratedOffer from './IntegratedOffer.astro';
+import LogoStrip from './LogoStrip.astro';
 import MotionControl from './MotionControl.astro';
 import MotionGrid from './MotionGrid.astro';
 import Network from './Network.astro';
@@ -62,6 +63,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
         ))}
       </div>
       <IntegratedOffer {lang} />
+      <LogoStrip {lang} />
       <div class="home-story-layout mt-12 [overflow-wrap:anywhere]">
         <div class="min-w-0">
           {storyPillars.map((pillar, step) => <>
