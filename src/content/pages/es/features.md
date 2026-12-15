@@ -27,4 +27,3 @@ groups:
         status: available
         description: Compara los intentos de llamada con las llamadas completadas por destino para detectar rutas que requieren atención.
 ---
-[Comparar soluciones de voz y mensajería](/es/soluciones/)

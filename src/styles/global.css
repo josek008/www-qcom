@@ -34,7 +34,6 @@
 :root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
 .hero-word { display: inline-block; max-width: 100%; }
 [data-hero-title] { position: relative; }
-.hero-copy { background-color: var(--color-qc-navy-950); }
 
 .depth-card {
   position: relative;
@@ -76,17 +75,13 @@
 .home-lattice {
   position: absolute;
   z-index: -1;
-  /* The grid occupies the hero's bottom padding, never the text or art columns. */
-  inset: auto 0 12px;
-  height: 32px;
+  inset: 0;
   isolation: isolate;
   contain: paint;
   overflow: hidden;
   pointer-events: none;
   opacity: .12;
-}
-@media (min-width: 768px) {
-  .home-lattice { inset-block-end: 16px; height: 40px; }
+  mask-image: radial-gradient(ellipse 70% 55% at 65% 48%, #000 5%, transparent 98%);
 }
 .home-grid-layer { position: absolute; inset: -60px 0; }
 .home-grid {
@@ -225,6 +220,8 @@
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.01em;
+    overflow-wrap: normal;
+    word-break: normal;
     text-wrap: balance;
   }
 

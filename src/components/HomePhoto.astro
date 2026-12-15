@@ -5,7 +5,9 @@ import phone from '../assets/photos/11341268.jpg';
 import city from '../assets/photos/13025339.jpg';
 import { copy, type Language } from '../i18n/home';
 
-const photos = { racks, phone, city };
+import lifeline from '../assets/photos/7698746.jpg';
+
+const photos = { racks, phone, city, lifeline };
 interface Props { photo: keyof typeof photos; lang: Language; hero?: boolean }
 const { photo, lang, hero = false } = Astro.props;
 const src = photos[photo];
@@ -15,7 +17,8 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
 ---
 <div class:list={['photo', photo, { 'hero-photo': hero }]}>
   <Picture src={src} alt={copy[lang].motion.photos[photo]} formats={['avif', 'webp']} fallbackFormat="webp"
-    width={widths.at(-1)} widths={widths} sizes={sizes} data-parallax="photo" loading={hero || photo === 'racks' ? 'eager' : 'lazy'} decoding="async" />
+    width={widths.at(-1)} widths={widths} sizes={sizes} data-parallax="photo" loading="eager"
+    fetchpriority={!hero && photo !== 'racks' ? 'low' : undefined} decoding="async" />
 </div>
 
 <style>
@@ -36,7 +39,8 @@ const widths = photo === 'racks' ? [400, 576, 800, 1152] : [384, 640, 960];
   }
   .racks { height: clamp(96px, 11vw, 144px); border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
   .racks :global(img) { object-position: 50% 42%; }
-  .phone, .city { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
+  .phone, .city, .lifeline { height: clamp(160px, 22vw, 248px); margin-top: 24px; }
   .hero-photo { height: clamp(96px, 11vw, 144px); margin-top: 0; border-radius: 0; border-bottom: 1px solid var(--color-qc-navy-800); }
+  .lifeline.hero-photo { height: clamp(160px, 19vw, 224px); }
   .city :global(img) { object-position: 50% 68%; }
 </style>

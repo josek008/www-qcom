@@ -27,7 +27,7 @@ const entries = await getCollection(lang === 'es' ? 'solutionsEs' : 'solutionsEn
       <div class="grid items-center gap-8 py-12 md:gap-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
         <div class="hero-copy min-w-0">
           <BrandEyebrow />
-          <HeroTitle id="home-title" lines={t.heading} class="mt-4 text-4xl leading-[1.08] tracking-[-.02em] font-black sm:text-5xl xl:text-[3.5rem] [overflow-wrap:anywhere]" />
+          <HeroTitle id="home-title" lines={t.heading} class="mt-4 text-4xl leading-[1.08] tracking-[-.02em] font-black sm:text-5xl xl:text-[3.5rem]" />
           <p class="mt-6 mb-8 max-w-[56ch] sm:text-lg text-qc-ink-300">{t.intro}</p>
           <div data-hero-actions class="flex flex-wrap gap-4 [&>*]:text-base [&>*]:min-h-13 max-sm:[&>*]:w-full">
             <Button href={homeLinks[lang].contact} class="home-action">{t.contact}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} /></Button>

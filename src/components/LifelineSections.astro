@@ -1,0 +1,103 @@
+---
+import { ClipboardCheck, Headphones, MapPin, Megaphone, Radio, ShieldCheck, Users } from '@lucide/astro';
+import { copy, inquiryLink, type Language } from '../i18n/home';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import LifelineTable from './LifelineTable.astro';
+
+interface Props { lang: Language; rows: [string, string, string][]; status: string }
+const { lang, rows, status } = Astro.props;
+const es = lang === 'es';
+const labels = es ? {
+  value: 'Crece en los mercados donde ya operas',
+  team: 'Llega a más hogares elegibles, ayúdalos a completar la activación y ofréceles atención desde el primer día sin crear un equipo local de marketing, activación y atención al cliente.',
+  journey: 'Del primer contacto a la retención',
+  steps: ['Difusión', 'Captación', 'Activación', 'Atención', 'Retención'],
+  services: 'Servicios para tu ETC',
+  measurement: 'Cómo medimos el desempeño',
+  process: 'Cómo colaboramos con tu ETC',
+  coverage: 'Solo trabajamos en zonas de Estados Unidos donde tu operador ya está autorizado y puede prestar el servicio Lifeline.',
+  closing: 'Planifica tu lanzamiento de Lifeline',
+  launch: 'Hablemos de la zona y el plan con los que quieres comenzar.',
+} : {
+  value: 'Grow in the markets you already serve',
+  team: 'Help more eligible households discover your plan, complete activation and receive support from day one, without building a local marketing, activation and customer service team.',
+  journey: 'From awareness to retention',
+  steps: ['Awareness', 'Acquisition', 'Activation', 'Customer care', 'Retention'],
+  services: 'Services for your ETC',
+  measurement: 'How we measure performance',
+  process: 'How we work with your ETC',
+  coverage: 'We work only in areas of the United States where your carrier is already authorized and able to provide Lifeline service.',
+  closing: 'Plan your Lifeline market launch',
+  launch: 'Let’s talk about the service area and plan you want to start with.',
+};
+const action = copy[lang].actions.Lifeline;
+const stepIcons = [Megaphone, Users, Radio, Headphones, ShieldCheck];
+const serviceIcons = [MapPin, ClipboardCheck, Headphones];
+---
+<div data-status={status} class="grid gap-16 pb-16 md:gap-24 md:pb-24">
+  <section class="grid gap-6 border-t border-qc-navy-800 pt-8 lg:grid-cols-2 lg:items-start" data-reveal>
+    <h2 class="max-w-[22ch] text-3xl md:text-[2.5rem] leading-tight">{labels.value}</h2>
+    <p class="max-w-[65ch] text-lg text-qc-ink-300">{labels.team}</p>
+  </section>
+  <section class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-10">
+    <h2 class="mb-6 text-2xl" data-reveal>{labels.journey}</h2>
+    <ol data-lifeline-journey class="grid gap-2 sm:grid-cols-5" role="list">
+      {labels.steps.map((step, i) => {
+        const Icon = stepIcons[i];
+        return <li data-reveal style={`--reveal-delay:${i * 70}ms`} class="journey-step grid min-w-0 grid-cols-[auto_1fr] items-center gap-4 py-2 sm:grid-cols-1 sm:gap-3">
+          <span class="relative z-[1] grid size-11 place-items-center rounded-lg border border-qc-green-400 bg-qc-navy-950 text-qc-green-400">
+            <Icon aria-hidden="true" size={22} stroke-width={1.5} />
+          </span>
+          <span class="font-semibold text-qc-white-50">{step}</span>
+        </li>;
+      })}
+    </ol>
+  </section>
+  <section>
+    <h2 class="mb-6 text-3xl" data-reveal>{labels.services}</h2>
+    <div class="grid gap-4 lg:grid-cols-3">
+      {rows.map(([title, description], i) => {
+        const Icon = serviceIcons[i];
+        return <article class="depth-card rounded-card p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <Icon aria-hidden="true" class="mb-4 text-qc-green-400" size={28} stroke-width={1.5} />
+          <h3 class="text-xl">{title}</h3>
+          <p class="mt-3 text-qc-ink-300">{description}</p>
+        </article>;
+      })}
+    </div>
+  </section>
+  <section class="border-t border-qc-navy-800 pt-8">
+    <h2 class="mb-3 text-3xl" data-reveal>{labels.measurement}</h2>
+    <LifelineTable {lang} {rows} />
+  </section>
+  <section data-reveal class="grid items-start gap-4 border-t border-qc-navy-800 pt-8 lg:grid-cols-2">
+    <div>
+      <Eyebrow>{es ? 'Solo en EE. UU.' : 'US service areas only'}</Eyebrow>
+      <h2 class="mt-2 text-3xl">{labels.process}</h2>
+    </div>
+    <div class="max-w-[65ch] space-y-3 text-qc-ink-300">
+      <slot />
+      <p>{labels.coverage}</p>
+    </div>
+  </section>
+  <section data-reveal class="rounded-panel border border-qc-navy-800 bg-qc-navy-900 p-6 md:p-10">
+    <h2 class="text-3xl">{labels.closing}</h2>
+    <p class="mb-6 mt-3 text-qc-ink-300">{labels.launch}</p>
+    <Button href={inquiryLink(lang, 'Lifeline')} class="home-action text-left">{action}</Button>
+  </section>
+</div>
+<style>
+  .journey-step { position: relative; }
+  .journey-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset: 30px auto -30px 21px;
+    width: 2px;
+    background: var(--color-qc-green-400);
+    opacity: .4;
+  }
+  @media (min-width: 640px) {
+    .journey-step:not(:last-child)::after { inset: 29px -29px auto 24px; width: auto; height: 2px; }
+  }
+</style>

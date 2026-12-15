@@ -1,9 +1,22 @@
 ---
 lang: es
 page: industries
-title: Telecomunicaciones y fintech por industria
-description: Conecta plataformas fintech con proveedores financieros y aprovisiona servicios para CLEC y MVNO.
+title: Fintech, Lifeline y voz por industria
+description: Conecta plataformas fintech con proveedores financieros, apoya el crecimiento de tu ETC con Lifeline y aprovisiona servicios para CLEC y MVNO.
 groups:
+  - title: Servicios financieros
+    items:
+      - title: Plataformas fintech
+        status: available
+        description: Integra pagos y finanzas integradas mediante las API de terceros. Verifica el acceso al teléfono durante el registro mediante SMS o Flash Call OTP.
+      - title: Instituciones financieras
+        status: available
+        description: Ofrece acceso directo al equipo de atención adecuado con números dedicados para llamadas entrantes.
+  - title: ETC de Lifeline
+    items:
+      - title: Crecimiento para ETC
+        status: available
+        description: Apoyamos a los ETC solo en zonas de Estados Unidos donde tienen autorización y cobertura. Quantum Com apoya la inscripción oficial del ETC y no determina la elegibilidad.
   - title: Operación de redes
     items:
       - title: Operadores
@@ -21,17 +34,6 @@ groups:
       - title: Soporte operativo para CLEC y MVNO
         status: available
         description: Investigamos fallos de activación y ayudamos a resolver incidencias de enrutamiento tras el lanzamiento.
-      - title: ETC de Lifeline
-        status: available
-        description: Apoyamos a los ETC solo en zonas de Estados Unidos donde tienen autorización y cobertura. Quantum Com apoya la inscripción oficial del ETC y no determina la elegibilidad.
-  - title: Servicios financieros
-    items:
-      - title: Plataformas fintech
-        status: available
-        description: Integra pagos y finanzas integradas mediante las API de terceros. Verifica el acceso al teléfono durante el registro mediante SMS o Flash Call OTP.
-      - title: Instituciones financieras
-        status: available
-        description: Ofrece acceso directo al equipo de atención adecuado con números dedicados para llamadas entrantes.
   - title: Comunicaciones empresariales
     items:
       - title: Centros de contacto
@@ -42,7 +44,3 @@ groups:
         description: Conecta los sistemas telefónicos de tus oficinas con troncales SIP para centralizar la gestión del tráfico de voz.
 ---
 Atendemos a empresas en todo Estados Unidos y en España, México y Colombia. La disponibilidad depende del servicio y la zona.
-
-[Fintech](/es/fintech/) — [Hablar de una integración](/es/contacto/?interest=Fintech)
-
-[Lifeline](/es/lifeline/) — [Planificar el lanzamiento de Lifeline](/es/contacto/?interest=Lifeline)

@@ -1,5 +1,5 @@
 ---
-import { copy, homeLinks, type Language } from '../i18n/home';
+import { copy, homeLinks, pillarLinks, pillars, type Language } from '../i18n/home';
 import { ChevronDown } from '@lucide/astro';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
@@ -11,7 +11,9 @@ const t = copy[lang];
 const links = homeLinks[lang];
 const primary = lang === 'es' ? 'Principal' : 'Primary';
 const products = [[links.solutions, t.solutions], [links.features, t.features]];
-const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
+const destinations = pillarLinks(lang);
+const pillarItems = pillars.map(name => [destinations[name], name]);
+const menuItems = [...pillarItems, ...products];
 ---
 <header class="border-y border-qc-navy-800">
   <div class="wrap flex flex-wrap items-center justify-between gap-3 py-5 text-sm font-semibold">
@@ -20,10 +22,10 @@ const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
       <details>
         <summary class="nav-item">{t.solutions}<ChevronDown aria-hidden="true" size={16} stroke-width={1.5} /></summary>
         <div class="pop left-0">
-          {products.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
+          {menuItems.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
         </div>
       </details>
-      {pillars.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
+      {pillarItems.slice(0, 2).map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
       <Resources lang={lang} />
     </nav>
     <div class="flex items-center gap-3 xl:gap-6 max-lg:ml-auto">
@@ -32,7 +34,7 @@ const pillars = [[links.fintech, 'Fintech'], [links.lifeline, 'Lifeline']];
       <details class="lg:hidden">
         <summary class="nav-item">{t.menu}<ChevronDown aria-hidden="true" size={16} stroke-width={1.5} /></summary>
         <nav aria-label={primary} class="pop right-0">
-          {[...products,...pillars].map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
+          {menuItems.map(([href,label]) => <a class="nav-item" href={href}>{label}</a>)}
           <Resources lang={lang} />
           <LanguageSelector lang={lang} />
         </nav>

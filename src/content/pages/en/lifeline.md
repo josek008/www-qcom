@@ -1,8 +1,8 @@
 ---
 lang: en
 page: lifeline
-title: Lifeline growth for eligible telecommunications carriers
-description: Grow without building a local team. We support your ETC from launch through retention only in areas of the United States where you are authorized and able to provide Lifeline service.
+title: Lifeline growth for eligible carriers
+description: We help eligible telecommunications carriers (ETCs) with launch, activation and retention in the US service areas they already serve.
 status: available
 rows:
   - - Market launch

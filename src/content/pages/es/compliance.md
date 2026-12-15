@@ -1,7 +1,7 @@
 ---
 lang: es
 page: compliance
-title: Cumplimiento en telecomunicaciones
+title: Cumplimiento para operadores
 description: Antes de abrir una ruta, revisa el origen de las llamadas, el número que se muestra y los usos autorizados de ese número.
 groups:
   - title: Autenticación de llamadas

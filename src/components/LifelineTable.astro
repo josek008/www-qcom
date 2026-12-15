@@ -37,6 +37,6 @@ const rows = Astro.props.rows ?? await compactRows();
     .full th:last-child { width:32% }
   }
   @media (max-width:639px) {
-    .full, .full tbody { display:block }
+    .full, .full caption, .full tbody { display:block }
   }
 </style>

@@ -3,7 +3,8 @@ import { company, cityLine } from '../i18n/company';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
-import LifelineTable from './LifelineTable.astro';
+import LifelineSections from './LifelineSections.astro';
+import PillarLinks from './PillarLinks.astro';
 import Button from './Button.astro';
 import ContactForm from './ContactForm.astro';
 import { copy, inquiryLink } from '../i18n/home';
@@ -15,31 +16,38 @@ const data = entry.data;
 const {lang,page,title,description} = data;
 
 const t = copy[lang];
-const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : 'Telecom';
+const audience = page === 'lifeline' ? 'Lifeline'
+  : ['fintech', 'industries', 'solutions'].includes(page) ? 'Fintech' : 'Telecom';
+const crossLinks = ['solutions', 'industries', 'features'].includes(page);
+const form = page === 'contact' || page === 'pricing';
 ---
 <Base lang={lang} title={title + ' | Quantum Com'} description={description}>
   <PageHero {lang} {title} {description} {page}>
     {('groups' in data || 'rows' in data) && <div class="mt-6"><Button href={inquiryLink(lang, audience)}>{t.actions[audience]}</Button></div>}
   </PageHero>
+  {data.page === 'lifeline' ? (
+    <LifelineSections {lang} rows={data.rows} status={data.status}><Content /></LifelineSections>
+  ) : (
   <div class="pb-16 md:pb-24 [overflow-wrap:anywhere]">
-    {page === 'contact' && (
-      <address class="not-italic mb-6">
-        <strong>{company.name}</strong><br />
-        {company.address.streetAddress}<br />
-        {cityLine}
-      </address>
+    {form && (
+      <div class="grid max-w-5xl items-start gap-6 lg:grid-cols-[2fr_1fr]">
+        <div data-reveal class="min-w-0 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
+          <ContactForm lang={lang} page={data.page} />
+        </div>
+        <aside data-reveal class="rounded-card border border-qc-navy-800 p-6 text-qc-ink-300 [&_a]:font-semibold [&_a]:underline [&_a]:text-qc-white-50">
+          {page === 'contact' && (
+            <address class="mb-4 not-italic">
+              <strong class="text-qc-white-50">{company.name}</strong><br />
+              {company.address.streetAddress}<br />
+              {cityLine}
+            </address>
+          )}
+          <Content />
+        </aside>
+      </div>
     )}
-    {!('groups' in data || 'rows' in data) ? (
-      <div data-reveal class="max-w-2xl rounded-card border border-qc-navy-800 bg-qc-navy-900 p-4 sm:p-8">
-        <ContactForm lang={lang} page={data.page} />
-      </div>
-    ) : null}
-    {data.page === 'lifeline' ? (
-      <div data-status={data.status}>
-        <LifelineTable lang={lang} rows={data.rows} />
-      </div>
-    ) : 'groups' in data && data.groups.map(group => (
-      <section class="mt-16 first:mt-0 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
+    {'groups' in data && data.groups.map((group, i) => (
+      <section id={page === 'solutions' && i === 2 ? 'telecom' : undefined} class="mt-16 first:mt-0 md:mt-24 grid lg:grid-cols-3 gap-6 border-t border-qc-navy-800 pt-8">
         <h2 class="text-2xl" data-reveal>{group.title}</h2>
         <div class="lg:col-span-2 grid gap-4">
           {group.items.map((item, index) => (
@@ -54,8 +62,10 @@ const audience = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifelin
         </div>
       </section>
     ))}
-    <div data-reveal-content class="mt-16 md:mt-24 max-w-[70ch] space-y-4 text-qc-ink-300 [&_a]:inline-block [&_a]:max-w-full [&_a]:underline [&_a]:text-qc-white-50">
-      <Content />
-    </div>
+    {!form && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300 md:mt-24">
+      <div class="max-w-[70ch] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold [&_a]:text-qc-white-50 [&_a]:underline"><Content /></div>
+    </div>}
+    {crossLinks && <PillarLinks {lang} showResources={page === 'solutions'} />}
   </div>
+  )}
 </Base>

@@ -27,4 +27,3 @@ groups:
         status: available
         description: Compare call attempts with completed calls by destination to identify routes that need attention.
 ---
-[Compare voice and messaging solutions](/solutions/)

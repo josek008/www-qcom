@@ -1,8 +1,8 @@
 ---
 lang: en
 page: solutions
-title: Telecom and fintech solutions
-description: Explore fintech integration and provisioning for CLECs and MVNOs alongside voice and messaging services.
+title: Fintech, Lifeline and voice solutions
+description: Explore fintech integrations, Lifeline growth for your ETC, and voice, messaging and provisioning for CLECs and MVNOs.
 groups:
   - title: Fintech
     items:
@@ -12,6 +12,11 @@ groups:
       - title: Platform provisioning
         status: available
         description: Set up messaging and Flash Call OTP to verify phone access during onboarding and transactions.
+  - title: Lifeline
+    items:
+      - title: Growth for ETCs
+        status: available
+        description: Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.
   - title: Voice and connectivity
     items:
       - title: Carrier Voice Services
@@ -62,14 +67,4 @@ groups:
       - title: Caller ID integrity
         status: available
         description: Review caller authentication with STIR/SHAKEN and check caller IDs against do-not-originate lists to flag misuse.
-  - title: Lifeline
-    items:
-      - title: Growth for ETCs
-        status: available
-        description: Reach households only in areas of the United States your ETC is authorized and able to serve. Quantum Com supports official ETC enrollment and does not determine eligibility.
 ---
-[Explore network features](/features/) · [Review compliance topics](/compliance/)
-
-[Fintech](/fintech/) — [Discuss an Integration](/contact/?interest=Fintech)
-
-[Lifeline](/lifeline/) — [Discuss Your Lifeline Market Launch](/contact/?interest=Lifeline)

@@ -1,6 +1,6 @@
 ---
 import { company, cityLine, displayBrand, phoneLabel } from '../i18n/company';
-import { copy, homeLinks, routes, pillars, type Language } from '../i18n/home';
+import { copy, homeLinks, routes, pillarLinks, pillars, type Language } from '../i18n/home';
 import Logo from './Logo.astro';
 import LanguageSelector from './LanguageSelector.astro';
 
@@ -10,7 +10,7 @@ const {lang} = Astro.props;
 const t = copy[lang];
 const links = homeLinks[lang];
 const onHome = Astro.url.pathname === routes[lang];
-const destinations = [links.solutions, links.fintech, links.lifeline];
+const destinations = pillarLinks(lang);
 const year = new Date().getFullYear();
 const rights = lang === 'es'
   ? `Todos los derechos reservados. ${displayBrand} es una marca de ${company.name}.`
@@ -22,8 +22,9 @@ const rights = lang === 'es'
       <Logo lang={lang} />
       <div>
         <strong>{t.solutions}</strong>
-        {pillars.map((name,i) => <a class="nav-item" href={onHome ? '#'+name : destinations[i]}>{name}</a>)}
+        {pillars.map(name => <a class="nav-item" href={onHome ? '#'+name : destinations[name]}>{name}</a>)}
         <a class="nav-item" href={links.features}>{t.features}</a>
+        <a class="nav-item" href={links.solutions}>{lang === 'es' ? 'Todas las soluciones' : 'All solutions'}</a>
       </div>
       <div>
         <strong>{t.resources}</strong>

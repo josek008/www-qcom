@@ -14,6 +14,11 @@ export async function getStaticPaths() {
   // en.md and es.md are the indexes. Translations share a filename under en/ and es/.
   const blog = new Map((await getCollection('blog')).map(entry => [entry.id, entry]));
   const legal = new Map((await getCollection('legal')).map(entry => [entry.id, entry]));
+  const featuredPosts = ['fintech-communications', 'lifeline-growth', 'carrier-provisioning'];
+  const postRank = (slug: string) => {
+    const rank = featuredPosts.indexOf(slug);
+    return rank === -1 ? featuredPosts.length : rank;
+  };
   for (const lang of ['en','es'] as const) {
     const links = homeLinks[lang];
     const privacy = legal.get(`${lang}/privacy`);
@@ -32,9 +37,10 @@ export async function getStaticPaths() {
       const slug = id.slice(lang.length + 1);
       if (!blog.has(`en/${slug}`) || !blog.has(`es/${slug}`)) throw new Error(`Missing translation for ${id}`);
       const href = `${links.blog}${slug}/`;
-      posts.push({href, ...post.data});
+      posts.push({href, slug, ...post.data});
       paths.push(route(href, { lang, page: 'post', post }));
     }
+    posts.sort((a, b) => postRank(a.slug) - postRank(b.slug));
     paths.push(route(links.blog, { lang, page: 'blog', index, posts }));
   }
   return paths;

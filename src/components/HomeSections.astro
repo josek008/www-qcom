@@ -31,7 +31,7 @@ const heading = 'text-[2rem] leading-[1.15] tracking-[-.02em] font-extrabold';
           <Button variant="ghost" href={links[key]} class="home-action">
             {offer.link}<ArrowRight aria-hidden="true" size={20} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
           </Button>
-          <HomePhoto photo={key === 'fintech' ? 'phone' : 'city'} lang={lang} />
+          <HomePhoto photo={key === 'fintech' ? 'phone' : 'lifeline'} lang={lang} />
         </div>
         <ol class="divide-y divide-qc-navy-800 lg:col-span-6 lg:col-start-7">
           {offer.items.map((item, index) => {

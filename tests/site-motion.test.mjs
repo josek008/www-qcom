@@ -37,12 +37,12 @@ for (const [lang, localized] of Object.entries(routes)) {
       }
       assert.equal(kinds.filter(kind => kind === 'background').length, 1);
       assert.equal(kinds.includes('diagram'), i <= 6);
-      assert.equal(kinds.includes('photo'), [0, 1, 2, 3, 5].includes(i));
+      assert.equal(kinds.includes('photo'), [0, 1, 2, 3, 4, 5].includes(i));
     });
     test(`${path} card surfaces use depth and interior content reveals`, () => {
       const main = getMain(read(path));
       const cards = tags(main, 'article');
-      if ([0, 1, 2, 3, 5, 6, 9].includes(i)) assert.ok(cards.length > 0);
+      if ([0, 1, 2, 3, 4, 5, 6, 9].includes(i)) assert.ok(cards.length > 0);
       for (const card of cards) {
         assert.match(card, /\bdepth-card\b/);
         assert.match(card, /\bdata-reveal\b/);

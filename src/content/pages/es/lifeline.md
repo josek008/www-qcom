@@ -1,8 +1,8 @@
 ---
 lang: es
 page: lifeline
-title: Crecimiento en Lifeline para operadores elegibles
-description: Crece sin crear un equipo local. Apoyamos a tu ETC desde el lanzamiento hasta la retención solo en zonas de Estados Unidos donde ya está autorizado y puede prestar el servicio Lifeline.
+title: Crece con Lifeline en tu zona
+description: Ayudamos a los operadores de telecomunicaciones elegibles (ETC) con el lanzamiento, la activación y la retención en las zonas de Estados Unidos que ya pueden atender.
 status: available
 rows:
   - - Lanzamiento en el mercado

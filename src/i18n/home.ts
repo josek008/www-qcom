@@ -1,4 +1,4 @@
-export const pillars = ['Telecom', 'Fintech', 'Lifeline'] as const;
+export const pillars = ['Fintech', 'Lifeline', 'Telecom'] as const;
 export type Pillar = typeof pillars[number];
 export const storyPillars = ['Fintech', 'Lifeline'] as const satisfies readonly Pillar[];
 export type StoryPillar = typeof storyPillars[number];
@@ -18,6 +18,11 @@ export const homeLinks = {
     legal: '/es/legal/', privacy: '/es/legal/privacidad/', terms: '/es/legal/terminos/',
   },
 };
+export function pillarLinks(lang: Language) {
+  const links = homeLinks[lang];
+  return { Fintech: links.fintech, Lifeline: links.lifeline, Telecom: `${links.solutions}#telecom` };
+}
+
 export function inquiryLink(lang: Language, pillar: Pillar) {
   const links = homeLinks[lang];
   return pillar === 'Telecom' ? links.pricing : `${links.contact}?interest=${pillar}`;
@@ -37,7 +42,7 @@ export function alternates(lang: Language, pathname: string) {
 
 export const copy = {
   en: {
-    title: 'Telecom and fintech infrastructure | Quantum Com',
+    title: 'Fintech and telecom infrastructure | Quantum Com',
     heading: ['Smart telecom', 'meets financial', 'infrastructure.'],
     motion: {
       pause: 'Pause motion', resume: 'Resume motion',
@@ -53,7 +58,7 @@ export const copy = {
         Fintech: ['Phone verification', 'Sign-up', 'SMS / Flash Call', 'Phone check'],
         Lifeline: ['ETC customer journey', 'Market launch', 'Activation', 'Retention'],
       },
-      photos: { racks: 'Server racks in a data center.', phone: 'Hands using a smartphone in low light.', city: 'Aerial view of city streets lit up at night.' },
+      photos: { racks: 'Server racks in a data center.', phone: 'Hands using a smartphone in low light.', city: 'Aerial view of city streets lit up at night.', lifeline: 'A team reviews plans around a table.' },
     },
     intro: 'Integrate fintech services through third parties and provision voice and mobile services for CLECs and MVNOs.',
     features: 'Features', solutions: 'Solutions', explore: 'Explore Solutions', contact: 'Contact Sales',
@@ -63,7 +68,7 @@ export const copy = {
     pending: 'This page is not available yet.', close: 'Close', proposed: 'Proposed service',
   },
   es: {
-    title: 'Infraestructura de telecomunicaciones y fintech | Quantum Com',
+    title: 'Infraestructura fintech y de telecomunicaciones | Quantum Com',
     heading: ['Telecom inteligente', 'e infraestructura', 'financiera.'],
     motion: {
       pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
@@ -79,7 +84,7 @@ export const copy = {
         Fintech: ['Verificación telefónica', 'Registro', 'SMS / Flash Call', 'Comprobación del número'],
         Lifeline: ['Recorrido del cliente del ETC', 'Lanzamiento local', 'Activación', 'Retención'],
       },
-      photos: { racks: 'Racks de servidores en un centro de datos.', phone: 'Manos usando un teléfono móvil con poca luz.', city: 'Vista aérea de calles iluminadas de noche.' },
+      photos: { racks: 'Racks de servidores en un centro de datos.', phone: 'Manos usando un teléfono móvil con poca luz.', city: 'Vista aérea de calles iluminadas de noche.', lifeline: 'Un equipo revisa planes alrededor de una mesa.' },
     },
     intro: 'Integra servicios fintech mediante terceros y activa servicios de voz y móviles para CLEC y MVNO.',
     features: 'Capacidades', solutions: 'Soluciones', explore: 'Ver soluciones', contact: 'Contactar a ventas',

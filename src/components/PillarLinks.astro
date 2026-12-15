@@ -1,0 +1,35 @@
+---
+import { ArrowRight, CreditCard, MapPin, Network } from '@lucide/astro';
+import { copy, homeLinks, inquiryLink, pillarLinks, pillars, type Language } from '../i18n/home';
+import Button from './Button.astro';
+
+interface Props { lang: Language; showResources?: boolean }
+const { lang, showResources = false } = Astro.props;
+const es = lang === 'es';
+const links = homeLinks[lang];
+const destinations = pillarLinks(lang);
+const icons = { Fintech: CreditCard, Lifeline: MapPin, Telecom: Network };
+const resources = es ? ['Explorar capacidades de red', 'Revisar temas de cumplimiento']
+  : ['Explore network features', 'Review compliance topics'];
+---
+<section class="mt-16 border-t border-qc-navy-800 pt-8 md:mt-24">
+  <h2 data-reveal class="mb-6 text-3xl">{es ? 'Explora nuestras soluciones' : 'Explore our solutions'}</h2>
+  <ul role="list" class="grid gap-4 md:grid-cols-3">
+    {pillars.map((pillar, i) => {
+      const Icon = icons[pillar];
+      const label = pillar === 'Telecom' ? (es ? 'Voz y conectividad' : 'Voice and connectivity') : pillar;
+      return <li data-reveal style={`--reveal-delay:${i * 70}ms`} class="depth-card flex min-w-0 flex-col rounded-card p-5">
+        <Icon aria-hidden="true" size={24} stroke-width={1.5} class="mb-4 text-qc-green-400" />
+        <h3 class="text-xl">
+          <a class="nav-item gap-2" href={destinations[pillar]}>{label}<ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="shrink-0 text-qc-green-400" /></a>
+        </h3>
+        <Button variant="secondary" href={inquiryLink(lang, pillar)} class="home-action mt-2 justify-start text-left">{copy[lang].actions[pillar]}</Button>
+      </li>;
+    })}
+  </ul>
+  {showResources && <div data-reveal class="mt-6 flex flex-wrap gap-4">
+    {[links.features, links.compliance].map((href, i) => <Button variant="ghost" {href} class="home-action text-left">
+      {resources[i]}<ArrowRight aria-hidden="true" size={18} stroke-width={1.5} class="shrink-0 text-qc-green-400" />
+    </Button>)}
+  </div>}
+</section>

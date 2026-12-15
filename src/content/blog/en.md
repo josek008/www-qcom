@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: Telecommunications technology, industry developments and regulatory insights.
+description: Practical insights on fintech integrations, Lifeline growth and carrier technology.
 ---

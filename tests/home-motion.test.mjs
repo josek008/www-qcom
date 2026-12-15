@@ -5,15 +5,15 @@ import { readFileSync } from 'node:fs';
 const fixtures = {
   '/': {
     pause: 'Pause motion', resume: 'Resume motion',
-    ctas: ['Request a Quote', 'Discuss an Integration', 'Discuss Your Lifeline Market Launch'],
-    links: ['/pricing/', '/contact/?interest=Fintech', '/contact/?interest=Lifeline'],
-    photos: ['Server racks in a data center.', 'Hands using a smartphone in low light.', 'Aerial view of city streets lit up at night.'],
+    ctas: ['Discuss an Integration', 'Discuss Your Lifeline Market Launch', 'Request a Quote'],
+    links: ['/contact/?interest=Fintech', '/contact/?interest=Lifeline', '/pricing/'],
+    photos: ['Server racks in a data center.', 'Hands using a smartphone in low light.', 'A team reviews plans around a table.'],
   },
   '/es/': {
     pause: 'Pausar movimiento', resume: 'Reanudar movimiento',
-    ctas: ['Solicitar cotización', 'Hablar de una integración', 'Planificar el lanzamiento de Lifeline'],
-    links: ['/es/cotizaciones/', '/es/contacto/?interest=Fintech', '/es/contacto/?interest=Lifeline'],
-    photos: ['Racks de servidores en un centro de datos.', 'Manos usando un teléfono móvil con poca luz.', 'Vista aérea de calles iluminadas de noche.'],
+    ctas: ['Hablar de una integración', 'Planificar el lanzamiento de Lifeline', 'Solicitar cotización'],
+    links: ['/es/contacto/?interest=Fintech', '/es/contacto/?interest=Lifeline', '/es/cotizaciones/'],
+    photos: ['Racks de servidores en un centro de datos.', 'Manos usando un teléfono móvil con poca luz.', 'Un equipo revisa planes alrededor de una mesa.'],
   },
 };
 
@@ -35,7 +35,7 @@ for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixt
   test(`${path} three pillar cards keep the original CTAs and routes`, () => {
     const cards = [...read().matchAll(/<article\b[^>]*>.*?<\/article>/gs)].map(([card]) => card);
     assert.equal(cards.length, 3);
-    for (const [i, id] of ['Telecom', 'Fintech', 'Lifeline'].entries()) {
+    for (const [i, id] of ['Fintech', 'Lifeline', 'Telecom'].entries()) {
       const card = cards[i];
       assert.ok(card.includes(`id="${id}"`));
       const actions = [...card.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+).*?<\/a>/gs)];
@@ -64,7 +64,8 @@ for (const [path, { pause, resume, ctas, links, photos }] of Object.entries(fixt
       assert.ok(image);
       assert.match(image, /\bwidth="\d+"/);
       assert.match(image, /\bheight="\d+"/);
-      assert.ok(image.includes(`loading="${index === 0 ? 'eager' : 'lazy'}"`));
+      assert.ok(image.includes('loading="eager"'));
+      if (index > 0) assert.ok(image.includes('fetchpriority="low"'));
     }
     for (const [tag] of html.matchAll(/<(?:img|source)\b[^>]*>/g)) {
       for (const [, value] of tag.matchAll(/\b(?:src|srcset)="([^"]+)"/g)) {
