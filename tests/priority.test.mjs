@@ -42,6 +42,26 @@ for (const [base, solutions, industries, features, contact, pricing, voice, fina
       assert.equal(/value="Telecom" selected/.test(select), path === pricing);
     }
   });
+  test(`${base} Compliance closes with the same three solution cards and exact CTAs as Industries`, () => {
+    const body = main(read(`${base}${es ? 'cumplimiento' : 'compliance'}/`));
+    const closing = html => html.slice(html.lastIndexOf('<section'));
+    const section = closing(body);
+    const heading = es ? 'Explora nuestras soluciones' : 'Explore our solutions';
+    assert.deepEqual(titles(section), [heading]);
+    const cards = [...section.matchAll(/<li\b[^>]*>.*?<\/li>/gs)].map(([card]) => card);
+    const labels = ['Fintech', 'Lifeline', voice];
+    const actions = es ? ['Hablar de una integración', 'Planificar el lanzamiento de Lifeline', 'Solicitar cotización']
+      : ['Discuss an Integration', 'Discuss Your Lifeline Market Launch', 'Request a Quote'];
+    const actionLinks = ['Fintech', 'Lifeline'].map(pillar => `${base}${contact}/?interest=${pillar}`).concat(`${base}${pricing}/`);
+    assert.equal(cards.length, 3);
+    cards.forEach((card, i) => {
+      assert.deepEqual(hrefs(card), [destination[i], actionLinks[i]]);
+      assert.deepEqual([...card.matchAll(/<a\b[^>]*>([^<]+)(?:<svg\b|<\/a>)/g)].map(([, label]) => label.trim()), [labels[i], actions[i]]);
+    });
+    assert.equal(hrefs(section).length, 6);
+    assert.ok(!body.includes(es ? '>Ver soluciones de telecomunicaciones</a>' : '>Explore telecom solutions</a>'));
+    assert.equal(section, closing(main(read(`${base}${industries}/`))));
+  });
   test(`${base} Features cross-links and blog articles follow business priorities`, () => {
     assert.deepEqual(closingLinks(main(read(`${base}${features}/`))).filter(link => destination.includes(link)), destination);
     assert.deepEqual(hrefs(main(read(`${base}blog/`))).filter(link => link.startsWith(`${base}blog/`)),

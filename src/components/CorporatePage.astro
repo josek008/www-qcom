@@ -22,7 +22,8 @@ const {lang,page,title,description} = data;
 const t = copy[lang];
 const audience = page === 'lifeline' ? 'Lifeline'
   : ['fintech', 'industries', 'solutions'].includes(page) ? 'Fintech' : 'Telecom';
-const crossLinks = ['solutions', 'industries', 'features'].includes(page);
+const compliance = page === 'compliance';
+const crossLinks = compliance || ['solutions', 'industries', 'features'].includes(page);
 const form = page === 'contact' || page === 'pricing';
 const area = page === 'fintech' ? 'Fintech' : page === 'lifeline' ? 'Lifeline' : page === 'features' ? 'Telecom' : null;
 const localizedIntros = groupIntros[lang];
@@ -82,8 +83,9 @@ const intros = page in localizedIntros ? localizedIntros[page as keyof typeof lo
         </div>
       </section>
     ))}
-    {page === 'compliance' && <LogoStrip {lang} />}
-    {!form && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300">
+    {compliance && <LogoStrip {lang} />}
+    {/* Compliance uses PillarLinks instead of the legacy link-only body. */}
+    {!form && !compliance && entry.body?.trim() && <div data-reveal class="mt-16 rounded-card border border-qc-navy-800 bg-qc-navy-900 p-6 text-qc-ink-300">
       <div class="max-w-[70ch] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold [&_a]:text-qc-white-50 [&_a]:underline"><Content /></div>
     </div>}
     {crossLinks && <PillarLinks {lang} showResources={page === 'solutions'} />}

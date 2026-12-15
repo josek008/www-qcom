@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-for (const [home, compliance, eyebrow, explore] of [
-  ['/', '/compliance/', 'Ecosystem', 'Explore telecom solutions'],
-  ['/es/', '/es/cumplimiento/', 'Ecosistema', 'Ver soluciones de telecomunicaciones'],
+const classes = tag => tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+
+for (const [home, compliance, eyebrow, closing] of [
+  ['/', '/compliance/', 'Ecosystem', 'Explore our solutions'],
+  ['/es/', '/es/cumplimiento/', 'Ecosistema', 'Explora nuestras soluciones'],
 ]) {
   for (const route of [home, compliance]) {
     test(`${route} shows the localized ecosystem and seven ordered marks in the intended position`, () => {
@@ -32,8 +34,24 @@ for (const [home, compliance, eyebrow, explore] of [
         assert.match(html, /<section\b[^>]*id="integrated-offer"[^>]*>(?:(?!<\/section>).)*<\/section>\s*<section\b[^>]*id="ecosystem"/s);
       } else {
         assert.ok(html.indexOf('STIR/SHAKEN') < index);
-        assert.ok(html.indexOf(`>${explore}</a>`) >= index + strips[0][0].length);
+        assert.ok(html.indexOf(`>${closing}</h2>`) >= index + strips[0][0].length);
       }
+    });
+
+    test(`${route} reserves uniform ecosystem cell heights and applies one ink treatment to all seven marks`, () => {
+      const html = readFileSync(`dist${route}index.html`, 'utf8');
+      const strip = html.match(/<section\b[^>]*id="ecosystem"[^>]*>.*?<\/section>/s)[0];
+      const cells = [...strip.matchAll(/(<li\b[^>]*>)(.*?)<\/li>/gs)];
+      assert.equal(cells.length, 7);
+      for (const [, cell, content] of cells) {
+        assert.ok(classes(cell).includes('mark-cell'));
+        assert.doesNotMatch(cell, /style="[^"]*\bheight\s*:/);
+        assert.match(content, /^\s*<span\b[^>]*class="(?:[^"]*\s)?mark-ink(?:\s[^"]*)?"[^>]*>/);
+      }
+      const css = [...html.matchAll(/<style\b[^>]*>(.*?)<\/style>/gs)].map(([, body]) => body).join('')
+        + [...html.matchAll(/href="(\/_astro\/[^" ]+\.css)"/g)].map(([, href]) => readFileSync(`dist${href}`, 'utf8')).join('');
+      assert.match(css, /\.mark-cell[^{},]*\{[^{}]*\bheight:\s*[\d.]+rem/);
+      assert.match(css, /\.mark-ink[^{},]*\{(?=[^{}]*\bopacity:)(?=[^{}]*\bfilter:\s*brightness\(0\)\s*invert\()/);
     });
   }
 }
