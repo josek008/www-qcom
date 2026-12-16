@@ -21,27 +21,19 @@ const logos = [
 ];
 ---
 
-<div class="mt-12 grid gap-4 border-y border-qc-navy-800 py-6 sm:py-8 lg:grid-cols-[minmax(0,6.5fr)_minmax(max-content,1fr)]">
-  <section id="ecosystem" aria-labelledby="ecosystem-heading">
-    <h2 id="ecosystem-heading" class="text-center"><Eyebrow>{lang === 'es' ? 'Ecosistema' : 'Ecosystem'}</Eyebrow></h2>
-    <ul class="marks" role="list">
-      {logos.map(({ mark, alt, src, width, height }, index) => (
-        <li class="mark-cell" data-mark={mark} data-reveal style={`--reveal-delay:${index * 70}ms`}>
-          <span class="mark-ink">
-            {typeof src === 'string' ? <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
-              : <Image {src} {alt} {width} {height} format="webp" loading="lazy" decoding="async" />}
-          </span>
-        </li>
-      ))}
-    </ul>
-  </section>
-  <section id="government" aria-labelledby="government-heading" class="flex items-center justify-center gap-6 border-t border-qc-navy-800 pt-4 lg:block lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
-    <h2 id="government-heading" class="text-center"><Eyebrow>{lang === 'es' ? 'Gobierno' : 'Government'}</Eyebrow></h2>
-    <ul class="lg:mt-6" role="list">
-      <li class="mark-cell" data-reveal><span class="mark-ink fcc">FCC</span></li>
-    </ul>
-  </section>
-</div>
+<section id="ecosystem" aria-labelledby="ecosystem-heading" class="mt-12 border-y border-qc-navy-800 py-6 sm:py-8">
+  <h2 id="ecosystem-heading" class="text-center"><Eyebrow>{lang === 'es' ? 'Ecosistema' : 'Ecosystem'}</Eyebrow></h2>
+  <ul class="marks" role="list">
+    {logos.map(({ mark, alt, src, width, height }, index) => (
+      <li class="mark-cell" data-mark={mark} data-reveal style={`--reveal-delay:${index * 70}ms`}>
+        <span class="mark-ink">
+          {typeof src === 'string' ? <img {src} {alt} {width} {height} loading="lazy" decoding="async" />
+            : <Image {src} {alt} {width} {height} format="webp" loading="lazy" decoding="async" />}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>
 <svg aria-hidden="true" width="0" height="0" class="absolute">
   <filter id="ecosystem-remove-paper" color-interpolation-filters="sRGB">
     <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.88" />
@@ -70,7 +62,7 @@ const logos = [
   }
 
   .mark-ink {
-    width: var(--mark-width, auto);
+    width: var(--mark-width);
     min-width: 0;
     max-width: 100%;
     opacity: .86;
@@ -88,11 +80,6 @@ const logos = [
 
   /* Knock out the PNG's white paper before applying the shared ink treatment. */
   [data-mark='usac'] img { filter: url(#ecosystem-remove-paper); }
-
-  .fcc {
-    font: 800 1.25rem / 1 var(--font-display);
-    letter-spacing: .02em;
-  }
 
   @media (min-width: 1024px) {
     .marks {

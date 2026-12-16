@@ -11,4 +11,4 @@ Original artwork is stored unchanged. The site applies the monochrome treatment 
 | `visa-logo.svg` | [Wikimedia Commons: Visa 2021](https://commons.wikimedia.org/wiki/File:Visa_2021.svg) |
 | `usac-logo.png` | [Universal Service Administrative Company](https://www.usac.org/wp-content/uploads/home/logo/usac_logo_horizontal_blue_rgb.png) |
 
-FCC is rendered as plain text, not as a seal or image.
+The FCC is mentioned in the Compliance page’s STIR/SHAKEN guidance, not in the ecosystem strip.

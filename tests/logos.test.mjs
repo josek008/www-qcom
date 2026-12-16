@@ -7,23 +7,31 @@ const classes = tag => tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
 const groups = html => [...html.matchAll(/<section\b[^>]*id="(?:ecosystem|government)"[^>]*>.*?<\/section>/gs)];
 const visibleText = section => [...section.matchAll(/>([^<>]+)</g)].map(([, text]) => text.trim()).filter(Boolean);
 
-for (const [home, compliance, eyebrow, government, closing] of [
-  ['/', '/compliance/', 'Ecosystem', 'Government', 'Explore our solutions'],
-  ['/es/', '/es/cumplimiento/', 'Ecosistema', 'Gobierno', 'Explora nuestras soluciones'],
+for (const [home, compliance, eyebrow, closing, regulator, guidance] of [
+  ['/', '/compliance/', 'Ecosystem', 'Explore our solutions',
+    'In the United States, Federal Communications Commission (FCC) rules set caller ID authentication requirements for voice service providers.',
+    'Assess where providers sign and verify caller ID information on IP calls to help identify possible spoofing. A verified signature alone does not establish the caller’s intent.'],
+  ['/es/', '/es/cumplimiento/', 'Ecosistema', 'Explora nuestras soluciones',
+    'En Estados Unidos, la Comisión Federal de Comunicaciones (FCC) establece requisitos de autenticación del identificador de llamadas para los proveedores de servicios de voz.',
+    'Evalúa dónde firman y verifican los proveedores el identificador de llamadas IP para detectar posibles suplantaciones. Una firma verificada por sí sola no acredita la intención de quien llama.'],
 ]) {
+  test(`${compliance} mentions the FCC only as regulator in the STIR/SHAKEN guidance`, () => {
+    const html = readFileSync(`dist${compliance}index.html`, 'utf8');
+    const paragraph = html.match(/>STIR\/SHAKEN<\/h3><\/div><p\b[^>]*>([^<]+)<\/p>/)?.[1];
+    assert.equal(paragraph, `${regulator} ${guidance}`);
+    assert.equal(html.match(/\bFCC\b/g)?.length, 1);
+  });
+
   for (const route of [home, compliance]) {
-    test(`${route} separates the six ecosystem marks from the localized government group`, () => {
+    test(`${route} shows only the six ecosystem marks without a government group`, () => {
       const html = readFileSync(`dist${route}index.html`, 'utf8');
       const strips = groups(html);
-      assert.equal(strips.length, 2, 'Expected separate ecosystem and government groups');
-      const [{ 0: strip, index }, { 0: agency, index: agencyIndex }] = strips;
+      assert.equal(strips.length, 1);
+      assert.ok(!/\b(?:government|gobierno)\b/i.test(html));
+      const [{ 0: strip, index }] = strips;
       assert.match(strip, /aria-labelledby="ecosystem-heading"/);
-      assert.match(agency, /aria-labelledby="government-heading"/);
       assert.deepEqual(visibleText(strip), [eyebrow]);
-      assert.deepEqual(visibleText(agency), [government, 'FCC']);
-      assert.doesNotMatch(strip + agency, /<(?:a|svg)\b/);
-      assert.doesNotMatch(agency, /<img\b/);
-      assert.equal(html.slice(index + strip.length, agencyIndex).trim(), '');
+      assert.doesNotMatch(strip, /<(?:a|svg)\b/);
 
       const images = [...strip.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
       assert.deepEqual(images.map(tag => tag.match(/\balt="([^"]*)"/)?.[1]?.replaceAll('&amp;', '&')),
@@ -38,18 +46,19 @@ for (const [home, compliance, eyebrow, government, closing] of [
       }
 
       if (route === home) {
-        assert.match(html, /<section\b[^>]*id="integrated-offer"[^>]*>(?:(?!<\/section>).)*<\/section>\s*<div\b[^>]*>\s*<section\b[^>]*id="ecosystem"/s);
+        assert.ok(!/\bFCC\b/.test(html));
+        assert.match(html, /<section\b[^>]*id="integrated-offer"[^>]*>(?:(?!<\/section>).)*<\/section>\s*<section\b[^>]*id="ecosystem"/s);
       } else {
         assert.ok(html.indexOf('STIR/SHAKEN') < index);
-        assert.ok(html.indexOf(`>${closing}</h2>`) >= agencyIndex + agency.length);
+        assert.ok(html.indexOf(`>${closing}</h2>`) >= index + strip.length);
       }
     });
 
-    test(`${route} reserves uniform ecosystem cell heights and applies one ink treatment to all seven marks`, () => {
+    test(`${route} reserves uniform ecosystem cell heights and applies one ink treatment to all six marks`, () => {
       const html = readFileSync(`dist${route}index.html`, 'utf8');
       const strip = groups(html).map(([section]) => section).join('');
       const cells = [...strip.matchAll(/(<li\b[^>]*>)(.*?)<\/li>/gs)];
-      assert.equal(cells.length, 7);
+      assert.equal(cells.length, 6);
       for (const [, cell, content] of cells) {
         assert.ok(classes(cell).includes('mark-cell'));
         assert.doesNotMatch(cell, /style="[^"]*\bheight\s*:/);

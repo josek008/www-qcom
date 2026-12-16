@@ -8,7 +8,7 @@ groups:
     items:
       - title: STIR/SHAKEN
         status: available
-        description: Assess where providers sign and verify caller ID information on IP calls to help identify possible spoofing. A verified signature alone does not establish the caller’s intent.
+        description: In the United States, Federal Communications Commission (FCC) rules set caller ID authentication requirements for voice service providers. Assess where providers sign and verify caller ID information on IP calls to help identify possible spoofing. A verified signature alone does not establish the caller’s intent.
   - title: Responsible numbering
     items:
       - title: Number assignment

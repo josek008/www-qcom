@@ -8,7 +8,7 @@ groups:
     items:
       - title: STIR/SHAKEN
         status: available
-        description: Evalúa dónde firman y verifican los proveedores el identificador de llamadas IP para detectar posibles suplantaciones. Una firma verificada por sí sola no acredita la intención de quien llama.
+        description: En Estados Unidos, la Comisión Federal de Comunicaciones (FCC) establece requisitos de autenticación del identificador de llamadas para los proveedores de servicios de voz. Evalúa dónde firman y verifican los proveedores el identificador de llamadas IP para detectar posibles suplantaciones. Una firma verificada por sí sola no acredita la intención de quien llama.
   - title: Uso responsable de la numeración
     items:
       - title: Asignación de números
